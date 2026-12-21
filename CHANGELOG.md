@@ -14,6 +14,16 @@ and use [Semantic Versioning](https://semver.org/).
 
 - The new-issue page lists the private security report once: GitHub adds its own entry.
 
+### Security
+
+- Start no longer updates Pitcrew. It reminds you to update through your installer,
+  so nothing new installs without your yes. Agents install or update a skill only
+  when asked, after showing its audits.
+- Agents check a `.env` file by its key names only, never by reading its values.
+- Start lists issues and pull requests by title and acts on their text only after
+  the owner picks one.
+- `archify` is optional and installed only at the owner's request.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added

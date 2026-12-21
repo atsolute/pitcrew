@@ -27,10 +27,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Choose one [install route](skills/pitcrew/references/toolbox.md) per agent to avoid
   duplicate copies. Use `npx skills add`, the Claude Code plugin, the Codex
   marketplace plugin or `gh skill install`. There is no separate npm package.
-- [Start](skills/pitcrew/references/start.md) updates a recognised global
-  `npx skills` install and restores project copies with project skills. For plugins,
-  `gh skill` or an uncertain source, remind the user to update through the original
-  installer. Switching routes could install a second copy.
+- [Start](skills/pitcrew/references/start.md) never updates a skill, so nothing
+  new runs on a machine without the owner's yes. It restores only the skills a
+  project pins in its lock file and reminds the user to update Pitcrew through the
+  original installer. Switching routes could install a second copy.
+- Agents install or update a skill only when the owner asks for that skill. A
+  third-party skill such as `archify` stays optional.
 
 ### Contributions and review
 

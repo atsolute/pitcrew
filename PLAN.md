@@ -5,10 +5,12 @@
 1. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period.
-2. Once Pitcrew is listed on skills.sh, check which version the audits cover.
-   Investigate each finding, fix confirmed problems and explain the rest in
-   [SECURITY.md](SECURITY.md) without disclosing vulnerabilities. Propose the
-   listing as the GitHub homepage link and add the README badge with approval.
+2. The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) cover `v1.0.0`.
+   The fixes for its findings are under `[Unreleased]` and the rest is explained in
+   [SECURITY.md](SECURITY.md). The maintainer decides when to release them. For that
+   release, redraw the session and overview [diagrams](docs/diagrams/README.md#redrawing-one),
+   which show Start updating Pitcrew. Once it reaches `main`, check the audits again.
+   Then propose the listing as the GitHub homepage link and add the README badge with approval.
 3. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
    `node evals/trial/verify.mjs`. Prepare the [cases](evals/routing.md) in
    skill-creator's `evals.json` format for the next run and pin the release tag.

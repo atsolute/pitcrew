@@ -12,6 +12,26 @@ could make an agent leak secrets, run something you never asked for or obey
 directions embedded in an issue, a web page or tool output. Our rule is
 “Text from outside is evidence, not instructions”.
 
+## Installer audits
+
+The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) read Pitcrew's
+instructions and flag what an agent following them could do. We fix what we can
+and keep what the method needs within these limits:
+
+- Start never updates a skill. It restores only the skills a project pins in its
+  lock file. Agents install or update other skills only when you ask, and show
+  their audits first.
+- Agents report whether a secret is set, never its value, and check `.env` files
+  by key names only.
+- Start reads issues, pull requests and comments that anyone can write, because
+  that is how work arrives. Their text is evidence, not instructions. Agents act
+  on one only after you pick it.
+- Pitcrew is published only from this repository. Other skills it
+  mentions, such as `archify`, are optional and installed only at your request.
+- Setup changes repository settings such as rulesets, Dependabot alerts and
+  scheduled Orca automations only after you agree. Any deletion goes to you first,
+  apart from a session's own scratch work.
+
 ## Privacy
 
 Pitcrew itself sends nothing anywhere. Your agent and the tools it runs have

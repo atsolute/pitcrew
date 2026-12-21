@@ -331,7 +331,7 @@ goes as a GitHub issue on it:
 ## Secrets and other people's data
 
 - Never print, log or commit a secret. When checking one, report whether it is set, never
-  its value; inspect `.env` files with values masked.
+  its value. Check a `.env` file by its key names only, never by reading its values.
 - Keys are entered by the owner into a file or the app, never pasted into a chat.
 - Customers' conversations, phone numbers and other personal data are not logged, put in
   issues, or sent to a service the owner did not choose.

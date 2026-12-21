@@ -69,12 +69,9 @@ and the installer's security audits.
 
 Update with `npx skills update pitcrew -p` or uninstall with `npx skills remove pitcrew`.
 For a global install, use `npx skills update pitcrew -g` or `npx skills remove pitcrew -g`.
-Start uses `npx skills@1.12.1 update pitcrew -g` for a recognised global copy
-(Node 22.20 or newer). It reports a critical block and leaves the copy alone. If you
-turned audits off (`DISABLE_TELEMETRY`, `DO_NOT_TRACK` or the skills config), Start
-leaves the update to you.
-Updates with medium or high findings can still install. Start shares the review link immediately
-and waits for your approval before relying on the new copy next session.
+Start never updates Pitcrew. It reminds you to update through the installer you used.
+Updates with medium or high audit findings can still install, so read the
+[audits](https://skills.sh/atsolute/pitcrew/pitcrew) first.
 Project copies from this installer follow the project's lock and restore command.
 
 ### Claude Code plugin

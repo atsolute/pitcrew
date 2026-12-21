@@ -19,9 +19,9 @@ plugin and `gh skill`.
 
 ![Start reports and waits for the owner to choose work, the agent checks and commits it, and End session cleans up and records the handoff.](session.svg)
 
-Start updates only a recognised global `npx skills` copy. Project copies follow
-project restore. For plugins, `gh skill` or an unknown route, Start reminds the
-owner to use the original installer. In product repositories, agents write
+In v1.0.0 Start updates only a recognised global `npx skills` copy. From the
+next release it updates none and reminds the owner to use the original installer.
+Project copies follow project restore. In product repositories, agents write
 Proposed ADRs in `docs/decisions/`. Only the owner can accept them, and only
 Accepted records bind.
 

@@ -65,7 +65,7 @@ Remove unused optional sections.
 | `MEMORY.md` | The owner's standing instructions, decisions and lessons, shared by every agent and machine | `MEMORY.md` |
 | The plan | What is done, what is next, the next-session list (`docs/PLAN.md` or `TODO.md`) | `PLAN.md` |
 | `README.md` | What the project is and how to run it; leave an existing one, and add a section "Working with AI coding agents" | (none) |
-| An architecture diagram, one per project, in its `docs/` | Its parts, outside services and data, drawn from the code (`archify`); a rule in the `AGENTS.md` its agents read to redraw it when a box or arrow changes. Check that each diagram exists | (none) |
+| An architecture diagram, one per project, in its `docs/` | Its parts, outside services and data, drawn from the code (`archify` if the owner has installed it, [Toolbox](toolbox.md)); a rule in the `AGENTS.md` its agents read to redraw it when a box or arrow changes. Check that each diagram exists | (none) |
 
 **With product code**, create `docs/decisions/` at the root and point to it from
 `AGENTS.md`. Save this architecture decision record (ADR) template as
