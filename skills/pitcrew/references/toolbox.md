@@ -26,7 +26,9 @@ install. No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, audits a
 the skills config, or no audit exists for the source: say so. Read the output. Never use
 `--bypass-audit` or `-y` for updates. `-y` accepts even critical findings. On a block,
 leave the copy alone and tell the owner. Report stale audits too. A block stops the rest
-of an update of several skills: update the others by name.
+of an update of several skills: update the others by name. The CLI looks audits up by
+repository and skill name, not version, so a fixed release keeps the old findings until
+skills.sh audits it again. Without a terminal a critical finding refuses the install.
 
 | Skill | For | Install |
 |---|---|---|
@@ -113,6 +115,9 @@ and `hookLoadErrors` for zero errors. The inspection list can still include disa
 - Dependabot alerts: free on private repositories (`gh api -X PUT
   repos/<owner>/<repo>/vulnerability-alerts`). Secret and code scanning on private
   repositories are paid add-ons.
+- Merging a pull request that changes `.github/workflows/` needs the `workflow` scope on
+  `gh`'s token. Without it the owner runs `gh auth refresh -s workflow`, or the change is
+  pushed over SSH, which needs no scope.
 
 ## Orca
 

@@ -2,6 +2,8 @@
 
 ## Next session
 
+Written 2026-12-22.
+
 1. First, with the maintainer: finish their private post-launch list, kept outside
    this repository.
 2. Check new issues and Discussions. Reproduce reported problems and sort
@@ -12,7 +14,12 @@
    whether the audits now cover `v1.0.1` and read them again. If they still show
    `v1.0.0`, offer the maintainer a re-audit request to skills.sh.
    Then propose the listing as the GitHub homepage link and add the README badge with approval.
-4. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
+4. Switch the two commands in `skills/pitcrew/assets/agents-setup.mjs` from a shell call to
+   `execFileSync`, so CI's skill scanner stops rating them critical. It waits on `dev` for
+   the next fix release ([Releases](MEMORY.md#releases)).
+5. Maintainer's proposal #3 (keep the method light) waits on the routing trial for evidence.
+   A reply with a plan to measure which rules sessions skip goes to the maintainer first.
+6. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
    `node evals/trial/verify.mjs`. Prepare the [cases](evals/routing.md) in
    skill-creator's `evals.json` format for the next run and pin the release tag.
    - Prove two-way file transfer without host mounts, disposable sign-in under

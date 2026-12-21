@@ -12,6 +12,8 @@ and use [Semantic Versioning](https://semver.org/).
 - Start mentions an update only when a newer Pitcrew release is out, with the release
   link and the command for your installer. The skill now carries its version.
 - The README shows how to turn on auto-update for the Claude Code plugin.
+- Toolbox: skills.sh audits are looked up by repository and skill name, not version, and
+  merging a workflow change needs the `workflow` scope on `gh`'s token.
 - CI uses `actions/checkout` 7.0.1 and `actions/setup-node` 7.2.0.
 
 ## [1.0.1] - 2026-12-21
