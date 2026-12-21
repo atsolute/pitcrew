@@ -9,6 +9,7 @@ and use [Semantic Versioning](https://semver.org/).
 
 - Release: ask once to merge the exact head and publish the version, instead of
   asking for the merge and the publication separately.
+- CI uses `actions/checkout` 7.0.1 and `actions/setup-node` 7.2.0.
 
 ## [1.0.1] - 2026-12-21
 
