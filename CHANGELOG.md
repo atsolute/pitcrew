@@ -5,6 +5,11 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Release: ask once to merge the exact head and publish the version, instead of
+  asking for the merge and the publication separately.
+
 ## [1.0.1] - 2026-12-21
 
 ### Changed

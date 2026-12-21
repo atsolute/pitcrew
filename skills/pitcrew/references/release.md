@@ -40,7 +40,8 @@ for a release starts the review. The merge needs separate approval.
    For a last look, try a different agent without the earlier reports. When rounds
    find only smaller points, let the owner choose to stop.
 5. **The merge** uses a merge commit. After checks and review, show the owner the full
-   head commit id and wait for approval to merge that exact commit. If the head changes,
+   head commit id and wait for approval to merge that exact commit. Where a tag or
+   publication follows, ask for it in the same question, naming the version. If the head changes,
    repeat checks and review. Tell the owner what changed since their approval before
    asking them to approve the new full id. A bot that reviews only when a pull request
    opens misses later pushes.
@@ -60,7 +61,7 @@ for a release starts the review. The merge needs separate approval.
 7. **Check production** as "After release" specifies. Use only the release workflow.
    Watch any deploy to the end and verify the live result.
    - For a branch deployment, accept only the latest release branch tip, even on reruns.
-   - Separate publication needs the owner's approval.
+   - Publication needs the owner's approval, given with the merge or separately.
    - For a tagged release, tag the approved merge. Have the workflow publish the
      approved tag. Verify the tag object and publication. Retry a failed publish on
      the same unchanged tag. Correct bad contents in a new patch version.

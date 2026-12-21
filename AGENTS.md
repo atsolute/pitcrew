@@ -19,8 +19,8 @@ Update any document a change makes inaccurate in the same commit.
   to `main`. Obtain the maintainer's approval after review and use a merge commit.
   - Title it `Release vX.Y.Z: <what it brings>`. On the branch being released, move
     the notes into a dated version section below the empty `[Unreleased]` heading,
-    update the links and align plugin versions. Push a signed annotated `vX.Y.Z` tag
-    on the approved merge only with permission to publish.
+    update the links and align plugin versions. Ask once to merge the exact head
+    and publish `vX.Y.Z`. That yes covers pushing a signed annotated tag on the merge.
     [release.yml](.github/workflows/release.yml) reruns CI, verifies the signature,
     ancestry on `main` and both plugin versions, then publishes a GitHub Release
     from the matching section of [CHANGELOG.md](CHANGELOG.md).
