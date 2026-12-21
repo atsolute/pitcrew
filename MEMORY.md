@@ -82,6 +82,9 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Limit write access because it controls who can merge and tag. Revisit that
   safeguard before extending access. Agents never hold administrative privileges.
   Only the maintainer approves each release and makes administrative changes.
+- Release by content, never by commit count. Ship a user-visible fix as a patch
+  soon, carrying what has gathered on `dev`. Otherwise let `dev` gather until the
+  next review, so each release has a reason users can see.
 - After `v1.0.0`, release fixes only until the review on or after 15 January 2027
   so installations can catch up. Keep routines short by merging or removing a
   rule, step or practice for each one added.
