@@ -7,10 +7,7 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
-- Hold unrelated commits, explain changed release heads and separate deployment from publication.
-- Restore the slim trial variant and check the default pilot offline.
-- Use skills 1.12.1 and keep its critical update block in place.
-- Realign diagram citations with the current instructions and trial files.
+- The new-issue page lists the private security report once: GitHub adds its own entry.
 
 ## [1.0.0] - 2026-12-21
 
