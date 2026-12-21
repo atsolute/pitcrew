@@ -73,6 +73,9 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   from the version section. The maintainer approves the merge and the publication
   in one yes, because the merge already reaches every install and the workflow
   checks the tag again. Anything that differs from that approval is asked again.
+- Keep merge commits for releases so `dev` fast-forwards to `main` afterwards and
+  its lead over `main` counts exactly what is unreleased. Merge commits take the
+  pull request title and description, so `main` names each release.
 - Keep releases immutable so a version always identifies the same contents.
   Retry a failed publication on the same tag. Correct released contents in a new patch.
 - Limit write access because it controls who can merge and tag. Revisit that
