@@ -5,6 +5,11 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Orca guidance: name a worker's report differently from its brief by more than letter case,
+  since Windows and macOS file names usually ignore case.
+
 ### Fixed
 
 - The new-issue page lists the private security report once: GitHub adds its own entry.

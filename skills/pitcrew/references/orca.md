@@ -84,7 +84,9 @@ Write the specification to a file (`--spec-file`), and in it:
 - Give the purpose and exclusions, including decisions and measured workarounds to leave alone.
 - **Where the result goes:** a long report as a file in the worker's worktree, not
   committed; the worker's `worker_done` carries only a short summary and the report's path.
-  Copy it out before the worktree is removed. A worker that finished is `succeeded` even
+  Copy it out before the worktree is removed, under a name that differs from the
+  specification's by more than letter case: Windows and macOS file names usually ignore
+  case, so a report saved as `REVIEW-A.md` replaces a brief named `review-a.md`. A worker that finished is `succeeded` even
   when it found faults; `failed` means it could not finish (Orca's guide).
 - **Give only limits the owner set or the tool enforces.** Check there is enough time or
   allowance for the work. Say whether to finish quickly or use it fully. Invent no countdown.
