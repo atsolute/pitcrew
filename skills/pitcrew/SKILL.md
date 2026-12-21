@@ -1,6 +1,8 @@
 ---
 name: pitcrew
 license: MIT
+metadata:
+  version: "1.0.1"
 description: >-
   Pick up repository work where the last agent left it and hand it on to the next.
   Use /pitcrew start or $pitcrew start. Jobs are start, end, setup, check, release,

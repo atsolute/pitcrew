@@ -19,10 +19,10 @@ Update any document a change makes inaccurate in the same commit.
   to `main`. Obtain the maintainer's approval after review and use a merge commit.
   - Title it `Release vX.Y.Z: <what it brings>`. On the branch being released, move
     the notes into a dated version section below the empty `[Unreleased]` heading,
-    update the links and align plugin versions. Ask once to merge the exact head
+    update the links and align the plugin and skill versions. Ask once to merge the exact head
     and publish `vX.Y.Z`. That yes covers pushing a signed annotated tag on the merge.
     [release.yml](.github/workflows/release.yml) reruns CI, verifies the signature,
-    ancestry on `main` and both plugin versions, then publishes a GitHub Release
+    ancestry on `main`, both plugin versions and the skill's version, then publishes a GitHub Release
     from the matching section of [CHANGELOG.md](CHANGELOG.md).
   - For an urgent fix when `dev` is not ready, branch `hotfix/<name>` from
     the latest `main`. Include only the fix, with no database changes. Use a
@@ -113,5 +113,5 @@ The [offline probes](evals/trial/README.md) cannot establish that a live agent i
 | Open work or the next session | `PLAN.md` |
 | A standing instruction or decision and its reason | `MEMORY.md` |
 | Agent settings or plugins | `.claude/settings.json`, `CLAUDE.md`, plugin manifests and marketplaces |
-| A release version | `CHANGELOG.md`, both plugin manifests and the Claude Code marketplace |
+| A release version | `CHANGELOG.md`, both plugin manifests, the Claude Code marketplace and `metadata.version` in `skills/pitcrew/SKILL.md` |
 | A diagram or its sources | [Redraw it](docs/diagrams/README.md#redrawing-one) |

@@ -7,9 +7,16 @@ described in [`learning.md`](learning.md); remove what stops being used.
 
 Choose one route per agent for Pitcrew. Alongside the installer below, the choices are
 the Claude Code plugin, the Codex marketplace plugin and `gh skill install atsolute/pitcrew`.
-[Start](start.md) never updates a skill. It reminds the owner to update Pitcrew through
-the original installer. Project copies from `npx skills` follow the project's lock and
-restore command.
+[Start](start.md) never updates a skill. When a newer Pitcrew release is out, it tells the
+owner how to update through the original installer. Project copies from `npx skills`
+follow the project's lock and restore command.
+
+| Installed with | Update Pitcrew with |
+|---|---|
+| `npx skills` | `npx skills update pitcrew -g`, or `-p` for a project copy |
+| Claude Code plugin | `claude plugin update pitcrew@pitcrew`, then restart. Auto-update for the marketplace in `/plugin` does it at each start |
+| Codex plugin | `codex plugin marketplace upgrade pitcrew`, then `codex plugin add pitcrew@pitcrew` |
+| `gh skill` | `gh skill update pitcrew` |
 
 Install or update a skill only when the owner asks for that skill. For a global copy from
 this installer use Node 22.20 or newer and `npx skills@1.12.1 update <skill> -g`. For any

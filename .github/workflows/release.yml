@@ -37,7 +37,7 @@ jobs:
             .object.type == "commit" and .object.sha == $commit'
           gh api "$repo/compare/$commit...main" --jq .merge_base_commit.sha | grep -Fx "$commit"
           echo "object=$object" >> "$GITHUB_OUTPUT"
-      - name: Match both plugins and extract the release notes
+      - name: Match both plugins and the skill, and extract the release notes
         id: notes
         env:
           TAG: ${{ github.ref_name }}
@@ -47,6 +47,7 @@ jobs:
           for file in .claude-plugin/plugin.json .codex-plugin/plugin.json; do
             jq -e --arg version "$version" '.version == $version' "$file"
           done
+          grep -Fx "  version: \"$version\"" skills/pitcrew/SKILL.md
           awk -v heading="[$version]" '
             /^## / { active = ($2 == heading); if (active) count++; next }
             /^\[[^]]+\]: / { active = 0 }

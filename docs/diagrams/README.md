@@ -19,7 +19,8 @@ plugin and `gh skill`.
 
 ![Start reports and waits for the owner to choose work, the agent checks and commits it, and End session cleans up and records the handoff.](session.svg)
 
-Start never updates Pitcrew. It reminds the owner to use the original installer.
+Start never updates Pitcrew. When a newer release is out, it tells the owner to use the
+original installer.
 Project copies follow project restore. In product repositories, agents write
 Proposed ADRs in `docs/decisions/`. Only the owner can accept them, and only
 Accepted records bind.
@@ -39,7 +40,7 @@ on `dev`. Outside contributions target `dev` by pull request.
 Normally the pull request comes from `dev`. For an urgent fix, branch
 `hotfix/<name>` from `main` and bring the confirmed merge back into `dev`
 immediately. The workflow checks the signed `vX.Y.Z` tag, ancestry on `main`,
-both plugin versions and the matching section of `CHANGELOG.md`.
+both plugin versions, the skill's version and the matching section of `CHANGELOG.md`.
 
 ## One Orca worker
 

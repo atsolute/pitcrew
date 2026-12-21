@@ -90,9 +90,12 @@ on the owner. An agent's own memory holds only what this machine alone needs.
 - **Before any install or restore**, check each destination and its parents up to
   the checkout root, including ignored folders. Hold and report the step if a path
   is shared, linked, redirected outside the checkout or uncertain.
-- **Pitcrew's own copy is never updated at Start.** Identify the loaded copy and its
-  installer, and remind the owner to update through that installer
-  ([`toolbox.md`](toolbox.md)). Never switch installers. That adds a second copy.
+- **Pitcrew's own copy is never updated at Start.** Compare the loaded copy's version
+  (`metadata.version` in its `SKILL.md`) with the latest release
+  (`gh release view -R atsolute/pitcrew --json tagName,url`). Only if the release is newer,
+  or either cannot be read, tell the owner, with the release link and the update command
+  for the copy's installer ([`toolbox.md`](toolbox.md)). Never switch installers. That adds
+  a second copy.
 - The runtime version the project needs, its dependencies installed as recorded in
   "Start the project" (for Node, the package manager its lock file names: `npm ci`,
   `pnpm install --frozen-lockfile`, …; never an install that rewrites the lock file), and the

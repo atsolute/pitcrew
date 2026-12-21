@@ -68,7 +68,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   a compatible addition is minor, and a fix or rewording is a patch.
 - Keep one source for release notes. Add each change under `[Unreleased]` in
   [the changelog](CHANGELOG.md). For release, move the entries into a dated version
-  section below the empty `[Unreleased]` heading. Update the links and align the plugins.
+  section below the empty `[Unreleased]` heading. Update the links and align the plugins
+  and the skill's `metadata.version`, which Start compares with the latest release.
   A signed `vX.Y.Z` tag on the approved merge starts [publication](.github/workflows/release.yml)
   from the version section. The maintainer approves the merge and the publication
   in one yes, because the merge already reaches every install and the workflow
