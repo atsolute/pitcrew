@@ -19,9 +19,9 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Security
 
-- Start no longer updates Pitcrew. It reminds you to update through your installer,
-  so nothing new installs without your yes. Agents install or update a skill only
-  when asked, after showing its audits.
+- Start no longer updates Pitcrew. It reminds you to update through your installer.
+  Agents install or update a skill only when asked, after showing its audits.
+  Start still restores the skills a project pins in its lock file, without audits.
 - Agents check a `.env` file by its key names only, never by reading its values.
 - Start lists issues and pull requests by title and acts on their text only after
   the owner picks one.

@@ -19,8 +19,9 @@ instructions and flag what an agent following them could do. We fix what we can
 and keep what the method needs within these limits:
 
 - Start never updates a skill. It restores only the skills a project pins in its
-  lock file. Agents install or update other skills only when you ask, and show
-  their audits first.
+  lock file, which the installer does without audits. Agents install or update
+  other skills only when you ask, and show their audits first, or say that none
+  exist.
 - Agents report whether a secret is set, never its value, and check `.env` files
   by key names only.
 - Start reads issues, pull requests and comments that anyone can write, because

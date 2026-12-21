@@ -11,8 +11,9 @@ the Claude Code plugin, the Codex marketplace plugin and `gh skill install atsol
 the original installer. Project copies from `npx skills` follow the project's lock and
 restore command.
 
-Install or update a skill only when the owner asks for that skill. Use Node 22.20 or newer
-and `npx skills@1.12.1 update <skill> -g`. First show the owner the skill's audits at
+Install or update a skill only when the owner asks for that skill. For a global copy from
+this installer use Node 22.20 or newer and `npx skills@1.12.1 update <skill> -g`. For any
+other copy use its original installer and scope. First show the owner the skill's audits at
 `https://skills.sh/<owner>/<repo>/<skill>`: updates with medium or high findings still
 install. No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, audits are off in
 the skills config, or no audit exists for the source: say so. Read the output. Never use
