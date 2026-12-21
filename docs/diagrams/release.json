@@ -1,0 +1,269 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "How Pitcrew publishes a release",
+    "locale": "en",
+    "output": "release.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/atsolute/pitcrew.git",
+      "revision": "v1.0.0",
+      "link_mode": "local-only"
+    },
+    "parentHref": "overview.html"
+  },
+  "mainPath": [
+    "review",
+    "checked",
+    "merged",
+    "verify",
+    "published"
+  ],
+  "states": [
+    {
+      "id": "review",
+      "type": "start",
+      "label": "Owner reviews",
+      "sublabel": "scope and risks",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 3,
+          "end_line": 18
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 17,
+          "end_line": 19
+        },
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 79,
+          "end_line": 81
+        }
+      ]
+    },
+    {
+      "id": "checked",
+      "type": "decision",
+      "label": "Check PR to main",
+      "sublabel": "check exact head",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 22,
+          "end_line": 41
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 17,
+          "end_line": 19
+        }
+      ]
+    },
+    {
+      "id": "merged",
+      "type": "active",
+      "label": "Merged on main",
+      "sublabel": "pinned head",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 42,
+          "end_line": 48
+        },
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 49,
+          "end_line": 55
+        },
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 79,
+          "end_line": 84
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "type": "decision",
+      "label": "Workflow checks",
+      "sublabel": "tag, plugins, notes",
+      "sources": [
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 1,
+          "end_line": 16
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 24,
+          "end_line": 56
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 59,
+          "end_line": 77
+        }
+      ]
+    },
+    {
+      "id": "published",
+      "type": "success",
+      "label": "GitHub Release",
+      "sublabel": "CHANGELOG.md",
+      "sources": [
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 50,
+          "end_line": 77
+        },
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 63,
+          "end_line": 68
+        }
+      ]
+    },
+    {
+      "id": "hotfix",
+      "type": "neutral",
+      "label": "hotfix/<name>",
+      "sublabel": "from latest main",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 79,
+          "end_line": 84
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "success",
+      "label": "Update dev",
+      "sublabel": "bring main back",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 69,
+          "end_line": 71
+        },
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 79,
+          "end_line": 84
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "type": "waiting",
+      "label": "Publish blocked",
+      "sublabel": "inspect failure",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 63,
+          "end_line": 66
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 59,
+          "end_line": 77
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "review-checked",
+      "from": "review",
+      "to": "checked",
+      "label": "dev"
+    },
+    {
+      "id": "checked-merged",
+      "from": "checked",
+      "to": "merged",
+      "label": "owner OK"
+    },
+    {
+      "id": "merged-verify",
+      "from": "merged",
+      "to": "verify",
+      "label": "signed vX.Y.Z"
+    },
+    {
+      "id": "verify-published",
+      "from": "verify",
+      "to": "published",
+      "label": "pass"
+    },
+    {
+      "id": "review-hotfix",
+      "from": "review",
+      "to": "hotfix",
+      "label": "urgent fix"
+    },
+    {
+      "id": "hotfix-checked",
+      "from": "hotfix",
+      "to": "checked",
+      "label": "fix only"
+    },
+    {
+      "id": "merged-sync",
+      "from": "merged",
+      "to": "sync",
+      "label": "hotfix"
+    },
+    {
+      "id": "published-sync",
+      "from": "published",
+      "to": "sync",
+      "label": "regular"
+    },
+    {
+      "id": "verify-held",
+      "from": "verify",
+      "to": "held",
+      "label": "fail"
+    },
+    {
+      "id": "held-verify",
+      "from": "held",
+      "to": "verify",
+      "label": "retry"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Only the owner starts and approves one",
+      "items": [
+        "The request starts a review of what changed, in the owner's terms.",
+        "Their word to merge covers that release only.",
+        "Settle review findings and recheck any new head. With approval, push a signed annotated tag on the confirmed merge."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "What the workflow verifies",
+      "items": [
+        "Run repository checks. Verify the signed tag and ancestry on main, then match both plugin versions.",
+        "Require one matching changelog section and recheck the tag before publishing. Retry on the same tag. Correct bad contents in a new patch release."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Urgent fixes",
+      "items": [
+        "Branch from main when dev is not ready. No database changes. Use the same checks and approval.",
+        "Merge main back into dev immediately after confirmation. Check and push before deleting the hotfix branch."
+      ]
+    }
+  ]
+}

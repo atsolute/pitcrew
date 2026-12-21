@@ -1,0 +1,118 @@
+# Toolbox
+
+Skills, tools and settings worth having on every machine. Add to the list as
+described in [`learning.md`](learning.md); remove what stops being used.
+
+## Agent skills, per machine
+
+Choose one route per agent for Pitcrew. Alongside the installer below, the choices are
+the Claude Code plugin, the Codex marketplace plugin and `gh skill install atsolute/pitcrew`.
+[Start](start.md) updates only a recognised global `npx skills` copy of Pitcrew.
+Project copies from that installer follow the project's lock and restore command.
+For other routes or any doubt it reminds the owner to use the original installer.
+
+Use Node 22.20 or newer. Update each approved global skill from this installer with
+`npx skills@1.12.1 update <skill> -g`.
+No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, audits are off in the
+skills config, or no audit exists for the source: then say so, and leave the update to the
+owner unless they asked for it. Read the output. Never use `--bypass-audit`
+or `-y` for updates. `-y` accepts even critical findings. On a block, leave
+the copy alone and tell the owner. Updates with medium or high findings can still install. Report
+any warning at once with the review link, before the next session. Wait for the
+owner's approval before relying on the new copy. Report stale audits too. A block
+stops the rest of an update of several skills: update the others by name.
+
+| Skill | For | Install |
+|---|---|---|
+| `pitcrew` | This method | `npx skills@1.12.1 add atsolute/pitcrew --skill pitcrew -g -a '*'` |
+| `archify` | Architecture, workflow and sequence diagrams as standalone HTML. Build at most three at once: each opens a browser, and too many can stall | `npx skills@1.12.1 add tt-a1i/archify --skill archify -g -a claude-code -a codex -a antigravity` |
+
+Without a terminal, as agents run, npx downloads the CLI without asking, so no flag is
+needed. If an agent cannot tell which agents the person uses, it hands the command to
+the person to run.
+
+Installing or updating a **private** skill clones it over HTTPS. On Windows, Git Credential
+Manager asks in a popup which GitHub account to use when it holds more than one, and the
+install seems to hang until someone picks; an agent cannot see the popup. Tell the person,
+and offer to set the account once (`git config --global credential.https://github.com.username
+<account>`; ask first, it is their setting, and say it picks that account for every GitHub
+HTTPS operation on the machine, so it suits a person with one main account).
+
+Skills a project needs (its stack, its providers) are pinned in the project instead: a
+`skills-lock.json` restored with `npx skills@1.12.1 install --frozen-lockfile -a <agents>`, and for Node
+projects the `agents-setup.mjs` asset. Review the lock before restoring. The CLI skips
+audits for locked restores and links skills for the selected agents. Preserve local
+edits before running it directly. It can replace modified copies.
+
+The script restores git sources for Codex in a scratch folder. It copies in only
+missing skills and manages Claude Code links in the project.
+It reports missing skills from local paths or packages and folders without `SKILL.md`.
+It leaves a version 1 lock alone until the move below. It refuses linked
+destination folders and leaves conflicting Claude links in place for review
+([`setup.md`](setup.md), "The project's skills"). Use the same `skills` CLI version
+everywhere, since it wrote the lock file: 1.7.4 rewrites a version 2 lock as version 1, and
+1.12.1 refuses a version 1 lock under `--frozen-lockfile`.
+
+**Moving a project's skills to 1.12.1** is a change of its own, never part of a Start or a
+restore. In a fresh clone of the working branch, run
+`npx skills@1.12.1 install --no-frozen-lockfile -a <agents>` once (the flag matters: in CI the
+restore is strict by default). Then read the new `skills-lock.json`: version 2, every skill
+with a `computedHash`, and each from a git source (`sourceType` `github`, `gitlab` or `git`)
+with its `commit`; report any skill without them rather than committing.
+Commit the lock, with the setup script's pin moved to 1.12.1 in the same commit. If the
+command fails, put the old lock back (`git checkout skills-lock.json`) before trying again: a
+half-written lock can block the strict restore (from the CLI source, failure case untested).
+
+## Agent settings
+
+| Setting | Where | Tried |
+|---|---|---|
+| No co-author trailer or pull-request footer from Claude Code | `.claude/settings.json`: `"attribution": {"commit": "", "pr": "", "sessionUrl": false}` | Yes |
+| No co-author trailer from Codex | No setting since `commit_attribution` was dropped (Codex 0.172.0 ignores it): one line in `AGENTS.md` | Words only |
+| Keep Claude Code's reads inside the project | The Bash sandbox is off by default, unavailable on native Windows and leaves file tools outside it. Use `Read` denies for credentials and `permissions.blockReadsOutsideWorkingDirectories` for outside reads. | documented, not yet tried |
+| Keep Codex's reads inside the workspace | `:workspace` restricts writes and disables network access by default but allows broad reads. Choose explicit read restrictions. `danger-full-access` removes the limits. | documented, not yet tried |
+| Keep Grok's reads inside the workspace | The sandbox starts off and the workspace profile allows broad reads. Use a strict profile and a deny list. Windows enforcement is unconfirmed. | documented, not yet tried |
+
+**Grok hook warning with Orca** (Windows, Grok 1.0.112).
+If `grok inspect --json` reports unsupported `async` on `UserPromptSubmit` from
+`~/.claude/settings.json`, check that Orca's native Grok hooks are present. If Grok
+needs none of the imported Claude hooks, set `hooks = false` under `[compat.claude]`
+in `~/.grok/config.toml` with the owner's approval. This affects every project.
+Leave Claude's settings intact. Restart Grok and check `/hooks` for the native hooks
+and `hookLoadErrors` for zero errors. The inspection list can still include disabled hooks.
+
+## Checking a running app
+
+- **Headless browser on the machine itself**: Playwright with its Chromium, driven by a small
+  script in the session's scratch folder (sign in once, reuse the session, screenshot each
+  theme and width).
+- **A browser extension** that drives the owner's own browser may be on another machine:
+  check before pointing it at local servers.
+- **Screen reader without a voice** (Windows): NVDA run with its own configuration folder, the
+  voice at volume 0 and logging on, logs what it would say while a script drives the browser.
+  The window must stay in front.
+
+## Local services without containers
+
+- **A throwaway PostgreSQL**: `initdb` in a scratch folder, `pg_ctl … start` run detached
+  (a tool waiting on it otherwise hangs until its timeout), `pg_isready` polled, then stopped
+  and its folder deleted at End session. EDB's binaries work on Windows.
+- **A public address for a local server** (so a phone or webhook provider can reach it):
+  `cloudflared` or `ngrok`. Not yet tried in this method.
+
+## GitHub
+
+- `gh` for issues, pull requests, rulesets and repository settings. If `gh` reports an error
+  on creating something, list before retrying: it may have been created.
+- Dependabot alerts: free on private repositories (`gh api -X PUT
+  repos/<owner>/<repo>/vulnerability-alerts`). Secret and code scanning on private
+  repositories are paid add-ons.
+
+## Orca
+
+- Orca's own guides come with it, matched to the installed version (no install):
+  `orca skills get orchestration` for workers, and `orca-cli` for its workspaces, terminals
+  and browser. Its other guides (computer use, emulators, Jira, Linear, plugin authoring)
+  only where a project needs them. Our rules on worker agents, owner decisions and checking
+  claims still apply.
+- For current models see [`orca.md`](orca.md), "Choosing the agent and the model".

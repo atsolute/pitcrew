@@ -1,0 +1,20 @@
+{
+  "name": "pitcrew",
+  "interface": {
+    "displayName": "Pitcrew"
+  },
+  "plugins": [
+    {
+      "name": "pitcrew",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

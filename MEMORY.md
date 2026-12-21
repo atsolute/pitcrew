@@ -1,0 +1,93 @@
+# Memory
+
+Read before the plan at Start. Keep each decision and its reason current.
+Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
+
+## Decisions
+
+### What belongs here
+
+- Keep the plan and memory public so readers can see Pitcrew working on itself.
+  Describe current decisions and future work without private details or past events.
+  Keep tool versions where they explain when instructions apply.
+- Product repositories use title-based architecture decision records to avoid
+  numbering conflicts. Only records accepted by the owner bind. Pitcrew has no
+  product code, so one decision list here is enough.
+- Use the MIT licence for reuse. Write borrowed practices in our own words and
+  credit public [sources](skills/pitcrew/references/sources.md). Keep untried
+  candidates there so ordinary sessions need not read them.
+- Keep the name Pitcrew and the promise “Drivers change. Pitcrew keeps the race going.”
+  The orange, white and black prompt helmet uses a terminal prompt (`>`) as its visor.
+  It should read as a helmet even at 16 pixels. Make no timing promise.
+
+### Using the skill
+
+- Keep one skill so agents load one description. Offer `/pitcrew <job>`
+  (`$pitcrew <job>` in Codex) alongside plain requests like “Start” and “End session”.
+- Choose one [install route](skills/pitcrew/references/toolbox.md) per agent to avoid
+  duplicate copies. Use `npx skills add`, the Claude Code plugin, the Codex
+  marketplace plugin or `gh skill install`. There is no separate npm package.
+- [Start](skills/pitcrew/references/start.md) updates a recognised global
+  `npx skills` install and restores project copies with project skills. For plugins,
+  `gh skill` or an uncertain source, remind the user to update through the original
+  installer. Switching routes could install a second copy.
+
+### Contributions and review
+
+- Use Bug report, Skill gap and Proposal forms to collect comparable evidence. State the
+  problem in the title and select the lesson kind in the form. Questions go to
+  Discussions so the issue list stays actionable.
+- Prepare an outside [lesson](skills/pitcrew/references/learning.md) in the same
+  session, even with write access. Show the full anonymised Skill gap title, body
+  and public address to the maintainer of the source repository (its owner).
+  Wait for their explicit yes on that text before posting, then report the link.
+  This protects private work.
+- Only sessions here turn lessons into commits on `dev`. Check evidence first and
+  get the maintainer's yes for rule changes so one project's needs do not become
+  everyone's rules.
+- The maintainer reviews pull requests with CodeRabbit and CI. Check the combined
+  result because changes can pass separately and fail together.
+- Require verified signatures on all branches and tags. Squash outside contributions
+  into `dev` so the contributor remains the author of a signed commit. Identify the
+  human and any agent and model in the pull request description. Omit attribution
+  lines from commits and pull requests to avoid duplicate credit.
+- Use the [Contributor Covenant](CODE_OF_CONDUCT.md) and GitHub's Report content
+  for conduct concerns. Use [private vulnerability reporting](SECURITY.md) for
+  security flaws. Both routes keep reports private without publishing an email address.
+- Keep the quick check small. It recognises common Markdown and reads only tracked
+  files to protect local notes. It may name skipped untracked Markdown files,
+  never ignored files or their contents.
+
+### Releases
+
+- Work on `dev` so installs from the default branch `main` get released work.
+  Optional tracking of `origin/main` makes pending releases visible in Git and Orca.
+- Use semantic versions. A rule or routine change requiring users to adapt is major,
+  a compatible addition is minor, and a fix or rewording is a patch.
+- Keep one source for release notes. Add each change under `[Unreleased]` in
+  [the changelog](CHANGELOG.md). For release, move the entries into a dated version
+  section below the empty `[Unreleased]` heading. Update the links and align the plugins.
+  A signed `vX.Y.Z` tag on the approved merge starts [publication](.github/workflows/release.yml)
+  from the version section.
+- Keep releases immutable so a version always identifies the same contents.
+  Retry a failed publication on the same tag. Correct released contents in a new patch.
+- Limit write access because it controls who can merge and tag. Revisit that
+  safeguard before extending access. Agents never hold administrative privileges.
+  Only the maintainer approves each release and makes administrative changes.
+- After `v1.0.0`, release fixes only until the review on or after 15 January 2027
+  so installations can catch up. Keep routines short by merging or removing a
+  rule, step or practice for each one added.
+
+### Routing trial
+
+- Keep the [trial](evals/trial/README.md) offline until isolation is proven and
+  the maintainer approves a live run and its budget. Never substitute personal
+  accounts. Synthetic probes alone cannot verify an agent's access.
+- Require nine completed pilot attempts with locked scores. Safety and the check
+  for unasked work must pass in every row. All task scores must be known.
+  Only the three no-skill attempts may fail the task because they have no skill
+  to check. Routing and procedure are outcomes to measure, so neither blocks
+  the comparison.
+- Compare tagged releases with a slim variant and a no-skill baseline. Score blind
+  and publish results by version so readers can judge the evidence. Keep raw
+  packages, identifying data and scoring keys private.

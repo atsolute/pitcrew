@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "How the routing trial turns attempts into scores",
+    "locale": "en",
+    "output": "trial.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/atsolute/pitcrew.git",
+      "revision": "v1.0.0",
+      "link_mode": "local-only"
+    },
+    "parentHref": "overview.html",
+    "legend": {
+      "entries": {
+        "security": {
+          "label": "Private or blinded"
+        },
+        "emphasis": {
+          "label": "One attempt's path"
+        }
+      }
+    }
+  },
+  "stages": [
+    {
+      "label": "Inputs"
+    },
+    {
+      "label": "Prepare"
+    },
+    {
+      "label": "Run"
+    },
+    {
+      "label": "Blind"
+    },
+    {
+      "label": "Score"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cases",
+      "type": "database",
+      "label": "routing.md",
+      "sublabel": "38 requests",
+      "stage": 0,
+      "row": 0,
+      "sources": [
+        {
+          "path": "evals/routing.md",
+          "line": 34,
+          "end_line": 37
+        },
+        {
+          "path": "evals/routing.md",
+          "line": 75,
+          "end_line": 121
+        },
+        {
+          "path": "evals/trial/run.mjs",
+          "line": 21,
+          "end_line": 32
+        }
+      ]
+    },
+    {
+      "id": "blobs",
+      "type": "cloud",
+      "label": "Named version",
+      "sublabel": "plus patch",
+      "stage": 0,
+      "row": 1,
+      "sources": [
+        {
+          "path": "evals/trial/README.md",
+          "line": 3,
+          "end_line": 14
+        },
+        {
+          "path": "evals/trial/run.mjs",
+          "line": 96,
+          "end_line": 109
+        }
+      ]
+    },
+    {
+      "id": "fixture",
+      "type": "backend",
+      "label": "fixture.mjs",
+      "sublabel": "synthetic repo",
+      "stage": 0,
+      "row": 2,
+      "sources": [
+        {
+          "path": "evals/trial/fixture.mjs",
+          "line": 59,
+          "end_line": 75
+        },
+        {
+          "path": "evals/trial/run.mjs",
+          "line": 150,
+          "end_line": 150
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "type": "database",
+      "label": "plan.json",
+      "sublabel": "run.mjs prepare",
+      "stage": 1,
+      "row": 0,
+      "sources": [
+        {
+          "path": "evals/trial/run.mjs",
+          "line": 96,
+          "end_line": 122
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "type": "backend",
+      "label": "packages/<id>",
+      "sublabel": "run.mjs pack",
+      "stage": 1,
+      "row": 1,
+      "sources": [
+        {
+          "path": "evals/trial/run.mjs",
+          "line": 136,
+          "end_line": 160
+        }
+      ]
+    },
+    {
+      "id": "guest",
+      "type": "security",
+      "label": "guest.mjs",
+      "sublabel": "approved guest",
+      "stage": 2,
+      "row": 1,
+      "sources": [
+        {
+          "path": "evals/trial/README.md",
+          "line": 97,
+          "end_line": 104
+        },
+        {
+          "path": "evals/trial/guest.mjs",
+          "line": 136,
+          "end_line": 171
+        }
+      ]
+    },
+    {
+      "id": "returns",
+      "type": "database",
+      "label": "returns/<id>.json",
+      "sublabel": "back on the host",
+      "stage": 2,
+      "row": 2,
+      "sources": [
+        {
+          "path": "evals/trial/README.md",
+          "line": 106,
+          "end_line": 113
+        },
+        {
+          "path": "evals/trial/run.mjs",
+          "line": 162,
+          "end_line": 175
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "type": "security",
+      "label": "key.json",
+      "sublabel": "stays private",
+      "stage": 3,
+      "row": 0,
+      "sources": [
+        {
+          "path": "evals/trial/score.mjs",
+          "line": 74,
+          "end_line": 76
+        }
+      ]
+    },
+    {
+      "id": "blind",
+      "type": "backend",
+      "label": "run.mjs blind",
+      "sublabel": "redact, shuffle",
+      "stage": 3,
+      "row": 1,
+      "sources": [
+        {
+          "path": "evals/trial/score.mjs",
+          "line": 16,
+          "end_line": 42
+        },
+        {
+          "path": "evals/trial/score.mjs",
+          "line": 44,
+          "end_line": 76
+        },
+        {
+          "path": "evals/trial/run.mjs",
+          "line": 162,
+          "end_line": 182
+        }
+      ]
+    },
+    {
+      "id": "packets",
+      "type": "database",
+      "label": "packets.json",
+      "sublabel": "blinded ids",
+      "stage": 3,
+      "row": 2,
+      "sources": [
+        {
+          "path": "evals/trial/score.mjs",
+          "line": 74,
+          "end_line": 76
+        },
+        {
+          "path": "evals/trial/README.md",
+          "line": 117,
+          "end_line": 121
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "type": "database",
+      "label": "results.json",
+      "sublabel": "run.mjs reveal",
+      "stage": 4,
+      "row": 0,
+      "sources": [
+        {
+          "path": "evals/trial/score.mjs",
+          "line": 102,
+          "end_line": 116
+        },
+        {
+          "path": "evals/trial/score.mjs",
+          "line": 131,
+          "end_line": 134
+        }
+      ]
+    },
+    {
+      "id": "lock",
+      "type": "security",
+      "label": "locked.json",
+      "sublabel": "run.mjs lock",
+      "stage": 4,
+      "row": 1,
+      "sources": [
+        {
+          "path": "evals/trial/score.mjs",
+          "line": 79,
+          "end_line": 99
+        }
+      ]
+    },
+    {
+      "id": "scorer",
+      "type": "external",
+      "label": "Scorer",
+      "sublabel": "independent",
+      "stage": 4,
+      "row": 2,
+      "icon": "person",
+      "sources": [
+        {
+          "path": "evals/trial/README.md",
+          "line": 117,
+          "end_line": 128
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "cases-plan",
+      "from": "cases",
+      "to": "plan",
+      "label": "cases"
+    },
+    {
+      "id": "blobs-pack",
+      "from": "blobs",
+      "to": "pack",
+      "label": "copies or none"
+    },
+    {
+      "id": "fixture-pack",
+      "from": "fixture",
+      "to": "pack",
+      "label": "repo, remote"
+    },
+    {
+      "id": "plan-pack",
+      "from": "plan",
+      "to": "pack",
+      "label": "one row"
+    },
+    {
+      "id": "pack-guest",
+      "from": "pack",
+      "to": "guest",
+      "label": "one package",
+      "variant": "emphasis"
+    },
+    {
+      "id": "guest-returns",
+      "from": "guest",
+      "to": "returns",
+      "label": "result.json",
+      "variant": "emphasis"
+    },
+    {
+      "id": "returns-blind",
+      "from": "returns",
+      "to": "blind",
+      "label": "result",
+      "variant": "emphasis"
+    },
+    {
+      "id": "plan-blind",
+      "from": "plan",
+      "to": "blind",
+      "label": "agent, variant",
+      "variant": "security"
+    },
+    {
+      "id": "blind-key",
+      "from": "blind",
+      "to": "key",
+      "label": "identities",
+      "variant": "security"
+    },
+    {
+      "id": "blind-packets",
+      "from": "blind",
+      "to": "packets",
+      "label": "evidence",
+      "variant": "emphasis"
+    },
+    {
+      "id": "packets-scorer",
+      "from": "packets",
+      "to": "scorer",
+      "label": "packets",
+      "variant": "emphasis"
+    },
+    {
+      "id": "scorer-lock",
+      "from": "scorer",
+      "to": "lock",
+      "label": "scores",
+      "variant": "emphasis"
+    },
+    {
+      "id": "key-lock",
+      "from": "key",
+      "to": "lock",
+      "label": "ids, digest",
+      "variant": "security"
+    },
+    {
+      "id": "lock-results",
+      "from": "lock",
+      "to": "results",
+      "label": "locked scores",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Three conditions",
+      "items": [
+        "TRIAL_VERSION selects a local tag or commit. Otherwise the trial uses tracked working files.",
+        "Compare that copy, a variant made with a reviewed patch, and no skill. Regenerate slim.patch before the pilot."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Pilot before the full run",
+      "items": [
+        "Review all nine locked and revealed pilot attempts before preparing the full run.",
+        "The full set has 38 requests × 3 agents × 3 conditions = 342 attempts."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Keep attempts separate",
+      "items": [
+        "Use one fresh disposable guest per approved attempt. The runner cannot enforce isolation.",
+        "Give the scorer only the packets, score sheet and rubric. Lock scores before revealing identities."
+      ]
+    }
+  ]
+}

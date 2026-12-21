@@ -1,0 +1,77 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event.created && !github.event.deleted
+    uses: ./.github/workflows/check.yml
+
+  verify:
+    needs: check
+    runs-on: ubuntu-latest
+    outputs:
+      tag_object: ${{ steps.tag.outputs.object }}
+      notes: ${{ steps.notes.outputs.body }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify the signed annotated tag and its ancestry on main
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          object=$(gh api "$repo/git/ref/tags/$TAG" | jq -er '.object | select(.type == "tag") | .sha')
+          commit=$(git rev-parse HEAD)
+          gh api "$repo/git/tags/$object" | jq -e --arg tag "$TAG" --arg commit "$commit" '
+            .verification.verified == true and .tag == $tag and
+            .object.type == "commit" and .object.sha == $commit'
+          gh api "$repo/compare/$commit...main" --jq .merge_base_commit.sha | grep -Fx "$commit"
+          echo "object=$object" >> "$GITHUB_OUTPUT"
+      - name: Match both plugins and extract the release notes
+        id: notes
+        env:
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          version=${TAG#v}
+          for file in .claude-plugin/plugin.json .codex-plugin/plugin.json; do
+            jq -e --arg version "$version" '.version == $version' "$file"
+          done
+          awk -v heading="[$version]" '
+            /^## / { active = ($2 == heading); if (active) count++; next }
+            /^\[[^]]+\]: / { active = 0 }
+            active { print }
+            END { if (count != 1) exit 1 }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes"
+          echo "body=$(base64 -w0 "$RUNNER_TEMP/notes")" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the verified tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          OBJECT: ${{ needs.verify.outputs.tag_object }}
+          NOTES: ${{ needs.verify.outputs.notes }}
+        shell: bash
+        run: |
+          test -n "$NOTES"
+          echo "$NOTES" | base64 -d > "$RUNNER_TEMP/notes"
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$OBJECT"
+          gh release create "$TAG" --verify-tag --title "Pitcrew $TAG" --notes-file "$RUNNER_TEMP/notes"

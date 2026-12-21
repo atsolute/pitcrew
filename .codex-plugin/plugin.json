@@ -1,0 +1,24 @@
+{
+  "name": "pitcrew",
+  "version": "1.0.0",
+  "description": "Help coding agents pick up where the last session stopped, keep project documents current and check changes before release.",
+  "author": {
+    "name": "Atsolute"
+  },
+  "homepage": "https://github.com/atsolute/pitcrew",
+  "repository": "https://github.com/atsolute/pitcrew",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "coding-agents",
+    "workflow",
+    "handoff"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Pitcrew",
+    "shortDescription": "Help coding agents pick up where the last session stopped, keep project documents current and check changes before release.",
+    "developerName": "Atsolute",
+    "category": "Developer Tools"
+  }
+}

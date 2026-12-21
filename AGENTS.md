@@ -1,0 +1,117 @@
+# Notes for agents working on this code
+
+Pitcrew is an Agent Skill for handing work from one coding session to the next.
+Read the [README](README.md) for what it does and [Contributing](CONTRIBUTING.md)
+for how to change it. People and agents here follow [Pitcrew](skills/pitcrew/SKILL.md).
+This file supplies the rules specific to this repository and takes precedence here.
+Update any document a change makes inaccurate in the same commit.
+
+## Project specifics
+
+- **Owner**: the maintainer decides rule changes and alone may request a release.
+- **Documents**: read [MEMORY.md](MEMORY.md) before [PLAN.md](PLAN.md) at Start.
+  The plan's handoff is headed [Next session](PLAN.md#next-session).
+- **Branches**: work on `dev` in the Pitcrew repository on GitHub (`origin`).
+  Installs take `main`, the release branch and GitHub default. Sign every commit
+  on every branch and sign every tag. Never force-push or delete `dev` or `main`.
+  The maintainer reviews issues and pull requests. CodeRabbit reviews pull requests
+  alongside CI. For a release, check the exact head of the pull request from `dev`
+  to `main`. Obtain the maintainer's approval after review and use a merge commit.
+  - Title it `Release vX.Y.Z: <what it brings>`. On the branch being released, move
+    the notes into a dated version section below the empty `[Unreleased]` heading,
+    update the links and align plugin versions. Push a signed annotated `vX.Y.Z` tag
+    on the approved merge only with permission to publish.
+    [release.yml](.github/workflows/release.yml) reruns CI, verifies the signature,
+    ancestry on `main` and both plugin versions, then publishes a GitHub Release
+    from the matching section of [CHANGELOG.md](CHANGELOG.md).
+  - For an urgent fix when `dev` is not ready, branch `hotfix/<name>` from
+    the latest `main`. Include only the fix, with no database changes. Use a
+    separate pull request into `main` with the same checks, review, approval,
+    merge and tag process. Immediately merge the updated `main` back into `dev`,
+    check and push the result, then remove the hotfix branch.
+  - Squash-merge outside pull requests into `dev`, keeping the contributor as author.
+    Only sessions here commit [lessons](skills/pitcrew/references/learning.md).
+  - To show unreleased work in Git and Orca, local `dev` may track `origin/main`
+    while pushing to `origin/dev`. With local `dev` checked out, set this once
+    per clone and verify the push destination.
+
+    ```sh
+    git branch --set-upstream-to=origin/main dev
+    git config push.default current
+    git config branch.dev.pushRemote origin
+    git rev-parse --abbrev-ref '@{push}'
+    git push --dry-run
+    ```
+
+    On `dev` use `git pull --ff-only origin dev`. A plain pull takes `main` with this setup.
+- **Start the project**: use Git and Node.js 26. Nothing to install or run.
+  The quick check is `node scripts/check.mjs`.
+- **After release**: no deploy. Verify the published tag and notes, bring the merge
+  back to `dev` and keep `[Unreleased]`. Each install updates by its own route.
+- **Checks, cheapest first**:
+  1. `node scripts/check.mjs` checks tracked files. Stage new files first.
+  2. Run `node scripts/check.mjs --private-names < <your list>` locally, replacing
+     `<your list>` with the path to a private pattern file outside the repository.
+     See [Private names](CONTRIBUTING.md#private-names) for the format and PowerShell.
+  3. Run `node evals/trial/verify.mjs` offline.
+  4. Try a changed routine on a scratch repository.
+  5. For a description or job table change, use the [routing set](evals/routing.md).
+
+  The required CI check for merging into `main` is [offline](.github/workflows/check.yml).
+- **Hazards**: merging into `main` reaches every install on update. Pushing a
+  release tag triggers publication. Released tags are immutable. Live trials can
+  spend money or expose data. Keep them offline until the [conditions](MEMORY.md#routing-trial) hold.
+- **Machines**: not recorded here. Each contributor uses their own.
+- **Sibling repositories**: none.
+- **Agent tooling**: Orca is optional. Workers may be Codex, Grok or Antigravity,
+  never Claude. For development worktrees use `--base-branch origin/dev` and
+  verify the expected commit before editing. No bot, automations or project skills to restore.
+- **Start adds**: nothing.
+- **End session adds**: nothing.
+- **Defaults turned off**: none.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `gh skill publish --dry-run` | Validate the skill without publishing (GitHub CLI 2.96 or newer). |
+
+## Hard rules
+
+If a task seems to require breaking a rule, stop and ask the maintainer.
+
+- Keep the skill generic. Put project facts in that project's instructions. Never invent facts.
+- Never push to `main`. Never merge into `main` or publish without the maintainer's word for that release.
+- Never print, log or commit a secret or a private name. Keep public handoffs free of history and machine details.
+- No attribution lines in commits or pull requests.
+- In every edit to the skill, keep relevant tool versions and omit dates from Pitcrew's past.
+
+## How the code is laid out
+
+- `evals/` holds the routing set, trial runner and fixtures. `scripts/` holds the
+  repository checker. Neither folder ships in the skill.
+- `skills/pitcrew/` holds the installed skill. `SKILL.md` routes jobs to `references/`.
+  `assets/` holds templates, settings and setup tools.
+- `docs/diagrams/` explains the method. `docs/assets/` holds the artwork and its build tools.
+- `.github/` holds issue forms, the pull request template, Dependabot settings and workflows.
+- `.claude-plugin/` holds the Claude Code plugin and marketplace. `.codex-plugin/`
+  holds the Codex plugin and `.agents/plugins/` its marketplace.
+
+## Things learned the hard way
+
+The quick check can miss unusual Markdown. Review links and filenames by hand too.
+The [offline probes](evals/trial/README.md) cannot establish that a live agent is isolated.
+
+## Keeping the documents true
+
+| If the change touches | Then check and update |
+|---|---|
+| Any change | Add its line under `[Unreleased]` in `CHANGELOG.md` |
+| Behaviour, commands, installation, release process or file list | `README.md` |
+| A shared rule or routine | `skills/pitcrew/SKILL.md` or the relevant reference and templates |
+| A repository rule or contribution step | `AGENTS.md`, `CONTRIBUTING.md` and the relevant GitHub templates |
+| Open work or the next session | `PLAN.md` |
+| A standing instruction or decision and its reason | `MEMORY.md` |
+| Agent settings or plugins | `.claude/settings.json`, `CLAUDE.md`, plugin manifests and marketplaces |
+| A release version | `CHANGELOG.md`, both plugin manifests and the Claude Code marketplace |
+| A diagram or its sources | [Redraw it](docs/diagrams/README.md#redrawing-one) |

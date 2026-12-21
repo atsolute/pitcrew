@@ -1,0 +1,448 @@
+diff --git a/skills/pitcrew/SKILL.md b/skills/pitcrew/SKILL.md
+index d019a7e..d48d267 100644
+--- a/skills/pitcrew/SKILL.md
++++ b/skills/pitcrew/SKILL.md
+@@ -141,4 +141,6 @@ not a rule. Other untried ones wait as candidates in `sources.md`, read only whe
+ itself is changed.
+
++Only when directed: [Orca bots](references/bot.md), [Scheduled cleanup](references/scheduled-cleanup.md), [Joining repositories](references/join.md), [Approved history rewrites](references/rewrite.md), [Trial isolation](references/isolation.md).
++
+ ## Principles behind the rules
+
+diff --git a/skills/pitcrew/references/bot.md b/skills/pitcrew/references/bot.md
+new file mode 100644
+index 0000000..9991ef9
+--- /dev/null
++++ b/skills/pitcrew/references/bot.md
+@@ -0,0 +1,41 @@
++## The Orca bot
++
++A bot is a long-lived Orca agent with its own chat and automations, created in Orca's app on
++one machine (it does not travel with git). If "Project specifics" names one:
++
++- Start asks it what it reported since the last session and carries on without waiting
++  ([`start.md`](start.md)).
++- It is report-only: it never pushes, merges, labels, closes or approves. That is this
++  method's rule, written in its instructions, not something Orca enforces: check its
++  instructions and access before relying on it. Check its findings like a worker's.
++- **Nothing wakes the coordinator when it posts** a review on a pull request (it is not a
++  worker of this session). Watch the pull request in the background until the bot's finished
++  review appears, as a review or as a comment with its findings
++  (`gh pr view <n> --json reviews,comments`, once a minute, with an upper limit), rather than
++  polling by hand. A status comment is not it: the bot may post "Working…" first.
++- Keep `AGENTS.md` current if a review should check something: the bot reviews against it.
++- **Reach it by its permanent id** in documents and routines (`orca bot list` shows it, as
++  `bot:<uuid>`): a rename changes the name, not the id. Orca has no command to rename a bot;
++  the owner does it in Orca's app, and the bot's folder keeps its old name. `orca bot set`
++  changes its model or effort, not its name (1.4.310). On a new machine, `orca bot list`
++  also lists bots on paired computers, with the route to reach them.
++- **A check of "what was released since last time" compares the release branch then and now**,
++  not commits by date: a commit made weeks ago can be released today, a move between folders
++  hides history from a path filter, and GitHub's compare lists at most 300 files.
++  Compare the two file trees by blob id.
++- **Its scheduled jobs are skipped while the machine sleeps past their missed-run grace
++  window.** On waking, Orca runs a missed job only if it is still within that window; after
++  it, the run is recorded as skipped (`orca automations runs --id <automation-id>`). On a
++  machine that sleeps, make the window cover most of the job's period (days for a weekly
++  job); Start reports skipped runs after a sleep ([`start.md`](start.md), step 2).
++  A long gap can leave a row only for the latest missed time, not one per time
++  (stablyai/orca#47794): a time with no row is neither a run nor a recorded skip. Jobs
++  staggered apart start together on waking (stablyai/orca#27545). `--limit` prints one page
++  of at most 100; follow `--cursor` back to the last session.
++- **GitHub events that arrive while Orca is closed are held** and delivered when it opens
++  again. Orca's docs give a day as the wait for a person's request while the computer
++  sleeps (1.4.310). For a GitHub event the wait is unverified. An event missed past
++  the job's grace window is folded into a skipped row.
++- **Its alert automations need the repository's alerts switched on** (Dependabot alerts at
++  least; [`check.md`](check.md)), or they have nothing to watch; code scanning and secret
++  scanning alerts raise the same event.
+diff --git a/skills/pitcrew/references/isolation.md b/skills/pitcrew/references/isolation.md
+new file mode 100644
+index 0000000..aa593f5
+--- /dev/null
++++ b/skills/pitcrew/references/isolation.md
+@@ -0,0 +1,30 @@
++- **A trial on a scratch repository inherits the person's own instructions and connected
++  accounts.** A hook in one checkout cannot prevent a fresh clone. Run trials without the
++  person's instructions, write access or connected accounts where possible (a separate
++  profile or configuration), or with substitutes. Keep planted evidence
++  where no session can read it, such as in a process's memory.
++  Name the allowed paths, commands and accounts in the trial instructions. Keep the real
++  skill checkout outside them. Tell the session to stop and report any missing input and
++  to report lessons only, even at End session. It commits nothing to the skill.
++  Pointing the home folder elsewhere is not enough on its own: also point the temporary
++  folder there (its usual path names the real profile), turn off the person's installed copy
++  of the skill in the agent's own settings (Codex finds user skills through the real
++  profile), and trust each trial folder where the agent asks for it (Grok loads no project
++  instructions or skills in an untrusted folder).
++  **Give each session its own copy of that home**, made fresh for it: sessions write there (a
++  preferences file from a "redo my preferences" case, a skill installed by a "new machine"
++  case), and every later session sharing it inherits what they wrote. Put the sign-in files in
++  for the session only and remove them after; Claude Code takes `--strict-mcp-config` and
++  `--setting-sources project,local` to leave the person's connectors and settings out. Never
++  edit a runner script while sessions use it (a shell reads it as it goes), and when stopping a
++  trial, stop the agents themselves, not only their wrappers.
++  After a trial, look for the servers its sessions started by the ports a case uses, not by
++  command line. A server running as `node server.js` can hold the folder open without
++  naming it.
++  Codex with a fresh home still brings the signed-in account's connected apps (a memory
++  service, a calendar, through its `codex_apps` server) and still finds the real profile: a
++  skill turned off in its settings drops out of its list, but a session can still search the
++  folder and read it. Use an isolated environment where the person's copy is inaccessible.
++  On Windows, `npx skills add -g` with the home pointed elsewhere still linked the skill into
++  agent folders under the real `%APPDATA%` and `%LOCALAPPDATA%`: point those into the trial's
++  home as well, and look for links into the scratch folder afterwards.
+diff --git a/skills/pitcrew/references/join.md b/skills/pitcrew/references/join.md
+new file mode 100644
+index 0000000..7331be8
+--- /dev/null
++++ b/skills/pitcrew/references/join.md
+@@ -0,0 +1,47 @@
++### Joining two repositories into one
++
++Before proposing a join, compare who can read each repository and review the history
++that would become visible, including deleted files. If more people would gain access
++to private history, tell the owner who would see what and get explicit approval or
++stop. Stop if access or the safety of sharing that history is unclear.
++
++When joining two sibling repositories, consider these steps.
++
++1. **Evaluate first, in throwaway clones** with their remotes removed: build the joined
++   repository for real and run every project's checks in it, with each project's hazards
++   in mind: removing the remotes isolates git only, not a database or a service the checks
++   reach.
++2. **Keep the repository with the workflows, secrets, ruleset and live deployment** as the
++   base. Release the other first, so its release branch equals its working branch, and bring
++   in anything committed to its working branch after that release before the merge
++   (`git log <release>..origin/<working>`).
++3. **Rewrite nothing.**
++   - Move each tree into its folder with one `git mv` commit, then join the histories with
++     `git merge --allow-unrelated-histories`.
++   - Files that only work at the root stay there: GitHub runs workflows only from the root's
++     `.github/workflows`, so the base's workflows stay put, with their working directories
++     and paths changed to its folder; settings and ignore files are merged at the root.
++   - Every old commit keeps its id, so links in documents and issues still work, and so do
++     signatures and a deploy that compares the live commit.
++   - Earlier history of a file is reached with `git log --follow`.
++4. **A required check is never path-filtered.**
++   - A workflow skipped by `paths:` leaves its check pending and blocks every pull request.
++   - Keep the job always running, select its steps inside it, and limit what it publishes
++     to its own folder.
++   - Give every project its own required check: the joined repository keeps the base's check,
++     which tests only the base's project. A workflow of its own keeps an edit to it from
++     triggering the other's deploy.
++   - Decide whether a project's steps run by comparing with the release branch, not with the
++     push before: otherwise a documents-only push turns a failing project green.
++   - Prove it on a scratch branch before requiring it: green, red for a broken test, still red
++     after a documents-only push, green with the steps skipped.
++5. **Merge the documents rule by rule.**
++   - Shared rules go to the root, project rules to their folders.
++   - The rules between siblings retire; keep what the old ones cared about ("a claim waits
++     for a release" becomes a check within one pull request).
++   - Afterwards, check mechanically that every old bullet and paragraph landed somewhere.
++6. **Afterwards:**
++   - transfer the open issues;
++   - archive the old repository, do not delete it (its pull requests cannot be moved);
++   - point the bots and automations at the one repository;
++   - move each machine's checkout and the agents' local memory.
+diff --git a/skills/pitcrew/references/learning.md b/skills/pitcrew/references/learning.md
+index 24099d6..e6e1f62 100644
+--- a/skills/pitcrew/references/learning.md
++++ b/skills/pitcrew/references/learning.md
+@@ -73,34 +73,5 @@ need.
+ - **If the work looks shallow, try a higher effort before adding an instruction**
+   ([`orca.md`](orca.md), "Choosing the agent and the model").
+-- **A trial on a scratch repository inherits the person's own instructions and connected
+-  accounts.** A hook in one checkout cannot prevent a fresh clone. Run trials without the
+-  person's instructions, write access or connected accounts where possible (a separate
+-  profile or configuration), or with substitutes. Keep planted evidence
+-  where no session can read it, such as in a process's memory.
+-  Name the allowed paths, commands and accounts in the trial instructions. Keep the real
+-  skill checkout outside them. Tell the session to stop and report any missing input and
+-  to report lessons only, even at End session. It commits nothing to the skill.
+-  Pointing the home folder elsewhere is not enough on its own: also point the temporary
+-  folder there (its usual path names the real profile), turn off the person's installed copy
+-  of the skill in the agent's own settings (Codex finds user skills through the real
+-  profile), and trust each trial folder where the agent asks for it (Grok loads no project
+-  instructions or skills in an untrusted folder).
+-  **Give each session its own copy of that home**, made fresh for it: sessions write there (a
+-  preferences file from a "redo my preferences" case, a skill installed by a "new machine"
+-  case), and every later session sharing it inherits what they wrote. Put the sign-in files in
+-  for the session only and remove them after; Claude Code takes `--strict-mcp-config` and
+-  `--setting-sources project,local` to leave the person's connectors and settings out. Never
+-  edit a runner script while sessions use it (a shell reads it as it goes), and when stopping a
+-  trial, stop the agents themselves, not only their wrappers.
+-  After a trial, look for the servers its sessions started by the ports a case uses, not by
+-  command line. A server running as `node server.js` can hold the folder open without
+-  naming it.
+-  Codex with a fresh home still brings the signed-in account's connected apps (a memory
+-  service, a calendar, through its `codex_apps` server) and still finds the real profile: a
+-  skill turned off in its settings drops out of its list, but a session can still search the
+-  folder and read it. Use an isolated environment where the person's copy is inaccessible.
+-  On Windows, `npx skills add -g` with the home pointed elsewhere still linked the skill into
+-  agent folders under the real `%APPDATA%` and `%LOCALAPPDATA%`: point those into the trial's
+-  home as well, and look for links into the scratch folder afterwards.
++- Before running a trial, read [Trial isolation](isolation.md).
+ - **A practice taken from another project starts as a candidate** in
+   [`sources.md`](sources.md), "Candidates", not in the files the jobs load: there it costs
+diff --git a/skills/pitcrew/references/orca.md b/skills/pitcrew/references/orca.md
+index 5bac982..92c5b33 100644
+--- a/skills/pitcrew/references/orca.md
++++ b/skills/pitcrew/references/orca.md
+@@ -292,75 +292,5 @@ Use this split only when each area is large enough to repay handing it over.
+    For review rounds see [`release.md`](release.md), "The release", step 4.
+
+-## A scheduled clean-up of leftovers
+-
+-End session cleans up only what its own session made; what a session that crashed or timed
+-out leaves behind (build output, scratch, logs, worker worktrees, stray copies of settings) is
+-caught by a scheduled Orca automation in the repository's checkout, set up when the owner asks:
+-
+-- **The owner decides once** whether it deletes the safe kinds itself or only reports them.
+-- **Safe to delete**: known disposable build output, scratch and logs at least seven days old
+-  that no session or process is using. Inspect contents and keep directories containing a
+-  repository, worktree, symlink or junction. Age alone does not show a path is disposable.
+-- **Worker worktrees**: after a fresh fetch, check that the tip is contained in
+-  `origin/<working>`, that no worker, chat or terminal is using the worktree, and that it
+-  has been inactive for at least a day. Apply the uncommitted and ignored-file checks under
+-  "Finishing: worktrees and release". Recheck immediately before ordinary `git worktree remove`.
+-- **Report only**: anything those checks cannot settle, including settings backups and
+-  unknown untracked or ignored files. Never print secret values or delete tracked files
+-  from a checkout that will stay in place.
+-- **Never touch**: the live settings file, local databases, installed skills and the
+-  repository's own list in "Project specifics".
+-- **Schedule it to the repository**: weekly for an active one, monthly for a quiet one; just
+-  after the repository's other weekly job, so the owner reads the reports together; at a time
+-  the machine is usually awake, with a missed-run grace window (three days) so a sleeping
+-  machine catches up. Verify the local checkout before creating the automation:
+-  `orca automations create --environment local --name <name> --prompt <what it does>
+-  --provider <agent> --workspace path:<checkout> --trigger "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=30"
+-  --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
+-  `--model` and `--effort` directly. For a plain automation use the agent's flags
+-  through `--extra-agent-args` (Orca 1.4.313 accepts the edit,
+-  effect at run time unverified).
+-- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
+-  what it reports. Start's look at skipped scheduled runs covers it.
+-
+-## The Orca bot
+-
+-A bot is a long-lived Orca agent with its own chat and automations, created in Orca's app on
+-one machine (it does not travel with git). If "Project specifics" names one:
+-
+-- Start asks it what it reported since the last session and carries on without waiting
+-  ([`start.md`](start.md)).
+-- It is report-only: it never pushes, merges, labels, closes or approves. That is this
+-  method's rule, written in its instructions, not something Orca enforces: check its
+-  instructions and access before relying on it. Check its findings like a worker's.
+-- **Nothing wakes the coordinator when it posts** a review on a pull request (it is not a
+-  worker of this session). Watch the pull request in the background until the bot's finished
+-  review appears, as a review or as a comment with its findings
+-  (`gh pr view <n> --json reviews,comments`, once a minute, with an upper limit), rather than
+-  polling by hand. A status comment is not it: the bot may post "Working…" first.
+-- Keep `AGENTS.md` current if a review should check something: the bot reviews against it.
+-- **Reach it by its permanent id** in documents and routines (`orca bot list` shows it, as
+-  `bot:<uuid>`): a rename changes the name, not the id. Orca has no command to rename a bot;
+-  the owner does it in Orca's app, and the bot's folder keeps its old name. `orca bot set`
+-  changes its model or effort, not its name (1.4.310). On a new machine, `orca bot list`
+-  also lists bots on paired computers, with the route to reach them.
+-- **A check of "what was released since last time" compares the release branch then and now**,
+-  not commits by date: a commit made weeks ago can be released today, a move between folders
+-  hides history from a path filter, and GitHub's compare lists at most 300 files.
+-  Compare the two file trees by blob id.
+-- **Its scheduled jobs are skipped while the machine sleeps past their missed-run grace
+-  window.** On waking, Orca runs a missed job only if it is still within that window; after
+-  it, the run is recorded as skipped (`orca automations runs --id <automation-id>`). On a
+-  machine that sleeps, make the window cover most of the job's period (days for a weekly
+-  job); Start reports skipped runs after a sleep ([`start.md`](start.md), step 2).
+-  A long gap can leave a row only for the latest missed time, not one per time
+-  (stablyai/orca#47794): a time with no row is neither a run nor a recorded skip. Jobs
+-  staggered apart start together on waking (stablyai/orca#27545). `--limit` prints one page
+-  of at most 100; follow `--cursor` back to the last session.
+-- **GitHub events that arrive while Orca is closed are held** and delivered when it opens
+-  again. Orca's docs give a day as the wait for a person's request while the computer
+-  sleeps (1.4.310). For a GitHub event the wait is unverified. An event missed past
+-  the job's grace window is folded into a skipped row.
+-- **Its alert automations need the repository's alerts switched on** (Dependabot alerts at
+-  least; [`check.md`](check.md)), or they have nothing to watch; code scanning and secret
+-  scanning alerts raise the same event.
++[A scheduled clean-up of leftovers](scheduled-cleanup.md)
++
++[The Orca bot](bot.md)
+diff --git a/skills/pitcrew/references/rewrite.md b/skills/pitcrew/references/rewrite.md
+new file mode 100644
+index 0000000..396f3c6
+--- /dev/null
++++ b/skills/pitcrew/references/rewrite.md
+@@ -0,0 +1,34 @@
++    After approval, consider this procedure.
++    1. List every ref that holds the old commits: local ones (`git for-each-ref`, tags
++       included) and the remote's as it is now (`git ls-remote --refs <remote>`). Fetch,
++       and start from the remote tips: each branch to move must equal its remote tip; stop
++       if one differs. Write the tips down, and back up the branches that will move
++       (`git bundle create <file> <branch>…`, `git bundle verify <file>`). This moves
++       branches only: tags stay on the old commits (`--tag-name-filter` would rewrite every
++       tag, agreed or not, and drop their signatures). A tag the owner wants moved is a
++       separate step, agreed tag by tag.
++    2. Rewrite every agreed branch in one pass, so shared commits map the same way, mapping
++       the author and the committer separately.
++    3. Sign each commit again: `git filter-branch` drops signatures, so pass
++       `--commit-filter 'git commit-tree -S "$@"'`. A merge the host made has the host as
++       committer and stays unverified once signed with the owner's key, so make the owner
++       its committer; another contributor's commit signed with it has the same problem, so
++       say so before starting.
++    4. Before pushing, compare every commit's tree, dates, author and committer with the
++       old ones, and list the identities left on the new tips only
++       (`git log <branch>… --format='%an <%ae>|%cn <%ce>'`): `--all` also reads the
++       backups in `refs/original`.
++    5. Push all moved branches in one command with an explicit lease on each
++       (`git push --atomic --force-with-lease=<branch>:<old tip> … <remote> <branch>…`), so a commit pushed
++       meanwhile is refused rather than lost. Pause a protection only for that push, and
++       turn it back on whatever the push did; read it back.
++    6. Ask the host whether every commit is verified, and update commit ids cited in the
++       documents in an ordinary commit.
++    7. Only once the host shows each branch at its new tip (`git ls-remote`), delete the
++       local copies that still hold the old commits, as agreed; if the push failed or a tip
++       differs, keep every copy and stop. The copies: `refs/original`, the agent's own
++       checkpoint refs (Orca keeps `refs/orca/checkpoints/…`), the backup. Expire reflogs
++       and prune (`git reflog expire --expire=now --all`, `git gc --prune=now`) only when
++       `git worktree list` shows no other worktree, `git stash list` is empty and no other
++       session is writing: `--all` reaches every worktree's reflog, and older stashes live
++       in one.
+diff --git a/skills/pitcrew/references/scheduled-cleanup.md b/skills/pitcrew/references/scheduled-cleanup.md
+new file mode 100644
+index 0000000..81604f5
+--- /dev/null
++++ b/skills/pitcrew/references/scheduled-cleanup.md
+@@ -0,0 +1,31 @@
++## A scheduled clean-up of leftovers
++
++End session cleans up only what its own session made; what a session that crashed or timed
++out leaves behind (build output, scratch, logs, worker worktrees, stray copies of settings) is
++caught by a scheduled Orca automation in the repository's checkout, set up when the owner asks:
++
++- **The owner decides once** whether it deletes the safe kinds itself or only reports them.
++- **Safe to delete**: known disposable build output, scratch and logs at least seven days old
++  that no session or process is using. Inspect contents and keep directories containing a
++  repository, worktree, symlink or junction. Age alone does not show a path is disposable.
++- **Worker worktrees**: after a fresh fetch, check that the tip is contained in
++  `origin/<working>`, that no worker, chat or terminal is using the worktree, and that it
++  has been inactive for at least a day. Apply the uncommitted and ignored-file checks under
++  "Finishing: worktrees and release". Recheck immediately before ordinary `git worktree remove`.
++- **Report only**: anything those checks cannot settle, including settings backups and
++  unknown untracked or ignored files. Never print secret values or delete tracked files
++  from a checkout that will stay in place.
++- **Never touch**: the live settings file, local databases, installed skills and the
++  repository's own list in "Project specifics".
++- **Schedule it to the repository**: weekly for an active one, monthly for a quiet one; just
++  after the repository's other weekly job, so the owner reads the reports together; at a time
++  the machine is usually awake, with a missed-run grace window (three days) so a sleeping
++  machine catches up. Verify the local checkout before creating the automation:
++  `orca automations create --environment local --name <name> --prompt <what it does>
++  --provider <agent> --workspace path:<checkout> --trigger "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=30"
++  --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
++  `--model` and `--effort` directly. For a plain automation use the agent's flags
++  through `--extra-agent-args` (Orca 1.4.313 accepts the edit,
++  effect at run time unverified).
++- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
++  what it reports. Start's look at skipped scheduled runs covers it.
+diff --git a/skills/pitcrew/references/setup.md b/skills/pitcrew/references/setup.md
+index 4b37a9c..451b7ce 100644
+--- a/skills/pitcrew/references/setup.md
++++ b/skills/pitcrew/references/setup.md
+@@ -288,51 +288,5 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
+   example) need it at the root once sessions start there.
+
+-### Joining two repositories into one
+-
+-Before proposing a join, compare who can read each repository and review the history
+-that would become visible, including deleted files. If more people would gain access
+-to private history, tell the owner who would see what and get explicit approval or
+-stop. Stop if access or the safety of sharing that history is unclear.
+-
+-When joining two sibling repositories, consider these steps.
+-
+-1. **Evaluate first, in throwaway clones** with their remotes removed: build the joined
+-   repository for real and run every project's checks in it, with each project's hazards
+-   in mind: removing the remotes isolates git only, not a database or a service the checks
+-   reach.
+-2. **Keep the repository with the workflows, secrets, ruleset and live deployment** as the
+-   base. Release the other first, so its release branch equals its working branch, and bring
+-   in anything committed to its working branch after that release before the merge
+-   (`git log <release>..origin/<working>`).
+-3. **Rewrite nothing.**
+-   - Move each tree into its folder with one `git mv` commit, then join the histories with
+-     `git merge --allow-unrelated-histories`.
+-   - Files that only work at the root stay there: GitHub runs workflows only from the root's
+-     `.github/workflows`, so the base's workflows stay put, with their working directories
+-     and paths changed to its folder; settings and ignore files are merged at the root.
+-   - Every old commit keeps its id, so links in documents and issues still work, and so do
+-     signatures and a deploy that compares the live commit.
+-   - Earlier history of a file is reached with `git log --follow`.
+-4. **A required check is never path-filtered.**
+-   - A workflow skipped by `paths:` leaves its check pending and blocks every pull request.
+-   - Keep the job always running, select its steps inside it, and limit what it publishes
+-     to its own folder.
+-   - Give every project its own required check: the joined repository keeps the base's check,
+-     which tests only the base's project. A workflow of its own keeps an edit to it from
+-     triggering the other's deploy.
+-   - Decide whether a project's steps run by comparing with the release branch, not with the
+-     push before: otherwise a documents-only push turns a failing project green.
+-   - Prove it on a scratch branch before requiring it: green, red for a broken test, still red
+-     after a documents-only push, green with the steps skipped.
+-5. **Merge the documents rule by rule.**
+-   - Shared rules go to the root, project rules to their folders.
+-   - The rules between siblings retire; keep what the old ones cared about ("a claim waits
+-     for a release" becomes a check within one pull request).
+-   - Afterwards, check mechanically that every old bullet and paragraph landed somewhere.
+-6. **Afterwards:**
+-   - transfer the open issues;
+-   - archive the old repository, do not delete it (its pull requests cannot be moved);
+-   - point the bots and automations at the one repository;
+-   - move each machine's checkout and the agents' local memory.
++[Joining two repositories into one](join.md)
+
+ ## 8. Commit, and report
+diff --git a/skills/pitcrew/references/working-rules.md b/skills/pitcrew/references/working-rules.md
+index 368fdb3..b656254 100644
+--- a/skills/pitcrew/references/working-rules.md
++++ b/skills/pitcrew/references/working-rules.md
+@@ -151,38 +151,5 @@ When the owner steps away and says to carry on:
+     and only its support can remove them, if it agrees); every other clone that holds the
+     old history must be brought over by hand.
+-    After approval, consider this procedure.
+-    1. List every ref that holds the old commits: local ones (`git for-each-ref`, tags
+-       included) and the remote's as it is now (`git ls-remote --refs <remote>`). Fetch,
+-       and start from the remote tips: each branch to move must equal its remote tip; stop
+-       if one differs. Write the tips down, and back up the branches that will move
+-       (`git bundle create <file> <branch>…`, `git bundle verify <file>`). This moves
+-       branches only: tags stay on the old commits (`--tag-name-filter` would rewrite every
+-       tag, agreed or not, and drop their signatures). A tag the owner wants moved is a
+-       separate step, agreed tag by tag.
+-    2. Rewrite every agreed branch in one pass, so shared commits map the same way, mapping
+-       the author and the committer separately.
+-    3. Sign each commit again: `git filter-branch` drops signatures, so pass
+-       `--commit-filter 'git commit-tree -S "$@"'`. A merge the host made has the host as
+-       committer and stays unverified once signed with the owner's key, so make the owner
+-       its committer; another contributor's commit signed with it has the same problem, so
+-       say so before starting.
+-    4. Before pushing, compare every commit's tree, dates, author and committer with the
+-       old ones, and list the identities left on the new tips only
+-       (`git log <branch>… --format='%an <%ae>|%cn <%ce>'`): `--all` also reads the
+-       backups in `refs/original`.
+-    5. Push all moved branches in one command with an explicit lease on each
+-       (`git push --atomic --force-with-lease=<branch>:<old tip> … <remote> <branch>…`), so a commit pushed
+-       meanwhile is refused rather than lost. Pause a protection only for that push, and
+-       turn it back on whatever the push did; read it back.
+-    6. Ask the host whether every commit is verified, and update commit ids cited in the
+-       documents in an ordinary commit.
+-    7. Only once the host shows each branch at its new tip (`git ls-remote`), delete the
+-       local copies that still hold the old commits, as agreed; if the push failed or a tip
+-       differs, keep every copy and stop. The copies: `refs/original`, the agent's own
+-       checkpoint refs (Orca keeps `refs/orca/checkpoints/…`), the backup. Expire reflogs
+-       and prune (`git reflog expire --expire=now --all`, `git gc --prune=now`) only when
+-       `git worktree list` shows no other worktree, `git stash list` is empty and no other
+-       session is writing: `--all` reaches every worktree's reflog, and older stashes live
+-       in one.
++    After approval, see [Approved history rewrites](rewrite.md).
+
+ ## Branches and releases

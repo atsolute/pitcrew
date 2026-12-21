@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitcrew · Prompt helmet</title>
+<link rel="icon" href="mark.svg">
+<style>
+body { margin: auto; max-width: 1120px; font: 16px/1.5 system-ui,sans-serif; color: #101010 }
+h1, p { margin: 1rem 4% }
+main { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,485px),1fr)) }
+section { padding: 6%; min-width: 0 }
+section + section { color: white; background: #101010 }
+img { display: block; max-width: 100% }
+div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-block: 24px }
+.hero { margin: auto }
+.mono { filter: brightness(0) }
+section + section .mono { filter: brightness(0) invert(1) }
+.avatar img { border-radius: 50% }
+a { color: inherit }
+</style>
+<h1>Pitcrew / Prompt helmet</h1>
+<p>Compare the mark at up to 400 px and at 64, 32 and 16 px. Open either social preview for full size.</p>
+<main>
+<section aria-label="light">
+<img class="hero" src="mark.svg" width="400" alt="Helmet with a terminal prompt">
+<div><img src="mark.svg" width="64" alt="Helmet at 64 pixels"><img src="mark.svg" width="32" alt="Helmet at 32 pixels"><img src="mark.svg" width="16" alt="Helmet at 16 pixels"></div>
+<div class="mono"><img src="mark.svg" width="64" alt="Helmet at 64 pixels"><img src="mark.svg" width="32" alt="Helmet at 32 pixels"><img src="mark.svg" width="16" alt="Helmet at 16 pixels"></div>
+<h2>Wordmark</h2>
+<img src="wordmark-light.svg" width="400" alt="pitcrew">
+<div><img src="wordmark-light.svg" height="32" alt="pitcrew"></div>
+<h2>Circle crop</h2>
+<div class="avatar"><img src="avatar.png" width="128" alt="Avatar at 128 pixels"><img src="avatar.png" width="64" alt="Avatar at 64 pixels"><img src="avatar.png" width="32" alt="Avatar at 32 pixels"><img src="avatar.png" width="16" alt="Avatar at 16 pixels"></div>
+<h2>Social preview</h2>
+<a href="social-preview-light.png"><img src="social-preview-light.png" alt="Drivers change. Pitcrew keeps the race going. atsolute/pitcrew"></a>
+</section>
+<section aria-label="dark">
+<img class="hero" src="mark.svg" width="400" alt="Helmet with a terminal prompt">
+<div><img src="mark.svg" width="64" alt="Helmet at 64 pixels"><img src="mark.svg" width="32" alt="Helmet at 32 pixels"><img src="mark.svg" width="16" alt="Helmet at 16 pixels"></div>
+<div class="mono"><img src="mark.svg" width="64" alt="Helmet at 64 pixels"><img src="mark.svg" width="32" alt="Helmet at 32 pixels"><img src="mark.svg" width="16" alt="Helmet at 16 pixels"></div>
+<h2>Wordmark</h2>
+<img src="wordmark-dark.svg" width="400" alt="pitcrew">
+<div><img src="wordmark-dark.svg" height="32" alt="pitcrew"></div>
+<h2>Circle crop</h2>
+<div class="avatar"><img src="avatar.png" width="128" alt="Avatar at 128 pixels"><img src="avatar.png" width="64" alt="Avatar at 64 pixels"><img src="avatar.png" width="32" alt="Avatar at 32 pixels"><img src="avatar.png" width="16" alt="Avatar at 16 pixels"></div>
+<h2>Social preview</h2>
+<a href="social-preview-dark.png"><img src="social-preview-dark.png" alt="Drivers change. Pitcrew keeps the race going. atsolute/pitcrew"></a>
+</section>
+</main>
+</html>

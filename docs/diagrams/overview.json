@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How Pitcrew reaches a session and learns from it",
+    "locale": "en",
+    "output": "overview.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/atsolute/pitcrew.git",
+      "revision": "v1.0.0",
+      "link_mode": "local-only"
+    },
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "People and other repositories"
+        },
+        "backend": {
+          "label": "Agent at work"
+        },
+        "database": {
+          "label": "Files a session reads"
+        },
+        "cloud": {
+          "label": "Branch on GitHub"
+        },
+        "security": {
+          "label": "Check or trial tooling"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "owner",
+      "pos": [
+        500,
+        30
+      ],
+      "size": [
+        170,
+        84
+      ],
+      "type": "external",
+      "icon": "person",
+      "label": "Owner",
+      "sublabel": "asks in plain words",
+      "sources": [
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 35,
+          "end_line": 52
+        },
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 72,
+          "end_line": 72
+        },
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 125,
+          "end_line": 126
+        }
+      ],
+      "tag": "or names a job"
+    },
+    {
+      "id": "session",
+      "pos": [
+        480,
+        170
+      ],
+      "size": [
+        210,
+        100
+      ],
+      "type": "backend",
+      "label": "Agent session",
+      "sublabel": "/pitcrew <job> or $pitcrew <job>",
+      "tag": "Codex uses $pitcrew",
+      "drilldowns": [
+        {
+          "href": "session.html",
+          "label": "A session, from Start to End session",
+          "diagram_type": "workflow"
+        }
+      ],
+      "sources": [
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 32,
+          "end_line": 52
+        },
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 125,
+          "end_line": 133
+        },
+        {
+          "path": "skills/pitcrew/references/learning.md",
+          "line": 115,
+          "end_line": 128
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        230,
+        80
+      ],
+      "type": "database",
+      "label": "Repository documents",
+      "sublabel": "AGENTS.md, plan, memory",
+      "tag": "product ADRs in docs/decisions/",
+      "sources": [
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 73,
+          "end_line": 76
+        },
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 97,
+          "end_line": 102
+        },
+        {
+          "path": "skills/pitcrew/references/start.md",
+          "line": 73,
+          "end_line": 80
+        }
+      ]
+    },
+    {
+      "id": "personal",
+      "pos": [
+        40,
+        180
+      ],
+      "size": [
+        230,
+        80
+      ],
+      "type": "database",
+      "label": "Personal instructions",
+      "sublabel": "outside every repository",
+      "tag": "where AGENTS.md is silent",
+      "sources": [
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 97,
+          "end_line": 102
+        }
+      ]
+    },
+    {
+      "id": "installed",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        230,
+        80
+      ],
+      "type": "database",
+      "label": "npx skills or gh skill",
+      "sublabel": "or Claude Code / Codex plugin",
+      "tag": "one route per agent",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/toolbox.md",
+          "line": 8,
+          "end_line": 12
+        },
+        {
+          "path": "skills/pitcrew/references/start.md",
+          "line": 97,
+          "end_line": 109
+        }
+      ]
+    },
+    {
+      "id": "workers",
+      "pos": [
+        900,
+        180
+      ],
+      "size": [
+        220,
+        80
+      ],
+      "type": "backend",
+      "label": "Orca workers",
+      "sublabel": "Codex, Grok, Antigravity",
+      "tag": "where Orca is used",
+      "drilldowns": [
+        {
+          "href": "worker.html",
+          "label": "One worker, from brief to clean-up",
+          "diagram_type": "sequence"
+        }
+      ],
+      "sources": [
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 127,
+          "end_line": 130
+        },
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 206,
+          "end_line": 211
+        }
+      ]
+    },
+    {
+      "id": "siblings",
+      "pos": [
+        900,
+        60
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "type": "external",
+      "label": "Sibling repositories",
+      "sublabel": "read only from here",
+      "sources": [
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 134,
+          "end_line": 136
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "pos": [
+        485,
+        470
+      ],
+      "size": [
+        200,
+        84
+      ],
+      "type": "cloud",
+      "label": "Pitcrew dev",
+      "sublabel": "reviews issues and PRs",
+      "drilldowns": [
+        {
+          "href": "lesson.html",
+          "label": "Where a lesson goes",
+          "diagram_type": "workflow"
+        }
+      ],
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/learning.md",
+          "line": 130,
+          "end_line": 142
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 17,
+          "end_line": 19
+        }
+      ],
+      "tag": "outside PRs target dev"
+    },
+    {
+      "id": "main",
+      "pos": [
+        55,
+        465
+      ],
+      "size": [
+        200,
+        80
+      ],
+      "type": "cloud",
+      "label": "main",
+      "sublabel": "signed vX.Y.Z tag",
+      "tag": "GitHub Release",
+      "drilldowns": [
+        {
+          "href": "release.html",
+          "label": "A release, from request to every machine",
+          "diagram_type": "lifecycle"
+        }
+      ],
+      "sources": [
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 24,
+          "end_line": 39
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 59,
+          "end_line": 77
+        },
+        {
+          "path": "skills/pitcrew/references/release.md",
+          "line": 63,
+          "end_line": 66
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "pos": [
+        900,
+        465
+      ],
+      "size": [
+        220,
+        80
+      ],
+      "type": "security",
+      "label": "Repository checks",
+      "sublabel": "check.mjs and evals/",
+      "tag": "never installed",
+      "drilldowns": [
+        {
+          "href": "trial.html",
+          "label": "The routing trial",
+          "diagram_type": "dataflow"
+        }
+      ],
+      "sources": [
+        {
+          "path": ".github/workflows/check.yml",
+          "line": 24,
+          "end_line": 33
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 91,
+          "end_line": 92
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "atsolute/pitcrew on GitHub",
+      "wraps": [
+        "dev",
+        "main"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "owner-session",
+      "from": "owner",
+      "to": "session",
+      "label": "chooses job",
+      "variant": "emphasis"
+    },
+    {
+      "id": "session-docs",
+      "from": "session",
+      "to": "docs",
+      "label": "reads and updates"
+    },
+    {
+      "id": "session-personal",
+      "from": "session",
+      "to": "personal",
+      "label": "reads next"
+    },
+    {
+      "id": "session-installed",
+      "from": "session",
+      "to": "installed",
+      "label": "uses defaults",
+      "variant": "emphasis"
+    },
+    {
+      "id": "session-workers",
+      "from": "session",
+      "to": "workers",
+      "label": "heavy work"
+    },
+    {
+      "id": "workers-session",
+      "from": "workers",
+      "to": "session",
+      "label": "claims to check",
+      "variant": "dashed"
+    },
+    {
+      "id": "session-siblings",
+      "from": "session",
+      "to": "siblings",
+      "label": "issues only",
+      "variant": "dashed"
+    },
+    {
+      "id": "session-dev",
+      "from": "session",
+      "to": "dev",
+      "label": "owner-approved [Skill gap]",
+      "variant": "emphasis"
+    },
+    {
+      "id": "checks-dev",
+      "from": "checks",
+      "to": "dev",
+      "label": "checks changes"
+    },
+    {
+      "id": "dev-main",
+      "from": "dev",
+      "to": "main",
+      "label": "approved release PR",
+      "variant": "security"
+    },
+    {
+      "id": "main-installed",
+      "from": "main",
+      "to": "installed",
+      "label": "original installer",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Which rule wins",
+      "items": [
+        "Inside a repository its AGENTS.md wins.",
+        "Next, personal instructions, where it says nothing.",
+        "Last, the skill's house defaults, where neither does."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "How a lesson spreads",
+      "items": [
+        "Outside Pitcrew, remove private details and get owner approval before posting a public [Skill gap] issue.",
+        "Only Pitcrew sessions turn lessons into commits on dev. The maintainer decides rule changes."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Updates at Start",
+      "items": [
+        "Start updates a recognised global npx skills copy. Project copies follow project restore.",
+        "For plugins, gh skill or an uncertain origin, Start reminds the owner to use the original route."
+      ]
+    }
+  ]
+}

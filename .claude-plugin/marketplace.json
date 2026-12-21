@@ -1,0 +1,15 @@
+{
+  "name": "pitcrew",
+  "description": "Pitcrew for Claude Code",
+  "owner": {
+    "name": "Atsolute"
+  },
+  "plugins": [
+    {
+      "name": "pitcrew",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Help coding agents pick up where the last session stopped, keep project documents current and check changes before release."
+    }
+  ]
+}

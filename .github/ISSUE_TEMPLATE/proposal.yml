@@ -1,0 +1,20 @@
+name: Proposal
+description: Suggest an improvement.
+title: "[Proposal]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: The problem
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: The proposal
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: true

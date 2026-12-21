@@ -1,0 +1,78 @@
+name: Check
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: node scripts/check.mjs
+      - name: Exercise the private name check with synthetic patterns
+        shell: bash
+        run: |
+          echo '^UNUSED_TEST_PREFIX_' | node scripts/check.mjs --private-names
+          if output=$(printf '%s\n' '^sYnThEtIc Pitcrew marker$' '^End of synthetic fixture$' '^Synthetic Pitcrew marker\nEnd' | node scripts/check.mjs --private-names 2>&1); then
+            exit 1
+          fi
+          diff -u <(printf 'evals/private-names.txt:%s: private name\n' 1 2 3) - <<< "$output"
+      - run: node evals/trial/verify.mjs
+      - name: Select GitHub CLI with skill validation
+        shell: bash
+        run: |
+          if ! command -v gh || ! dpkg --compare-versions "$(gh --version | awk 'NR==1 {print $3}')" ge 2.96.0; then
+            cd "$RUNNER_TEMP"
+            curl -fsSL --retry 3 https://github.com/cli/cli/releases/download/v2.96.0/gh_2.96.0_linux_amd64.tar.gz -o gh.tar.gz
+            echo '83d5c2ccad5498f58bf6368acb1ab32588cf43ab3a4b1c301bf36328b1c8bd60  gh.tar.gz' | sha256sum -c -
+            tar -xzf gh.tar.gz gh_2.96.0_linux_amd64/bin/gh
+            echo "$RUNNER_TEMP/gh_2.96.0_linux_amd64/bin" >> "$GITHUB_PATH"
+          fi
+      - run: gh skill publish --dry-run
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Install the local skill for Claude Code
+        shell: bash
+        env:
+          DISABLE_TELEMETRY: "1"
+        run: |
+          HOME=$(mktemp -d)
+          export HOME
+          trap 'rm -rf -- "$HOME"' EXIT
+          # Install the local checkout without prompts in CI.
+          npx --yes skills@1.12.1 add ./ --skill pitcrew -g -a claude-code -y --copy
+          installed="$HOME/.claude/skills/pitcrew"
+          cmp skills/pitcrew/SKILL.md "$installed/SKILL.md"
+          diff -r skills/pitcrew/references "$installed/references"
+      - name: Lint workflows
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o lint.tar.gz
+          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  lint.tar.gz' | sha256sum -c -
+          tar -xzf lint.tar.gz actionlint
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/actionlint"
+      - name: Scan skill instructions locally and report findings for review
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/scanner"
+          "$RUNNER_TEMP/scanner/bin/pip" install cisco-ai-skill-scanner==2.3.4
+          "$RUNNER_TEMP/scanner/bin/skill-scanner" scan skills/pitcrew --format json > "$RUNNER_TEMP/scan.json"
+          jq -e '.findings | map({severity, rule_id, title, file_path, line_number})' "$RUNNER_TEMP/scan.json"
+          if jq -e 'any(.findings[]; .severity == "CRITICAL")' "$RUNNER_TEMP/scan.json"; then
+            echo "::warning::Review critical skill scanner findings in the check log."
+          fi

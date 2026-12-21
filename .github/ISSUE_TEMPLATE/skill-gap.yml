@@ -1,0 +1,39 @@
+name: Skill gap
+description: Share a lesson about the method.
+title: "[Skill gap]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Leave out names of private repositories, projects,
+        clients, machines and people. Include no private paths, links or excerpts.
+  - type: dropdown
+    attributes:
+      label: Kind
+      options:
+        - "Fact: how a tool or service behaves"
+        - "Practice: a recommended way of working"
+        - "Rule change: changes a house default, routine or working rule"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Where in the skill
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What was seen
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Suggested change
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Tried
+    validations:
+      required: true

@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One Orca worker, from brief to clean-up",
+    "locale": "en",
+    "output": "worker.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "repository": {
+      "url": "https://github.com/atsolute/pitcrew.git",
+      "revision": "v1.0.0",
+      "link_mode": "local-only"
+    },
+    "parentHref": "overview.html",
+    "legend": {
+      "entries": {
+        "security": {
+          "label": "Verification"
+        },
+        "dashed": {
+          "label": "Only when needed"
+        },
+        "emphasis": {
+          "label": "Main hand-over"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "coord",
+      "type": "backend",
+      "label": "Coordinator",
+      "sublabel": "the owner's session",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 206,
+          "end_line": 227
+        },
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 233,
+          "end_line": 249
+        },
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 170,
+          "end_line": 171
+        }
+      ]
+    },
+    {
+      "id": "orca",
+      "type": "messagebus",
+      "label": "Orca",
+      "sublabel": "runs and messages",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 120,
+          "end_line": 141
+        },
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 246,
+          "end_line": 250
+        },
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 264,
+          "end_line": 276
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Worker",
+      "sublabel": "Codex, Grok, Antigravity",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 37,
+          "end_line": 42
+        },
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 77,
+          "end_line": 88
+        },
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 182,
+          "end_line": 193
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "type": "database",
+      "label": "Child worktree",
+      "sublabel": "its own branch",
+      "sources": [
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 251,
+          "end_line": 262
+        },
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 120,
+          "end_line": 127
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "type": "cloud",
+      "label": "origin/dev",
+      "sublabel": "the working branch",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "line": 66,
+          "end_line": 68
+        },
+        {
+          "path": "skills/pitcrew/references/orca.md",
+          "line": 182,
+          "end_line": 192
+        },
+        {
+          "path": "skills/pitcrew/SKILL.md",
+          "line": 115,
+          "end_line": 117
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 406,
+      "label": "Start"
+    },
+    {
+      "from": 440,
+      "to": 622,
+      "label": "Only if it has a question"
+    },
+    {
+      "from": 656,
+      "to": 836,
+      "label": "Work"
+    },
+    {
+      "from": 870,
+      "to": 1016,
+      "label": "Check and bring in"
+    },
+    {
+      "from": 1050,
+      "to": 1328,
+      "label": "Clean up"
+    }
+  ],
+  "messages": [
+    {
+      "id": "start",
+      "from": "coord",
+      "to": "orca",
+      "y": 192,
+      "label": "worker-start",
+      "variant": "emphasis",
+      "note": "brief, agent, model, effort, origin/dev"
+    },
+    {
+      "id": "create",
+      "from": "orca",
+      "to": "tree",
+      "y": 258,
+      "label": "creates the worktree",
+      "variant": "default",
+      "note": "new-child, from origin/dev"
+    },
+    {
+      "id": "brief",
+      "from": "orca",
+      "to": "worker",
+      "y": 324,
+      "label": "the brief",
+      "variant": "emphasis"
+    },
+    {
+      "id": "confirm",
+      "from": "worker",
+      "to": "tree",
+      "y": 358,
+      "label": "git log -1",
+      "variant": "security",
+      "note": "another commit: stop and report"
+    },
+    {
+      "id": "ask",
+      "from": "worker",
+      "to": "orca",
+      "y": 472,
+      "label": "orchestration ask",
+      "variant": "dashed"
+    },
+    {
+      "id": "question",
+      "from": "orca",
+      "to": "coord",
+      "y": 506,
+      "label": "the question",
+      "variant": "dashed",
+      "note": "only the owner decides some answers"
+    },
+    {
+      "id": "reply",
+      "from": "coord",
+      "to": "orca",
+      "y": 572,
+      "label": "reply --id",
+      "variant": "dashed"
+    },
+    {
+      "id": "answer",
+      "from": "orca",
+      "to": "worker",
+      "y": 606,
+      "label": "the answer",
+      "variant": "dashed"
+    },
+    {
+      "id": "commit",
+      "from": "worker",
+      "to": "tree",
+      "y": 688,
+      "label": "commits, report",
+      "variant": "default",
+      "note": "a long report stays uncommitted"
+    },
+    {
+      "id": "done",
+      "from": "worker",
+      "to": "orca",
+      "y": 754,
+      "label": "worker_done",
+      "variant": "emphasis",
+      "note": "short summary and the report's path"
+    },
+    {
+      "id": "wake",
+      "from": "orca",
+      "to": "coord",
+      "y": 820,
+      "label": "wakes it",
+      "variant": "return"
+    },
+    {
+      "id": "read",
+      "from": "coord",
+      "to": "tree",
+      "y": 902,
+      "label": "three-dot diff, report",
+      "variant": "security",
+      "note": "check claims at source and review twice"
+    },
+    {
+      "id": "push",
+      "from": "coord",
+      "to": "dev",
+      "y": 968,
+      "label": "pushes checked commits",
+      "variant": "emphasis",
+      "note": "merges previewed, combined result tested first"
+    },
+    {
+      "id": "release",
+      "from": "coord",
+      "to": "orca",
+      "y": 1082,
+      "label": "worker-release",
+      "variant": "default",
+      "note": "list all pages and copy the report first"
+    },
+    {
+      "id": "state",
+      "from": "orca",
+      "to": "coord",
+      "y": 1148,
+      "label": "release state",
+      "variant": "return",
+      "note": "released, or retained with a reason to report"
+    },
+    {
+      "id": "tip",
+      "from": "coord",
+      "to": "tree",
+      "y": 1214,
+      "label": "last look at the tip",
+      "variant": "security",
+      "note": "reviewed tip in dev, no files to keep"
+    },
+    {
+      "id": "remove",
+      "from": "coord",
+      "to": "tree",
+      "y": 1280,
+      "label": "remove if safe",
+      "variant": "default",
+      "note": "keep uncertain work and report it"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Verify the starting point",
+      "items": [
+        "The saved base can point to a release branch. Name the working branch explicitly.",
+        "If the expected commit differs, stop and report it."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "What never goes to a worker",
+      "items": [
+        "Keys and secrets.",
+        "Steps that need this machine or the owner.",
+        "Workers are never Claude, a house default."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "If a usage limit stops it",
+      "items": [
+        "worker-stop, confirm it stopped, then worker-start --retry-of with the fallback agent.",
+        "worker-abandon stops nothing."
+      ]
+    }
+  ]
+}

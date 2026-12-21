@@ -1,0 +1,118 @@
+// Installs the agent skills this project uses, on a new machine or after a fresh clone: `npm run agents:setup`
+// (add "agents:setup": "node scripts/agents-setup.mjs" to package.json, and copy this file to scripts/).
+//
+// Restores missing skills from skills-lock.json into .agents/skills (read there by Codex and Antigravity) and
+// links them into .claude/skills for Claude Code. Write skills-lock.json with `npx skills@1.12.1 add <repo> … -p`
+// in the project. Use Node 22.20 or newer and pin the same CLI version below.
+import { execSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+// Skills Claude Code already gets from one of its plugins: linking them too would list each twice.
+// Name them here, for example new Set(["svelte-code-writer"]).
+const FROM_CLAUDE_PLUGIN = new Set([]);
+
+const root = fs.realpathSync.native(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
+const lock = JSON.parse(fs.readFileSync(path.join(root, "skills-lock.json"), "utf8"));
+const names = Object.keys(lock.skills);
+const shared = path.join(root, ".agents/skills");
+const claude = path.join(root, ".claude/skills");
+
+for (const name of names) {
+  if (!name || /[<>:"/\\|?*\x00-\x1f]|[. ]$/.test(name) ||
+      /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(name)) {
+    throw new Error("Expected a single directory name for each skill in skills-lock.json.");
+  }
+}
+checkDestinations();
+
+const missing = names.filter((name) => !fs.existsSync(path.join(shared, name, "SKILL.md")));
+if ((lock.version ?? 1) < 2) {
+  // A lock written by skills 1.7 or older, which 1.12.1 refuses under --frozen-lockfile. Nothing is installed here:
+  // a restore with either CLI can rewrite the lock. Moving it to version 2 is a change of its own, made and reviewed
+  // on purpose (the pitcrew skill's toolbox.md, "Moving a project's skills to 1.12.1").
+  console.log("skills-lock.json is version 1 (skills 1.7): move it to version 2 as a change of its own.");
+  if (missing.length) console.log("Skills missing from .agents/skills wait for that move.");
+} else if (missing.length) {
+  // A frozen restore normally reuses matching copies but can replace modified ones.
+  // Restore only missing skills in scratch space to preserve local edits.
+  const GIT = new Set(["github", "gitlab", "git"]);
+  const partial = missing.filter((name) => fs.existsSync(path.join(shared, name)));
+  const other = missing.filter((name) => !partial.includes(name) && !GIT.has(lock.skills[name].sourceType));
+  const fetch = missing.filter((name) => !partial.includes(name) && !other.includes(name));
+  for (const name of partial) {
+    console.error(`.agents/skills/${name} is there without its SKILL.md: left as it is. Look at it, then move it away to restore it.`);
+    process.exitCode = 1;
+  }
+  if (other.length) {
+    // A local path or a package resolves from the project, not from a scratch folder.
+    console.error(`Not from a git source: ${other.join(", ")}. Preserve local edits first. Running npx skills@1.12.1 install --frozen-lockfile -a codex can replace modified copies.`);
+    process.exitCode = 1;
+  }
+  if (fetch.length) {
+    const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "agents-setup-"));
+    try {
+      const part = { ...lock, skills: Object.fromEntries(fetch.map((name) => [name, lock.skills[name]])) };
+      fs.writeFileSync(path.join(scratch, "skills-lock.json"), JSON.stringify(part, null, 2));
+      execSync("npx --yes skills@1.12.1 install --frozen-lockfile -a codex", { cwd: scratch, stdio: "inherit" });
+      checkDestinations();
+      fs.mkdirSync(shared, { recursive: true });
+      for (const name of fetch) {
+        const from = path.join(scratch, ".agents/skills", name);
+        if (fs.existsSync(path.join(from, "SKILL.md"))) {
+          fs.cpSync(from, path.join(shared, name), { recursive: true, dereference: true, force: false, errorOnExist: true });
+        }
+      }
+    } finally {
+      fs.rmSync(scratch, { recursive: true, force: true });
+    }
+  }
+}
+
+fs.mkdirSync(claude, { recursive: true });
+let linked = 0;
+const lost = [];
+for (const name of names) {
+  const from = path.join(shared, name);
+  const to = path.join(claude, name);
+  if (!fs.existsSync(path.join(from, "SKILL.md"))) {
+    lost.push(name);
+    continue;
+  }
+  const stat = fs.lstatSync(to, { throwIfNoEntry: false });
+  if (stat?.isSymbolicLink() && (FROM_CLAUDE_PLUGIN.has(name) || !fs.existsSync(to) ||
+      path.relative(from, fs.realpathSync.native(to)))) {
+    console.error(`.claude/skills/${name} has a conflicting link. Left it in place for review.`);
+    process.exitCode = 1;
+    continue;
+  }
+  if (stat || FROM_CLAUDE_PLUGIN.has(name)) continue;
+  fs.symlinkSync(from, to, "junction");
+  linked++;
+}
+console.log(`${names.length - lost.length} of ${names.length} skills in .agents/skills; ${linked} newly linked into .claude/skills.`);
+if (lost.length) {
+  const why = (lock.version ?? 1) < 2
+    ? "The lock is version 1: move it first."
+    : "See the lines above; for one from a git source, is the network up and its repository still there?";
+  console.error(`Not restored: ${lost.join(", ")}. ${why}`);
+  process.exitCode = 1;
+}
+
+// Check both trees before fetching and again before copying, even if only a parent exists.
+function checkDestinations() {
+  for (const tree of [shared, claude]) {
+    checkDirectory(path.dirname(tree));
+    checkDirectory(tree);
+  }
+  for (const name of names) checkDirectory(path.join(shared, name));
+}
+
+function checkDirectory(dir) {
+  const stat = fs.lstatSync(dir, { throwIfNoEntry: false });
+  if (stat && (!stat.isDirectory() || path.relative(dir, fs.realpathSync.native(dir)))) {
+    throw new Error(`Expected a local directory at ${path.relative(root, dir)}. Check for shared folders or links.`);
+  }
+}
