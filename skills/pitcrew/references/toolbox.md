@@ -7,25 +7,24 @@ described in [`learning.md`](learning.md); remove what stops being used.
 
 Choose one route per agent for Pitcrew. Alongside the installer below, the choices are
 the Claude Code plugin, the Codex marketplace plugin and `gh skill install atsolute/pitcrew`.
-[Start](start.md) updates only a recognised global `npx skills` copy of Pitcrew.
-Project copies from that installer follow the project's lock and restore command.
-For other routes or any doubt it reminds the owner to use the original installer.
+[Start](start.md) never updates a skill. It reminds the owner to update Pitcrew through
+the original installer. Project copies from `npx skills` follow the project's lock and
+restore command.
 
-Use Node 22.20 or newer. Update each approved global skill from this installer with
-`npx skills@1.12.1 update <skill> -g`.
-No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, audits are off in the
-skills config, or no audit exists for the source: then say so, and leave the update to the
-owner unless they asked for it. Read the output. Never use `--bypass-audit`
-or `-y` for updates. `-y` accepts even critical findings. On a block, leave
-the copy alone and tell the owner. Updates with medium or high findings can still install. Report
-any warning at once with the review link, before the next session. Wait for the
-owner's approval before relying on the new copy. Report stale audits too. A block
-stops the rest of an update of several skills: update the others by name.
+Install or update a skill only when the owner asks for that skill. For a global copy from
+this installer use Node 22.20 or newer and `npx skills@1.12.1 update <skill> -g`. For any
+other copy use its original installer and scope. First show the owner the skill's audits at
+`https://skills.sh/<owner>/<repo>/<skill>`: updates with medium or high findings still
+install. No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, audits are off in
+the skills config, or no audit exists for the source: say so. Read the output. Never use
+`--bypass-audit` or `-y` for updates. `-y` accepts even critical findings. On a block,
+leave the copy alone and tell the owner. Report stale audits too. A block stops the rest
+of an update of several skills: update the others by name.
 
 | Skill | For | Install |
 |---|---|---|
 | `pitcrew` | This method | `npx skills@1.12.1 add atsolute/pitcrew --skill pitcrew -g -a '*'` |
-| `archify` | Architecture, workflow and sequence diagrams as standalone HTML. Build at most three at once: each opens a browser, and too many can stall | `npx skills@1.12.1 add tt-a1i/archify --skill archify -g -a claude-code -a codex -a antigravity` |
+| `archify` (optional, third party) | Architecture, workflow and sequence diagrams as standalone HTML. Build at most three at once: each opens a browser, and too many can stall. Install only at the owner's request, after they have read its source and audits | `npx skills@1.12.1 add tt-a1i/archify --skill archify -g -a claude-code -a codex -a antigravity` |
 
 Without a terminal, as agents run, npx downloads the CLI without asking, so no flag is
 needed. If an agent cannot tell which agents the person uses, it hands the command to

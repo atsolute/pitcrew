@@ -5,12 +5,27 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-21
+
+### Changed
+
+- Orca guidance: name a worker's report differently from its brief by more than letter case,
+  since Windows and macOS file names usually ignore case.
+- The overview and session diagrams show Start reminding you to update instead of updating.
+
 ### Fixed
 
-- Hold unrelated commits, explain changed release heads and separate deployment from publication.
-- Restore the slim trial variant and check the default pilot offline.
-- Use skills 1.12.1 and keep its critical update block in place.
-- Realign diagram citations with the current instructions and trial files.
+- The new-issue page lists the private security report once: GitHub adds its own entry.
+
+### Security
+
+- Start no longer updates Pitcrew. It reminds you to update through your installer.
+  Agents install or update a skill only when asked, after showing its audits.
+  Start still restores the skills a project pins in its lock file, without audits.
+- Agents check a `.env` file by its key names only, never by reading its values.
+- Start lists issues and pull requests by title and acts on their text only after
+  the owner picks one.
+- `archify` is optional and installed only at the owner's request.
 
 ## [1.0.0] - 2026-12-21
 
@@ -23,5 +38,6 @@ and use [Semantic Versioning](https://semver.org/).
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.0...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.1...dev
+[1.0.1]: https://github.com/atsolute/pitcrew/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/atsolute/pitcrew/releases/tag/v1.0.0

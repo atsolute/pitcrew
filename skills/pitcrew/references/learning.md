@@ -139,4 +139,4 @@ Outside contributions go by pull request to `dev`. Say in the description which 
 and model were used and name the human contributor. Use no attribution trailers.
 The maintainer reviews the change before it goes in.
 
-A lesson reaches users after release to `main`. Follow [Start](start.md) for updates.
+A lesson reaches users after release to `main`. Each install updates through its own installer ([Toolbox](toolbox.md)).

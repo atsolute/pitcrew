@@ -3,6 +3,3 @@ contact_links:
   - name: Questions
     url: https://github.com/atsolute/pitcrew/discussions
     about: Ask for help in Discussions.
-  - name: Report a vulnerability privately
-    url: https://github.com/atsolute/pitcrew/security/advisories/new
-    about: Send security concerns directly to the maintainers.
