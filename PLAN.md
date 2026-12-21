@@ -9,10 +9,7 @@
    findings on `v1.0.0`, and [SECURITY.md](SECURITY.md) explains the rest. Once it
    reaches `main`, check which version the audits cover and read them again.
    Then propose the listing as the GitHub homepage link and add the README badge with approval.
-3. Waiting on the maintainer: in the repository settings, set the default message for merge
-   commits to the pull request title and description, then check it with
-   `gh api repos/atsolute/pitcrew --jq .merge_commit_title`.
-4. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
+3. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
    `node evals/trial/verify.mjs`. Prepare the [cases](evals/routing.md) in
    skill-creator's `evals.json` format for the next run and pin the release tag.
    - Prove two-way file transfer without host mounts, disposable sign-in under
