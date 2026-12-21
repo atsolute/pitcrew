@@ -8,8 +8,9 @@
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period.
 3. `v1.0.1` carries the fixes for the [skills.sh audit](https://skills.sh/atsolute/pitcrew/pitcrew)
-   findings on `v1.0.0`, and [SECURITY.md](SECURITY.md) explains the rest. Once it
-   reaches `main`, check which version the audits cover and read them again.
+   findings on `v1.0.0`, and [SECURITY.md](SECURITY.md) explains the rest. Check
+   whether the audits now cover `v1.0.1` and read them again. If they still show
+   `v1.0.0`, offer the maintainer a re-audit request to skills.sh.
    Then propose the listing as the GitHub homepage link and add the README badge with approval.
 4. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
    `node evals/trial/verify.mjs`. Prepare the [cases](evals/routing.md) in
