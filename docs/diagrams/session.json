@@ -9,7 +9,7 @@
     "feedback_links": false,
     "repository": {
       "url": "https://github.com/atsolute/pitcrew.git",
-      "revision": "v1.0.0",
+      "revision": "v1.0.1",
       "link_mode": "local-only"
     },
     "parentHref": "overview.html",
@@ -111,12 +111,12 @@
       "col": 3,
       "type": "backend",
       "label": "Check install route",
-      "sublabel": "global npx skills only",
+      "sublabel": "remind, never update",
       "sources": [
         {
           "path": "skills/pitcrew/references/start.md",
-          "line": 97,
-          "end_line": 109
+          "line": 90,
+          "end_line": 101
         }
       ]
     },
@@ -130,8 +130,8 @@
       "sources": [
         {
           "path": "skills/pitcrew/references/start.md",
-          "line": 114,
-          "end_line": 126
+          "line": 106,
+          "end_line": 122
         }
       ]
     },
@@ -145,8 +145,8 @@
       "sources": [
         {
           "path": "skills/pitcrew/references/start.md",
-          "line": 128,
-          "end_line": 139
+          "line": 124,
+          "end_line": 135
         }
       ]
     },
@@ -161,8 +161,8 @@
       "sources": [
         {
           "path": "skills/pitcrew/references/start.md",
-          "line": 137,
-          "end_line": 139
+          "line": 133,
+          "end_line": 135
         }
       ]
     },
@@ -441,8 +441,8 @@
       "dot": "cyan",
       "title": "Start follows the installer",
       "items": [
-        "Restore project copies with project skills. Only a recognised global npx skills copy updates automatically.",
-        "For plugins, gh skill or an unknown route, remind the owner to use the original installer."
+        "Restore project copies with project skills. Start never updates Pitcrew.",
+        "Remind the owner to update through the original installer."
       ]
     },
     {

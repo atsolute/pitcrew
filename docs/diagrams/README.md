@@ -1,6 +1,6 @@
 # Pitcrew diagrams
 
-These diagrams describe **v1.0.0**. Each box cites the files behind it in the
+The overview and session diagrams describe **v1.0.1**, the others **v1.0.0**. Each box cites the files behind it in the
 corresponding JSON source. If a file and a diagram disagree, follow the file.
 
 ## Overview
@@ -19,8 +19,7 @@ plugin and `gh skill`.
 
 ![Start reports and waits for the owner to choose work, the agent checks and commits it, and End session cleans up and records the handoff.](session.svg)
 
-In v1.0.0 Start updates only a recognised global `npx skills` copy. From the
-next release it updates none and reminds the owner to use the original installer.
+Start never updates Pitcrew. It reminds the owner to use the original installer.
 Project copies follow project restore. In product repositories, agents write
 Proposed ADRs in `docs/decisions/`. Only the owner can accept them, and only
 Accepted records bind.

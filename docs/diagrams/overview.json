@@ -9,7 +9,7 @@
     "feedback_links": false,
     "repository": {
       "url": "https://github.com/atsolute/pitcrew.git",
-      "revision": "v1.0.0",
+      "revision": "v1.0.1",
       "link_mode": "local-only"
     },
     "legend": {
@@ -181,8 +181,8 @@
         },
         {
           "path": "skills/pitcrew/references/start.md",
-          "line": 97,
-          "end_line": 109
+          "line": 93,
+          "end_line": 101
         }
       ]
     },
@@ -215,8 +215,8 @@
         },
         {
           "path": "skills/pitcrew/references/orca.md",
-          "line": 206,
-          "end_line": 211
+          "line": 208,
+          "end_line": 213
         }
       ]
     },
@@ -454,10 +454,10 @@
     },
     {
       "dot": "amber",
-      "title": "Updates at Start",
+      "title": "Updates",
       "items": [
-        "Start updates a recognised global npx skills copy. Project copies follow project restore.",
-        "For plugins, gh skill or an uncertain origin, Start reminds the owner to use the original route."
+        "Start never updates Pitcrew. Project copies follow project restore.",
+        "Start reminds the owner to update through the original installer."
       ]
     }
   ]

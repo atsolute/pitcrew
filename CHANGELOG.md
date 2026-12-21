@@ -5,10 +5,13 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-21
+
 ### Changed
 
 - Orca guidance: name a worker's report differently from its brief by more than letter case,
   since Windows and macOS file names usually ignore case.
+- The overview and session diagrams show Start reminding you to update instead of updating.
 
 ### Fixed
 
@@ -35,5 +38,6 @@ and use [Semantic Versioning](https://semver.org/).
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.0...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.1...dev
+[1.0.1]: https://github.com/atsolute/pitcrew/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/atsolute/pitcrew/releases/tag/v1.0.0
