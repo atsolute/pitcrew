@@ -184,10 +184,10 @@ index 6818d2a..ae0240e 100644
  - **A practice taken from another project starts as a candidate** in
    [`sources.md`](sources.md), "Candidates", not in the files the jobs load: there it costs
 diff --git a/skills/pitcrew/references/orca.md b/skills/pitcrew/references/orca.md
-index 81a3836..3bd5ec3 100644
+index c285e08..2d8b0cc 100644
 --- a/skills/pitcrew/references/orca.md
 +++ b/skills/pitcrew/references/orca.md
-@@ -281,75 +281,7 @@ Use this split only when each area is large enough to repay handing it over.
+@@ -284,75 +284,7 @@ Use this split only when each area is large enough to repay handing it over.
     For review rounds see [`release.md`](release.md), "The release", step 4.
 
 -## A scheduled clean-up of leftovers

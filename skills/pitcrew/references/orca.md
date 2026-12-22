@@ -59,8 +59,8 @@ The rows are examples of good fits. Choose by the tools and model the work needs
 
 **Read the current model names; do not trust a list in a document.** They change with every
 update. `orca agent models --environment local --agent <codex|grok|antigravity>` lists the ids
-to pass with `--model`,
-beside any display name.
+to pass with `--model`, beside any display name. It reads this machine only: for a worker on
+another server, ask that one (`--environment <server>`).
 
 Antigravity's configured model is the `model` setting in
 `~/.gemini/antigravity-cli/settings.json`, a name or an id. An Antigravity id
@@ -113,8 +113,8 @@ Write the specification to a file (`--spec-file`), and in it:
   ([Known Orca problems](orca.md#known-orca-problems)).
 - For Antigravity (and Codex in a terminal): wait for any background script to finish and end
   with `worker_done`.
-- **On Windows, `orca` "not recognized" or "access denied" in a worker's shell** before Orca
-  itself answers means its sandbox cannot reach Orca, not a missing CLI. The worker asks
+- **On Windows, `orca` "not recognized" or "access denied" in a worker's sandboxed shell**
+  before Orca itself answers means the sandbox cannot reach Orca, not a missing CLI. The worker asks
   through its agent's own approval prompt, never works around a refusal, and reports what it
   could not send.
 - For research: every figure from the provider's or author's own page, marked unverified
@@ -133,7 +133,8 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
 - Record where the run lives and where each worker was placed. Use **`--environment local`** for
   every command on a local run, even when the shell selects a paired server, and the recorded
   selector for a run that lives on a paired server. A local run can also hold workers placed
-  on a paired server with `--on`.
+  on a paired server with `--on <server>`: repeat it on `request-show` and on a retry there,
+  never on mail.
 - **Check the repository's own Orca settings once per machine**: `orca repo show --environment
   local --repo path:<checkout>` gives `worktreeBaseRef`, where a `new-child` worktree starts when no
   `--base-branch` is passed, and `hookSettings`, its setup script and whether new worktrees run it.
@@ -151,9 +152,9 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
   and Orca's `recovery-and-cleanup`. With a request id, `request-show --request <id>` says
   whether it took effect, though "absent" is not proof that nothing happened. Otherwise list
   the run's workers and worktrees before starting anything.
-- **At a usage limit**, read the escalation before acting: Orca continues a chat by
-  itself only when the reset time is known, and moves a worker to another saved account only
-  where **Switch accounts automatically** is on (Codex and Antigravity, not Grok). To use the
+- **At a usage limit**, read the escalation and the worker's state before acting: Orca may
+  already be set to continue it, at a known reset time or, where **Switch accounts
+  automatically** is on (Codex and Antigravity, not Grok), on another saved account. To use the
   fallback agent instead, stop the worker, check that it and its helpers have stopped
   (`worker-show`), then `worker-start --task <task> --retry-of <dispatch> --agent <fallback>
   --model <id> --effort <level>`, which reuses its worktree. A replacement on the same
@@ -182,9 +183,10 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
   On a mismatch the worker stops and reports. Push first only commits that are checked and
   ready (never unchecked work just to start a worker, such as a review of it). Otherwise name
   the commit in the task and have the worker fast-forward to it (`git merge --ff-only <sha>`)
-  and confirm with `git log -1`: the worktree shares this checkout's objects, so an unpushed
-  commit is reachable by its id. With **no remote**, pass the local working branch
-  (`--base-branch <working>`). Where the remote is not named `origin`, use its name.
+  and confirm with `git log -1`. An unpushed commit is reachable by its id only from a
+  worktree of this same clone, so keep that worker on this machine. With **no remote**, pass
+  the local working branch (`--base-branch <working>`). Where the remote is not named
+  `origin`, use its name.
 - **Follow-up work for a finished worker goes to that worker** with `send --to
   dispatch:<id>`, which continues it or reopens its conversation. It can also start fresh
   (`started_fresh` in the receipt), so restate the scope and every later limit in the message.
@@ -228,11 +230,12 @@ ends miss.
   verify shared outputs once from the checked result.
 - List this session's workers from where the run lives: `orca orchestration worker-list
   --environment local --run <run_id> --include-remote` (the recorded selector in place of
-  `local` for a run on a paired server). Read all pages (up to 100 rows each),
+  `local` for a run on a paired server). Read every row of every page,
   repeating the same query with `--cursor <nextCursor>` until no cursor remains. Match the
-  rows to the dispatches you recorded: a worker on a paired server may be missing, so check it
-  there (`worker-list --on <server>`). If the host or ownership is uncertain, leave the worker
-  alone and report it. Report any unread pages.
+  rows to the dispatches you recorded. For a worker on a paired server the row may be missing
+  or old and has no `terminalState`, so list it there too, before and after release
+  (`worker-list --run <run_id> --on <server>`, with its own cursor). If the host or ownership is
+  uncertain, leave the worker alone and report it. Report any unread pages.
 - A worker in a new worktree can stay open after it finishes (`keepOpenByDefault`). Copy out its report,
   then run `orca orchestration worker-release --environment local --dispatch <id>` on
   the same host. `worker-read` works afterwards only while the history exists. Recheck all pages.
@@ -251,7 +254,7 @@ ends miss.
 - Remove its worktree (`git worktree remove`) and branch once its work is in. On Windows,
   remove leftover junctions in its `node_modules` as links, never through them.
 - Finish or release child workers, and bring in their work, before removing a parent
-  workspace: deleting the parent in Orca's app deletes its children too.
+  workspace: deleting the parent in Orca's app can delete its children too.
 - An abandoned worker's chat may not close from the command line: name it for the owner.
 - **`retained`** (exit 0, like `released`) has several reasons, and calling
   `worker-release` again closes none of them:

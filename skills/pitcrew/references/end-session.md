@@ -22,10 +22,10 @@ that outlive their workers.
 ## 2. Close this session's Orca workers
 
 For each Orca run this session started, follow [`orca.md`](orca.md), "Finishing: worktrees
-and release". List every page on the run's recorded host,
-workers placed elsewhere included, before acting. Ask active workers
+and release". List every page on the run's recorded host, and on each paired server
+holding its workers, before acting. Ask active workers
 to finish or stop them there (`worker-stop`) and verify shutdown. Release finished workers
-and recheck every page on that host. Report retained workers with reasons, incomplete
+and recheck the same pages. Report retained workers with reasons, incomplete
 checks and any chat the owner still needs to close in Orca.
 
 ## 3. Delete what the session made and no longer needs
