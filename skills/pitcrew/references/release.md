@@ -28,8 +28,9 @@ for a release starts the review. The merge needs separate approval.
 3. **Push the checked head** to its own branch under [Commits](working-rules.md#commits),
    including the first push of a hotfix. Verify the remote head matches.
    **Open a pull request** with the list above. Name both branches explicitly:
-   `gh pr create --base <release> --head <head>`. Keep GitHub's "Automatically delete
-   head branches" off or a merge can delete the working branch.
+   `gh pr create --base <release> --head <head> --title "<title>" --body-file <file>`
+   (without a terminal it fails if the title or body is missing). Keep GitHub's
+   "Automatically delete head branches" off or a merge can delete the working branch.
 4. **The reviewer's findings are checked** against the code before anything is changed for
    them; each is fixed, answered, or noted as not holding up, in the pull request.
    An incomplete automatic review is no review. Report it and offer a read-only

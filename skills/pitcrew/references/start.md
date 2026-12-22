@@ -41,8 +41,8 @@ git -C <path> rev-list --count origin/<release>..origin/<working>
 These refs may be stale. Read current tips on the sibling's host, or report their
 currency unknown. Use `origin/<release>` locally: the checkout may have no local release branch, and one must not
 be made there. If the sibling is not cloned on this machine, or its remote or branches are
-named differently, say so and read what GitHub shows instead (`gh repo view`, its latest
-commits on the release branch); never clone or create anything for it from here.
+named differently, say so and read what GitHub shows instead (`gh repo view <owner>/<repo>`, its
+latest commits on the release branch); never clone or create anything for it from here.
 
 **The date of the last session** is used twice. Take it from the plan's next-session list
 ("Written <YYYY-MM-DD>"), or else from the last commit that changed the plan file

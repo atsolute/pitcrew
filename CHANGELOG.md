@@ -25,6 +25,9 @@ and use [Semantic Versioning](https://semver.org/).
 - The README's status links to the latest release instead of naming a version.
 - CI's skill scan warns only about critical findings that have not been reviewed.
 - The routing requests can be written in skill-creator's `evals.json` format.
+- Commands that failed or did nothing without a terminal are corrected: installing and updating
+  through `gh skill`, and opening the release pull request. Reading branch rules covers every
+  page, and the verified-commits note says GitHub checks the committer, not the author.
 - CI uses `actions/checkout` 7.0.1 and `actions/setup-node` 7.2.0.
 
 ## [1.0.1] - 2026-12-21
