@@ -49,6 +49,10 @@ checks and any chat the owner still needs to close in Orca.
 
 ## 4. Check the working tree
 
+- **First check who can read the repository** the push goes to, by name:
+  `gh repo view <owner>/<repo> --json visibility`, or the host's equivalent. Without a clear
+  answer of private, treat it as public: Git history keeps what a later edit removes.
+  In a public one, hold a push whose commits hold anything private listed in step 5.
 - Commit finished, checked work and push to the working branch per
   [Commits](working-rules.md#commits), including ask-before-push preferences. **Before every push,
   including step 5**, check outgoing history as described there. Hold the push and name
@@ -60,9 +64,6 @@ checks and any chat the owner still needs to close in Orca.
 
 ## 5. Update the plan, memory and any ADRs in one commit and push it
 
-- **First check who can read the repository** the push goes to, by name:
-  `gh repo view <owner>/<repo> --json visibility`, or the host's equivalent. Without a clear
-  answer of private, treat it as public: Git history keeps what a later edit removes.
 - **The plan:** record verified work and findings. Rewrite the next-session list with
   "Written <YYYY-MM-DD>" (adding ", on <machine>" only in a private repository), first task,
   owner decisions pending and uncommitted work with reasons. Keep each deferred task's full
@@ -72,7 +73,7 @@ checks and any chat the owner still needs to close in Orca.
   refusals and conditions, and any approval still open, with exactly what it covers. Only the
   account of what happened may be shortened. A secret or someone's personal detail is never
   copied: name where it is kept instead, if that is safe to say.
-  - In a private repository, copy the owner's words exactly, but leave out a remark about a
+  - In a private repository (step 4), copy the owner's words exactly, but leave out a remark about a
     person that the instruction does not need.
   - In a public one, use neutral words with the same scope and conditions. Leave out machine
     names, private paths, unannounced plans, private reasons and candid remarks, in everything

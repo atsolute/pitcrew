@@ -356,7 +356,8 @@ goes as a GitHub issue on it:
   same second as a save may have loaded the file before the save; compare its start time
   with the save, or touch the file and check again.
 - **Record this session's scratch paths in the plan before using them**, so End session
-  can tell what belongs to it. In a public repository give only the folder's own name.
+  can tell what belongs to it. In a public repository give only the folder's own name,
+  and make that name unique.
 - **Copy a file the owner shares into the session's scratch folder before working on it.**
   A shared download can move or vanish between two reads.
 - **Clean up only what you started.** Before stopping a process, check it is yours (the

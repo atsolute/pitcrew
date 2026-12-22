@@ -28,9 +28,9 @@ What the pitcrew skill reads from this repository.
   5. <slow or paid checks, and when they are needed>
 - **Hazards**: <commands that destroy data, spend money, place calls, send messages or
   publish, and how to stay safe with each>.
-- **Machines**: <"not recorded here" in a public repository; otherwise names, how to
-  tell them apart, what differs on each>.
-- **Sibling repositories**: <path (not in a public repository), host and repository name, `From <this repo>:` out / `From <sibling>:`
+- **Machines**: <"not recorded here" unless the repository is confirmed private; then names,
+  how to tell them apart, what differs on each>.
+- **Sibling repositories**: <path (only in a private repository), host and repository name, `From <this repo>:` out / `From <sibling>:`
   in; read only from here>. <None, if none.>
 - **Agent tooling**: <Orca used or not; worker agents allowed; the Orca bot's address `bot:<uuid>` and name, automation ids, or none>; skills
   restored with `<npm run agents:setup>`.

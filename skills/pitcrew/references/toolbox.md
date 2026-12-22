@@ -19,7 +19,7 @@ follow the project's lock and restore command.
 | `npx skills` | `npx skills@1.12.1 update pitcrew -g`, or `-p` for a project copy |
 | Claude Code plugin | `claude plugin update pitcrew@pitcrew`, then restart. Auto-update for the marketplace in `/plugin` does it at each start |
 | Codex plugin | `codex plugin marketplace upgrade pitcrew`, then `codex plugin add pitcrew@pitcrew` |
-| `gh skill` | `gh skill update pitcrew` in a terminal, since it asks before updating. It covers user and project copies |
+| `gh skill` | `gh skill update pitcrew` in a terminal, since it asks before updating. It covers user and project copies and replaces them, so local edits in them are lost |
 
 Install or update a skill only when the owner asks for that skill. For a global copy from
 this installer use Node 22.20 or newer and `npx skills@1.12.1 update <skill> -g`. For any

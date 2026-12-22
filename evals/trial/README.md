@@ -69,7 +69,8 @@ each package carries its own copy.
 
 To use the requests with Anthropic's skill-creator, write them in its `evals.json` format
 outside the repository: `node evals/trial/run.mjs evals <file>`. It never overwrites a file.
-Generate it again after changing `routing.md` rather than editing it.
+Generate it again after changing `routing.md` rather than editing it. It holds the requests
+only, without the prepared state of cases 14 and 15.
 
 ## Before any live run
 
