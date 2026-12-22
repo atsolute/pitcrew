@@ -180,7 +180,7 @@ the public address. It waits for your approval before posting.
 
 ## Status
 
-**v1.0.0** · Used daily by its maintainer. The [routing trial](evals/trial/README.md)
+**[Latest release](https://github.com/atsolute/pitcrew/releases/latest)** · Used daily by its maintainer. The [routing trial](evals/trial/README.md)
 is prepared and checked offline. It hasn't run live yet.
 
 ## FAQ

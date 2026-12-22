@@ -22,6 +22,7 @@ and use [Semantic Versioning](https://semver.org/).
   has to wait, needs evidence or would gain from public input.
 - `AGENTS.md` keeps the maintainer's release and merge steps in one section and sends
   contributors' agents to `CONTRIBUTING.md`.
+- The README's status links to the latest release instead of naming a version.
 - CI uses `actions/checkout` 7.0.1 and `actions/setup-node` 7.2.0.
 
 ## [1.0.1] - 2026-12-21
