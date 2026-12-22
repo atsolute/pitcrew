@@ -8,7 +8,7 @@
     {
       "name": "pitcrew",
       "source": "./",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Help coding agents pick up where the last session stopped, keep project documents current and check changes before release."
     }
   ]

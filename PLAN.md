@@ -11,9 +11,9 @@ Written 2026-12-22.
 2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period.
-3. `v1.0.1` carries the fixes for the [skills.sh audit](https://skills.sh/atsolute/pitcrew/pitcrew)
+3. `v1.0.1` and later carry the fixes for the [skills.sh audit](https://skills.sh/atsolute/pitcrew/pitcrew)
    findings on `v1.0.0`, and [SECURITY.md](SECURITY.md) explains the rest. Check
-   whether the audits now cover `v1.0.1` and read them again. If they still show
+   whether the audits now cover `v1.0.2` and read them again. If they still show
    `v1.0.0`, offer the maintainer a re-audit request to skills.sh.
    Then propose the listing as the GitHub homepage link and add the README badge with approval.
 4. Proposal #3 (keep the method light) has a [measuring plan](https://github.com/atsolute/pitcrew/issues/3#issuecomment-7943163465).

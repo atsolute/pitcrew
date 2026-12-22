@@ -5,6 +5,8 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-22
+
 ### Changed
 
 - Release: ask once to merge the exact head and publish the version, instead of
@@ -33,9 +35,14 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Security
 
-- In a public repository, End session keeps machine names, private paths, unannounced plans
-  and candid remarks out of the handoff, and gives the owner's decisions in neutral words
-  with the same scope. Work it cannot describe safely is put on hold until the owner is asked.
+- In a public repository, End session keeps machine names, private paths, unannounced plans,
+  private reasons and candid remarks out of the handoff, and gives the owner's decisions in
+  neutral words with the same scope. Work it cannot describe safely is put on hold until the
+  owner is asked. If it cannot tell who can read a repository, it treats it as public.
+- In a public repository, `AGENTS.md` leaves out the owner's machines and the local paths of
+  sibling repositories. Machine details go in the person's own instructions.
+- In a private repository, End session leaves out remarks about a person that the owner's
+  instruction does not need.
 
 ## [1.0.1] - 2026-12-21
 
@@ -70,6 +77,7 @@ and use [Semantic Versioning](https://semver.org/).
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.1...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.2...dev
+[1.0.2]: https://github.com/atsolute/pitcrew/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/atsolute/pitcrew/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/atsolute/pitcrew/releases/tag/v1.0.0
