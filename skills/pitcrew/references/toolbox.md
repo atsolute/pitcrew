@@ -6,10 +6,20 @@ described in [`learning.md`](learning.md); remove what stops being used.
 ## Agent skills, per machine
 
 Choose one route per agent for Pitcrew. Alongside the installer below, the choices are
-the Claude Code plugin, the Codex marketplace plugin and `gh skill install atsolute/pitcrew`.
-[Start](start.md) never updates a skill. It reminds the owner to update Pitcrew through
-the original installer. Project copies from `npx skills` follow the project's lock and
-restore command.
+the Claude Code plugin, the Codex marketplace plugin and
+`gh skill install atsolute/pitcrew pitcrew --agent <agent> --scope user`. Without a terminal,
+leaving out the skill's name only lists it, and leaving out the others installs a project
+copy for GitHub Copilot.
+[Start](start.md) never updates a skill. When a newer Pitcrew release is out, it tells the
+owner how to update through the original installer. Project copies from `npx skills`
+follow the project's lock and restore command.
+
+| Installed with | Update Pitcrew with |
+|---|---|
+| `npx skills` | `npx skills@1.12.1 update pitcrew -g`, or `-p` for a project copy |
+| Claude Code plugin | `claude plugin update pitcrew@pitcrew`, then restart. Auto-update for the marketplace in `/plugin` does it at each start |
+| Codex plugin | `codex plugin marketplace upgrade pitcrew`, then `codex plugin add pitcrew@pitcrew` |
+| `gh skill` | `gh skill update pitcrew` in a terminal, since it asks before updating. It covers user and project copies and replaces them, so local edits in them are lost |
 
 Install or update a skill only when the owner asks for that skill. For a global copy from
 this installer use Node 22.20 or newer and `npx skills@1.12.1 update <skill> -g`. For any
@@ -19,7 +29,9 @@ install. No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, audits a
 the skills config, or no audit exists for the source: say so. Read the output. Never use
 `--bypass-audit` or `-y` for updates. `-y` accepts even critical findings. On a block,
 leave the copy alone and tell the owner. Report stale audits too. A block stops the rest
-of an update of several skills: update the others by name.
+of an update of several skills: update the others by name. The CLI looks audits up by
+repository and skill name, not version, so a fixed release keeps the old findings until
+skills.sh audits it again. Without a terminal a critical finding refuses the install.
 
 | Skill | For | Install |
 |---|---|---|
@@ -106,6 +118,9 @@ and `hookLoadErrors` for zero errors. The inspection list can still include disa
 - Dependabot alerts: free on private repositories (`gh api -X PUT
   repos/<owner>/<repo>/vulnerability-alerts`). Secret and code scanning on private
   repositories are paid add-ons.
+- Merging a pull request that changes `.github/workflows/` needs the `workflow` scope on
+  `gh`'s token. Without it the owner runs `gh auth refresh -s workflow`, or the change is
+  pushed over SSH, which needs no scope.
 
 ## Orca
 

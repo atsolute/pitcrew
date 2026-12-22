@@ -18,7 +18,7 @@ const read = p => JSON.parse(readFileSync(p, "utf8"));
 const save = (p, value) => writeFileSync(p, JSON.stringify(value, null, 2) + "\n", { flag: "wx", mode: 0o600 });
 const git = (...args) => execFileSync("git", args, { cwd: here, windowsHide: true, stdio: "pipe" });
 
-export function matrix(phase, revisions) {
+function routingCases() {
   const text = readFileSync(join(here, "../routing.md"), "utf8");
   const cases = [...text.matchAll(/^\| (\d+) \| \x60([^\x60]+)\x60 \| (.+?) \|[ \t]*\r?$/gm)]
     .map(([, id, request, expected]) => ({ caseId: +id, request, expected }));
@@ -26,6 +26,17 @@ export function matrix(phase, revisions) {
   if (!ids.includes(15) || ids.some((id, i) => id !== i + 1) ||
       ids.length !== text.match(/^\|\s*\d+\s*\|/gm)?.length)
     throw Error("Expected consecutive routing cases including the fixture scenarios");
+  return cases;
+}
+
+// The same requests in skill-creator's evals.json format.
+export function evalSet() {
+  return { skill_name: "pitcrew", evals: routingCases().map(c =>
+    ({ id: c.caseId, prompt: c.request, expected_output: c.expected, files: [] })) };
+}
+
+export function matrix(phase, revisions) {
+  const cases = routingCases();
   const picked = { pilot: [7], first: [1], full: cases.map(c => c.caseId) }[phase];
   if (!Array.isArray(picked)) throw Error("Use pilot, first or full");
   const rows = [];
@@ -183,9 +194,10 @@ export function collect(root) {
 
 if (import.meta.main) {
   const [action, out, arg, pilot] = process.argv.slice(2);
-  if (!out) throw Error("Use prepare DIR pilot|first|full [REVIEWED_PILOT], pack DIR ID, blind DIR, lock DIR or reveal DIR");
+  if (!out) throw Error("Use evals FILE, prepare DIR pilot|first|full [REVIEWED_PILOT], pack DIR ID, blind DIR, lock DIR or reveal DIR");
   const root = resolve(out);
   switch (action) {
+    case "evals": save(root, evalSet()); break;
     case "prepare": console.log(prepare(root, arg, pilot).length, "attempts planned"); break;
     case "pack": console.log(pack(root, arg)); break;
     case "blind": collect(root); break;

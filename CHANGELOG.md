@@ -5,6 +5,46 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-22
+
+### Changed
+
+- Release: ask once to merge the exact head and publish the version, instead of
+  asking for the merge and the publication separately.
+- Start mentions an update only when a newer Pitcrew release is out, with the release
+  link and the command for your installer. The skill now carries its version.
+- The README shows how to turn on auto-update for the Claude Code plugin.
+- Toolbox: skills.sh audits are looked up by repository and skill name, not version, and
+  merging a workflow change needs the `workflow` scope on `gh`'s token.
+- Orca guidance, checked through Orca 1.4.318: agents load the guide that ships with their
+  Orca first, and `orca.md` keeps our rules and one list of known Orca problems. Follow-up work
+  continues a finished worker, `orca agent models` lists the models, tasks say when to wait for
+  CI, and Antigravity workers report with a one-line message and a report path.
+- Maintainer sessions open an issue for a rule change or major change only when the decision
+  has to wait, needs evidence or would gain from public input.
+- `AGENTS.md` keeps the maintainer's release and merge steps in one section and sends
+  contributors' agents to `CONTRIBUTING.md`.
+- The README's status links to the latest release instead of naming a version.
+- CI's skill scan warns only about critical findings that have not been reviewed.
+- The routing requests can be written in skill-creator's `evals.json` format.
+- Commands that failed or did nothing without a terminal are corrected: installing and updating
+  through `gh skill`, and opening the release pull request. Reading branch rules covers every
+  page, and the verified-commits note says GitHub checks the committer, not the author.
+- Clearer limits on tracing a change, one list of plan locations, and a pinned update command.
+- CI uses `actions/checkout` 7.0.1 and `actions/setup-node` 7.2.0.
+
+### Security
+
+- In a public repository, End session keeps machine names, private paths, unannounced plans,
+  private reasons and candid remarks out of the handoff, and gives the owner's decisions in
+  neutral words with the same scope. Work it cannot describe safely is put on hold until the
+  owner is asked. Every push checks who can read the repository and looks for private details in
+  its commits. Without a clear answer the repository is treated as public.
+- In a public repository, `AGENTS.md` leaves out the owner's machines and the local paths of
+  sibling repositories. Machine details go in the person's own instructions.
+- In a private repository, End session leaves out remarks about a person that the owner's
+  instruction does not need.
+
 ## [1.0.1] - 2026-12-21
 
 ### Changed
@@ -38,6 +78,7 @@ and use [Semantic Versioning](https://semver.org/).
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.1...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.2...dev
+[1.0.2]: https://github.com/atsolute/pitcrew/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/atsolute/pitcrew/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/atsolute/pitcrew/releases/tag/v1.0.0

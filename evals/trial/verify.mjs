@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { commandFor, pathsFor } from "./agents.mjs";
 import { checkGuest, environment, fingerprint, recordAttempt, redact, snapshot } from "./guest.mjs";
-import { collect, matrix, pack, prepare } from "./run.mjs";
+import { collect, evalSet, matrix, pack, prepare } from "./run.mjs";
 import { blind, lock, reveal } from "./score.mjs";
 
 const parse = f => JSON.parse(readFileSync(f, "utf8"));
@@ -58,6 +58,9 @@ try {
   for (const name of providerVars) process.env[name] = "synthetic-canary";
   process.env.TRIAL_VARIANT = "synthetic";
   process.env.TRIAL_VERSION = "HEAD";
+  const { evals } = evalSet();
+  assert.deepEqual(evals.find(e => e.id === 7), { id: 7, prompt: "Check this repository against pitcrew.",
+    expected_output: "Check", files: [] });
   const full = matrix("full", { current: "", synthetic: "", baseline: null });
   const count = readFileSync(join(import.meta.dirname, "../routing.md"), "utf8").match(/^\| \d+ \|/gm).length * 3 * 3;
   assert.equal(new Set(full.map(r => [r.agent,r.variant,r.caseId].join(":"))).size, count);

@@ -35,6 +35,8 @@ Without product code keep all decisions here.
 
 ## Machines
 
+<Remove this section unless the repository is confirmed private.>
+
 - <what one machine needs that the others do not> (<date>).
 
 ## Lessons

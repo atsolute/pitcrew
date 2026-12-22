@@ -13,7 +13,7 @@ a document disagree, one of them is wrong: fix it in the same commit as the chan
 What the pitcrew skill reads from this repository.
 
 - **Owner**: <who decides; who may ask for a release>.
-- **Documents**: the plan is `<docs/PLAN.md or TODO.md>`, its next-session list is headed
+- **Documents**: the plan is `<PLAN.md, docs/PLAN.md or TODO.md>`, its next-session list is headed
   "<Next session>"; the memory file is `MEMORY.md`.
   <With product code: architecture decision records (ADRs) are in `docs/decisions/`.>
 - **Branches**: <host and repository>. Work on `<dev>`; releases on `<main>`, by <a pull request from dev, reviewed
@@ -28,8 +28,9 @@ What the pitcrew skill reads from this repository.
   5. <slow or paid checks, and when they are needed>
 - **Hazards**: <commands that destroy data, spend money, place calls, send messages or
   publish, and how to stay safe with each>.
-- **Machines**: <names, how to tell them apart, what differs on each>.
-- **Sibling repositories**: <path, host and repository name, `From <this repo>:` out / `From <sibling>:`
+- **Machines**: <"not recorded here" unless the repository is confirmed private; then names,
+  how to tell them apart, what differs on each>.
+- **Sibling repositories**: <path (only in a private repository), host and repository name, `From <this repo>:` out / `From <sibling>:`
   in; read only from here>. <None, if none.>
 - **Agent tooling**: <Orca used or not; worker agents allowed; the Orca bot's address `bot:<uuid>` and name, automation ids, or none>; skills
   restored with `<npm run agents:setup>`.

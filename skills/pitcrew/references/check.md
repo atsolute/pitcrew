@@ -59,7 +59,7 @@ the command whose answer it rests on.
 - `.gitignore` covers `.env` files, generated folders and scratch work; no secret is
   tracked (`git ls-files` for `.env`, keys, credentials).
 - The release branch is protected as intended: read the rules in force on that exact
-  branch (`gh api repos/<o>/<r>/rules/branches/<release>`, which covers rulesets and is
+  branch (`gh api --paginate repos/<o>/<r>/rules/branches/<release>`, which covers rulesets and is
   empty when nothing applies; classic branch protection separately), and check deletion,
   force-push and changes only by pull request, and that the release's merge method is still
   allowed (setup.md, section 5). A permission error is reported as "could

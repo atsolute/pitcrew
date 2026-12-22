@@ -29,7 +29,8 @@ turn off a house default ("Project specifics").
   publishes or deletes; prices and limits. Prepare it fully, then ask.
 - **An approval covers what it named, and is finished only when its effect is seen.** Carry
   it through a hand-over, a summary or a new session in the owner's words (a secret or
-  personal detail in them excepted: name where it is kept), with what it covers, any
+  personal detail in them excepted: name where it is kept), or in neutral words in a public
+  repository ([End session](end-session.md), step 5), with what it covers, any
   condition, and whether it was for once and is used up; approval of one step is not
   approval of the next. After a resume, check that what was approved happened and what was
   refused did not, rather than trusting a note that says so.
@@ -106,7 +107,9 @@ When the owner steps away and says to carry on:
   ([`setup.md`](setup.md), "Agent settings").
 - **Read `git diff --cached` before committing.** Isolate the intended change. If you
   cannot separate unrelated edits safely, leave them intact and hold the commit.
-- Never commit generated folders, `.env` files, secrets or scratch work.
+- Never commit generated folders, `.env` files, secrets or scratch work. In a public
+  repository the private details in [End session](end-session.md), step 5, stay out from the
+  session's first note, not only at its end.
   Consider pushing shareable test or review evidence on a branch marked "never merge".
   Link issues and the plan to its commits. Keep it while links depend on it.
 - **Push finished, checked work to the working branch as it is done**, without waiting to be
@@ -116,7 +119,8 @@ When the owner steps away and says to carry on:
   and use the latest verified remote release tip instead. Ask before creating the remote
   working branch ([Set up, section 4](setup.md)).
   Read `git log <verified-tip>..<local-commit-id>` for the exact commit to push.
-  Review and check every outgoing commit. Hold and report the push if verification,
+  Review and check every outgoing commit, for private details too
+  ([End session](end-session.md), step 4). Hold and report the push if verification,
   comparison or checks fail. Also hold and report it unless this session made each
   commit or deliberately brought it in after checking it. Identifying another
   session's commit is not enough.
@@ -230,9 +234,10 @@ deploy preview) only when the change calls for them and the owner agrees to any 
   without the fix first: a test that never failed may not test anything. Check that it
   failed for the reason you meant, not a setup error, and prefer an expected result taken
   from the requirement over one computed by the code under test.
-- **For a change others depend on, follow one real use past what a search finds**: within those bounds, through
-  stored data, messages, scheduled work or another program. Say what must stay true there,
-  and try the case that would break it, or say it is unproven.
+- **For a change others depend on, follow one real use past what a search finds**, through
+  stored data, messages, scheduled work or another program, within the bounds in
+  "Questions". Say what must stay true there, and try the case that would break it, or say
+  it is unproven.
 - **A change meant to last is worth reading back independently**: reopen the saved item,
   fetch it again, or read the file as a new process would; a success message can come from
   local state while the write failed.
@@ -294,9 +299,7 @@ and a document disagree, one of them is wrong: fix it in the same commit.
   the version was not recorded.
 - **Keep comments accurate.** A comment that describes what the code used to do is worse
   than none. No dead code, no commented-out blocks: the history has them.
-- **Lessons about the method** follow [Learning](learning.md). Outside Pitcrew use
-  the public "Skill gap" form only with the owner's approval of the full draft and
-  address. Trials report only. Report security problems privately.
+- **Lessons about the method** follow [Learning](learning.md).
 - No new dependency without a written reason, and no major upgrade as a side effect.
 - Errors that a person must act on say what happened and what to do, in plain words.
 
@@ -323,7 +326,7 @@ goes as a GitHub issue on it:
   the commit and close it; if only part is done, say what remains in a comment and leave it
   open; if it needs the owner, say so in a comment and leave it open.
 - Issues are visible to everyone with access to the repository: no secrets, no customer
-  data, no personal details in them.
+  data, no personal details in them, and on a public one no unannounced plans.
 - **A claim waits for a release.** When one repository describes another (a website
   describing a product), it describes only what is on the other's release branch.
   Where publishing is separate, wait for the change to go live.
@@ -354,7 +357,8 @@ goes as a GitHub issue on it:
   same second as a save may have loaded the file before the save; compare its start time
   with the save, or touch the file and check again.
 - **Record this session's scratch paths in the plan before using them**, so End session
-  can tell what belongs to it.
+  can tell what belongs to it. In a public repository give only the folder's own name,
+  and make that name unique.
 - **Copy a file the owner shares into the session's scratch folder before working on it.**
   A shared download can move or vanish between two reads.
 - **Clean up only what you started.** Before stopping a process, check it is yours (the

@@ -1,17 +1,28 @@
 # Plan
 
+For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md).
+
 ## Next session
 
-1. Check new issues and Discussions. Reproduce reported problems and sort
+Written 2026-12-22.
+
+1. First, with the maintainer: finish their private post-launch list, kept outside
+   this repository.
+2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period.
-2. `v1.0.1` carries the fixes for the [skills.sh audit](https://skills.sh/atsolute/pitcrew/pitcrew)
-   findings on `v1.0.0`, and [SECURITY.md](SECURITY.md) explains the rest. Once it
-   reaches `main`, check which version the audits cover and read them again.
+3. `v1.0.1` and later carry the fixes for the [skills.sh audit](https://skills.sh/atsolute/pitcrew/pitcrew)
+   findings on `v1.0.0`, and [SECURITY.md](SECURITY.md) explains the rest. Check
+   whether the audits now cover `v1.0.2` and read them again. If they still show
+   `v1.0.0`, offer the maintainer a re-audit request to skills.sh.
    Then propose the listing as the GitHub homepage link and add the README badge with approval.
-3. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
-   `node evals/trial/verify.mjs`. Prepare the [cases](evals/routing.md) in
-   skill-creator's `evals.json` format for the next run and pin the release tag.
+4. Proposal #3 (keep the method light) has a [measuring plan](https://github.com/atsolute/pitcrew/issues/3#issuecomment-7943163465).
+   The review below decides its sorting of rules and its size limits.
+   Its test runs wait for the same conditions as the routing trial.
+5. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
+   `node evals/trial/verify.mjs`. Pin the release tag for the next run.
+   Changing `evals/routing.md` breaks an open trial's plan, so keep that file unchanged
+   until the trial is finished.
    - Prove two-way file transfer without host mounts, disposable sign-in under
      the sealed profile and network access limited to approved inference services.
      Verify that real profiles, connected apps, other skills and scoring files
@@ -25,6 +36,12 @@
 
 - **First session on or after 15 January 2027** — Review the quiet period with
   the maintainer. Use available trial results and issue reports to decide what
-  to simplify and whether to resume feature releases.
+  to simplify and whether to resume feature releases. Decide proposals #3 (keep the
+  method light), #5 (contributors who cannot push), #7 (combining handoffs from parallel
+  sessions) and what remains of #6 (handoffs in public repositories): recording visibility at
+  Setup, a private place for handoffs and a Check step.
+  Add routing requests in everyday words, such as "pick up where we left off".
+  Decide whether Pitcrew needs a weekly report-only Orca job or a bot. Until then the
+  check at Start is enough.
 - **By 15 March 2027** — Review the [candidates](skills/pitcrew/references/sources.md#candidates).
   Record what helped and drop those still untried by the deadline.

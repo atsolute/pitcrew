@@ -49,7 +49,7 @@ Ask once whether a related repository lives elsewhere. Record the host and repos
 name for each remote and sibling.
 
 From these, fill in as much of "Project specifics" as possible. Then ask the owner only for what is left, one question at a time (typically: who
-may ask for a release, the hazards, the machines, the siblings and their issue prefixes,
+may ask for a release, the hazards, the machines in a private repository, the siblings and their issue prefixes,
 whether Orca is used).
 
 ## 2. The documents
@@ -63,7 +63,7 @@ Remove unused optional sections.
 | `AGENTS.md` | The rules, for people and every agent; holds "Project specifics" | `AGENTS.md` |
 | `CLAUDE.md` | `@AGENTS.md`, plus only what is particular to Claude Code | `CLAUDE.md` |
 | `MEMORY.md` | The owner's standing instructions, decisions and lessons, shared by every agent and machine | `MEMORY.md` |
-| The plan | What is done, what is next, the next-session list (`docs/PLAN.md` or `TODO.md`) | `PLAN.md` |
+| The plan | What is done, what is next, the next-session list (`PLAN.md`, `docs/PLAN.md` or `TODO.md`) | `PLAN.md` |
 | `README.md` | What the project is and how to run it; leave an existing one, and add a section "Working with AI coding agents" | (none) |
 | An architecture diagram, one per project, in its `docs/` | Its parts, outside services and data, drawn from the code (`archify` if the owner has installed it, [Toolbox](toolbox.md)); a rule in the `AGENTS.md` its agents read to redraw it when a box or arrow changes. Check that each diagram exists | (none) |
 
@@ -194,8 +194,8 @@ owner's word. To require a
 check to pass before a merge (a build or deploy job), add a `required_status_checks` rule
 naming it. Before applying it, read what already holds the branch: the repository's merge
 settings (`gh api repos/<owner>/<repo> --jq .allow_merge_commit` must be true), the rules
-in force (`gh api repos/<owner>/<repo>/rules/branches/<release>`) and the rulesets
-(`gh api repos/<owner>/<repo>/rulesets`). If merge commits are off, or a rule in force
+in force (`gh api --paginate repos/<owner>/<repo>/rules/branches/<release>`) and the rulesets
+(`gh api --paginate repos/<owner>/<repo>/rulesets`). If merge commits are off, or a rule in force
 forbids them (linear history, a squash-only merge method), a release could not be merged:
 change nothing and report the conflict. If a ruleset made for the release branch already
 covers it, change that one (below) rather than adding a second; a ruleset on every branch
@@ -210,16 +210,17 @@ gh api repos/<owner>/<repo>/rulesets -X POST --input <ruleset file>
 The bundled file is `assets/main-ruleset.json` in this skill, written for a release
 branch called `main`: copy it to a scratch file and change `refs/heads/main` (and the name)
 to the repository's own release branch before applying it. Afterwards, read the rules in
-force on that branch to confirm (`gh api repos/<owner>/<repo>/rules/branches/<release>`).
+force on that branch to confirm (`gh api --paginate repos/<owner>/<repo>/rules/branches/<release>`).
 Rulesets need a public repository or a paid plan for private ones; if GitHub refuses it,
 say so and leave it to the owner. Record the ruleset's name in `AGENTS.md`.
 
 **Verified commits only** (when the owner asks for it): a second ruleset on every branch
 (`~ALL`) with `required_signatures`. A commit then needs a signature GitHub ties to the
-account of the person whose email it carries, so a commit under an identity the person has
-not verified (a work email on a personal account, say) is declined, while everyone with
-push access still commits. A `commit_author_email_pattern` rule would narrow it to named
-emails and shut out every other member: add one only if the owner asks for exactly that.
+account of its committer, so a commit under a committer email the person has not verified (a
+work email on a personal account, say) is declined, while everyone with push access still
+commits. It does not prove who the author is. A `commit_author_email_pattern` rule would
+narrow it to named emails and shut out every other member: add one only if the owner asks
+for exactly that.
 Read the recent history first (`gh api "repos/<owner>/<repo>/commits?sha=<branch>&per_page=100"`,
 `verification`) so no one who commits there now is shut out; merges made on GitHub are
 signed by GitHub, and they pass.

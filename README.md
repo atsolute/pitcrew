@@ -69,7 +69,8 @@ and the installer's security audits.
 
 Update with `npx skills update pitcrew -p` or uninstall with `npx skills remove pitcrew`.
 For a global install, use `npx skills update pitcrew -g` or `npx skills remove pitcrew -g`.
-Start never updates Pitcrew. It reminds you to update through the installer you used.
+Start never updates Pitcrew. When a newer release is out, it tells you how to update
+through the installer you used.
 Updates with medium or high audit findings can still install, so read the
 [audits](https://skills.sh/atsolute/pitcrew/pitcrew) first.
 Project copies from this installer follow the project's lock and restore command.
@@ -85,6 +86,8 @@ Inside Claude Code, run these one at a time.
 
 The skill is `pitcrew:pitcrew`. Use `/pitcrew:pitcrew start` with this route.
 To update, run `claude plugin update pitcrew@pitcrew` in your terminal and restart Claude Code.
+To update at each start instead, run `/plugin`, open **Marketplaces**, choose `pitcrew`
+and turn on auto-update. Third-party marketplaces start with it off.
 `claude plugin marketplace update pitcrew` only refreshes the listing.
 To uninstall, run `claude plugin uninstall pitcrew@pitcrew`.
 
@@ -177,7 +180,7 @@ the public address. It waits for your approval before posting.
 
 ## Status
 
-**v1.0.0** · Used daily by its maintainer. The [routing trial](evals/trial/README.md)
+**[Latest release](https://github.com/atsolute/pitcrew/releases/latest)** · Used daily by its maintainer. The [routing trial](evals/trial/README.md)
 is prepared and checked offline. It hasn't run live yet.
 
 ## FAQ

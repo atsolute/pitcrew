@@ -1,0 +1,14 @@
+[
+  {
+    "rule_id": "COMMAND_INJECTION_JS_CHILD_PROCESS",
+    "file_path": "assets/agents-setup.mjs",
+    "snippet": "import { execSync } from \"node:child_process\";",
+    "reason": "The script needs this import to start npx. The scanner flags the import itself."
+  },
+  {
+    "rule_id": "COMMAND_INJECTION_JS_CHILD_PROCESS",
+    "file_path": "assets/agents-setup.mjs",
+    "snippet": "execSync(\"npx --yes skills@1.12.1 install --frozen-lockfile -a codex\", { cwd: scratch, stdio: \"inherit\" });",
+    "reason": "One fixed command with no outside input, run in a new scratch folder. Windows starts npx only through a shell."
+  }
+]

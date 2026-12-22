@@ -1,5 +1,6 @@
 # Memory
 
+For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md).
 Read before the plan at Start. Keep each decision and its reason current.
 Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 
@@ -34,11 +35,34 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Agents install or update a skill only when the owner asks for that skill. A
   third-party skill such as `archify` stays optional.
 
+### Tool updates
+
+- Orca changes almost daily and users update Pitcrew by hand, so no release can keep every
+  install current. [orca.md](skills/pitcrew/references/orca.md) therefore holds our rules,
+  sends agents to the guide that ships with their Orca, lists known problems in one place
+  and names the version it was checked through.
+- When Start finds a newer Orca than that version, read the release notes since it, the
+  newer issues on what we use and the state of each issue we cite. Compare our text with the
+  installed guide and help. Correct it on `dev`, take rule changes to the maintainer, update
+  the version in `orca.md` and report what changed.
+- Release promptly when old text could lose work, stall a worker, make a command fail or
+  cause an unsafe action. Other updates wait for the next release.
+- Recheck what the skill says about other tools (Codex, Grok, Antigravity, Claude Code,
+  the `skills` installer and `gh`) when preparing a release, not at every Start. Those facts
+  are few and change rarely.
+- When unsure how to handle something, see how popular skill repositories do it first.
+
 ### Contributions and review
 
 - Use Bug report, Skill gap and Proposal forms to collect comparable evidence. State the
   problem in the title and select the lesson kind in the form. Questions go to
   Discussions so the issue list stays actionable.
+- When a session here finds that something needs a rule change or a major change, ask the
+  maintainer. If they decide at once, make the change and record the reason here. If it has
+  to wait, needs evidence or would gain from public input, open one short issue per decision
+  with the problem, the evidence and a recommendation, after checking that none covers it.
+  Small corrections go straight to `dev`. Maintainers of popular skill repositories mostly
+  use issues on their own work this way, and it keeps the list actionable.
 - Prepare an outside [lesson](skills/pitcrew/references/learning.md) in the same
   session, even with write access. Show the full anonymised Skill gap title, body
   and public address to the maintainer of the source repository (its owner).
@@ -56,6 +80,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Use the [Contributor Covenant](CODE_OF_CONDUCT.md) and GitHub's Report content
   for conduct concerns. Use [private vulnerability reporting](SECURITY.md) for
   security flaws. Both routes keep reports private without publishing an email address.
+- Keep the shell call in `agents-setup.mjs`. It runs one fixed command, and Windows starts
+  `npx` only through a shell. The skill scanner flags any script that starts `npx`, so CI
+  lists reviewed findings in [skill-scan-reviewed.json](.github/skill-scan-reviewed.json)
+  and warns only about new critical ones. Entries match the exact line, because the
+  scanner's own exceptions would hide a new command in the same file. Add one only after
+  review, with its reason.
 - Keep the quick check small. It recognises common Markdown and reads only tracked
   files to protect local notes. It may name skipped untracked Markdown files,
   never ignored files or their contents.
@@ -68,14 +98,26 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   a compatible addition is minor, and a fix or rewording is a patch.
 - Keep one source for release notes. Add each change under `[Unreleased]` in
   [the changelog](CHANGELOG.md). For release, move the entries into a dated version
-  section below the empty `[Unreleased]` heading. Update the links and align the plugins.
+  section below the empty `[Unreleased]` heading. Update the links and align the plugins
+  and the skill's `metadata.version`, which Start compares with the latest release.
   A signed `vX.Y.Z` tag on the approved merge starts [publication](.github/workflows/release.yml)
-  from the version section.
+  from the version section. The maintainer approves the merge and the publication
+  in one yes, because the merge already reaches every install and the workflow
+  checks the tag again. Anything that differs from that approval is asked again.
+- Keep merge commits for releases so `dev` fast-forwards to `main` afterwards and
+  its lead over `main` counts exactly what is unreleased. Merge commits take the
+  pull request title and description, so `main` names each release.
 - Keep releases immutable so a version always identifies the same contents.
   Retry a failed publication on the same tag. Correct released contents in a new patch.
 - Limit write access because it controls who can merge and tag. Revisit that
   safeguard before extending access. Agents never hold administrative privileges.
   Only the maintainer approves each release and makes administrative changes.
+- `main` requires a pull request and the `offline` check, not an approving review on
+  GitHub. The maintainer's word for each release is the approval, and a second step on
+  GitHub would cost more than it adds. Raise it again only if write access is extended.
+- Release by content, never by commit count. Ship a user-visible fix as a patch
+  soon, carrying what has gathered on `dev`. Otherwise let `dev` gather until the
+  next review, so each release has a reason users can see.
 - After `v1.0.0`, release fixes only until the review on or after 15 January 2027
   so installations can catch up. Keep routines short by merging or removing a
   rule, step or practice for each one added.

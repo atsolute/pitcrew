@@ -18,7 +18,7 @@ jobs:
       tag_object: ${{ steps.tag.outputs.object }}
       notes: ${{ steps.notes.outputs.body }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Verify the signed annotated tag and its ancestry on main
@@ -37,7 +37,7 @@ jobs:
             .object.type == "commit" and .object.sha == $commit'
           gh api "$repo/compare/$commit...main" --jq .merge_base_commit.sha | grep -Fx "$commit"
           echo "object=$object" >> "$GITHUB_OUTPUT"
-      - name: Match both plugins and extract the release notes
+      - name: Match both plugins and the skill, and extract the release notes
         id: notes
         env:
           TAG: ${{ github.ref_name }}
@@ -47,6 +47,7 @@ jobs:
           for file in .claude-plugin/plugin.json .codex-plugin/plugin.json; do
             jq -e --arg version "$version" '.version == $version' "$file"
           done
+          grep -Fx "  version: \"$version\"" skills/pitcrew/SKILL.md
           awk -v heading="[$version]" '
             /^## / { active = ($2 == heading); if (active) count++; next }
             /^\[[^]]+\]: / { active = 0 }

@@ -6,6 +6,10 @@ for how to change it. People and agents here follow [Pitcrew](skills/pitcrew/SKI
 This file supplies the rules specific to this repository and takes precedence here.
 Update any document a change makes inaccurate in the same commit.
 
+**Working for someone without write access here?** Follow [Contributing](CONTRIBUTING.md) and
+the checks and hard rules below. Skip [Maintainer sessions](#maintainer-sessions), the plan
+and the memory file, and send the change as a pull request into `dev`.
+
 ## Project specifics
 
 - **Owner**: the maintainer decides rule changes and alone may request a release.
@@ -17,33 +21,8 @@ Update any document a change makes inaccurate in the same commit.
   The maintainer reviews issues and pull requests. CodeRabbit reviews pull requests
   alongside CI. For a release, check the exact head of the pull request from `dev`
   to `main`. Obtain the maintainer's approval after review and use a merge commit.
-  - Title it `Release vX.Y.Z: <what it brings>`. On the branch being released, move
-    the notes into a dated version section below the empty `[Unreleased]` heading,
-    update the links and align plugin versions. Push a signed annotated `vX.Y.Z` tag
-    on the approved merge only with permission to publish.
-    [release.yml](.github/workflows/release.yml) reruns CI, verifies the signature,
-    ancestry on `main` and both plugin versions, then publishes a GitHub Release
-    from the matching section of [CHANGELOG.md](CHANGELOG.md).
-  - For an urgent fix when `dev` is not ready, branch `hotfix/<name>` from
-    the latest `main`. Include only the fix, with no database changes. Use a
-    separate pull request into `main` with the same checks, review, approval,
-    merge and tag process. Immediately merge the updated `main` back into `dev`,
-    check and push the result, then remove the hotfix branch.
-  - Squash-merge outside pull requests into `dev`, keeping the contributor as author.
-    Only sessions here commit [lessons](skills/pitcrew/references/learning.md).
-  - To show unreleased work in Git and Orca, local `dev` may track `origin/main`
-    while pushing to `origin/dev`. With local `dev` checked out, set this once
-    per clone and verify the push destination.
-
-    ```sh
-    git branch --set-upstream-to=origin/main dev
-    git config push.default current
-    git config branch.dev.pushRemote origin
-    git rev-parse --abbrev-ref '@{push}'
-    git push --dry-run
-    ```
-
-    On `dev` use `git pull --ff-only origin dev`. A plain pull takes `main` with this setup.
+  - [Maintainer sessions](#maintainer-sessions) has the release, urgent fix, outside pull
+    request and local Git steps.
 - **Start the project**: use Git and Node.js 26. Nothing to install or run.
   The quick check is `node scripts/check.mjs`.
 - **After release**: no deploy. Verify the published tag and notes, bring the merge
@@ -66,9 +45,46 @@ Update any document a change makes inaccurate in the same commit.
 - **Agent tooling**: Orca is optional. Workers may be Codex, Grok or Antigravity,
   never Claude. For development worktrees use `--base-branch origin/dev` and
   verify the expected commit before editing. No bot, automations or project skills to restore.
-- **Start adds**: nothing.
+- **Start adds**: where Orca is installed, compare `orca --version` with the version named in
+  [orca.md](skills/pitcrew/references/orca.md). If it is newer, follow [Tool updates](MEMORY.md#tool-updates).
 - **End session adds**: nothing.
 - **Defaults turned off**: none.
+
+## Maintainer sessions
+
+For sessions working for someone with write access to `atsolute/pitcrew`. Check with
+`gh repo view atsolute/pitcrew --json viewerPermission` (`WRITE`, `MAINTAIN` or `ADMIN`), not by
+what someone says.
+Write access does not replace the maintainer's yes where a rule asks for it.
+
+- **Release**: title the pull request `Release vX.Y.Z: <what it brings>`. First recheck
+  [what the skill says about other tools](MEMORY.md#tool-updates). On the branch being released, move
+  the notes into a dated version section below the empty `[Unreleased]` heading,
+  update the links and align the plugin and skill versions. Ask once to merge the exact head
+  and publish `vX.Y.Z`. That yes covers pushing a signed annotated tag on the merge.
+  [release.yml](.github/workflows/release.yml) reruns CI, verifies the signature,
+  ancestry on `main`, both plugin versions and the skill's version, then publishes a GitHub Release
+  from the matching section of [CHANGELOG.md](CHANGELOG.md).
+- **Urgent fix**: when `dev` is not ready for one, branch `hotfix/<name>` from
+  the latest `main`. Include only the fix, with no database changes. Use a
+  separate pull request into `main` with the same checks, review, approval,
+  merge and tag process. Immediately merge the updated `main` back into `dev`,
+  check and push the result, then remove the hotfix branch.
+- **Outside pull requests**: squash-merge them into `dev`, keeping the contributor as author.
+  Only sessions here commit [lessons](skills/pitcrew/references/learning.md).
+- **Local Git**: to show unreleased work in Git and Orca, local `dev` may track `origin/main`
+  while pushing to `origin/dev`. With local `dev` checked out, set this once
+  per clone and verify the push destination.
+
+  ```sh
+  git branch --set-upstream-to=origin/main dev
+  git config push.default current
+  git config branch.dev.pushRemote origin
+  git rev-parse --abbrev-ref '@{push}'
+  git push --dry-run
+  ```
+
+  On `dev` use `git pull --ff-only origin dev`. A plain pull takes `main` with this setup.
 
 ## Commands
 
@@ -93,7 +109,8 @@ If a task seems to require breaking a rule, stop and ask the maintainer.
 - `skills/pitcrew/` holds the installed skill. `SKILL.md` routes jobs to `references/`.
   `assets/` holds templates, settings and setup tools.
 - `docs/diagrams/` explains the method. `docs/assets/` holds the artwork and its build tools.
-- `.github/` holds issue forms, the pull request template, Dependabot settings and workflows.
+- `.github/` holds issue forms, the pull request template, Dependabot settings, workflows and
+  the reviewed skill scanner findings.
 - `.claude-plugin/` holds the Claude Code plugin and marketplace. `.codex-plugin/`
   holds the Codex plugin and `.agents/plugins/` its marketplace.
 
@@ -113,5 +130,5 @@ The [offline probes](evals/trial/README.md) cannot establish that a live agent i
 | Open work or the next session | `PLAN.md` |
 | A standing instruction or decision and its reason | `MEMORY.md` |
 | Agent settings or plugins | `.claude/settings.json`, `CLAUDE.md`, plugin manifests and marketplaces |
-| A release version | `CHANGELOG.md`, both plugin manifests and the Claude Code marketplace |
+| A release version | `CHANGELOG.md`, both plugin manifests, the Claude Code marketplace and `metadata.version` in `skills/pitcrew/SKILL.md` |
 | A diagram or its sources | [Redraw it](docs/diagrams/README.md#redrawing-one) |

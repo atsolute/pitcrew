@@ -1,6 +1,8 @@
 ---
 name: pitcrew
 license: MIT
+metadata:
+  version: "1.0.2"
 description: >-
   Pick up repository work where the last agent left it and hand it on to the next.
   Use /pitcrew start or $pitcrew start. Jobs are start, end, setup, check, release,
@@ -70,7 +72,7 @@ Before working in a project folder, read its instructions and its parents' from 
 down, wherever the session started. Defer GitHub-only steps for other hosts. What it holds:
 
 - **Owner**: who decides, and who may ask for a release.
-- **Documents**: the plan file (`PLAN.md` or `TODO.md`) and the heading of its list for the
+- **Documents**: the plan file (`PLAN.md`, `docs/PLAN.md` or `TODO.md`) and the heading of its list for the
   next session, the memory file (`MEMORY.md`) and, for product code, architecture
   decision records (ADRs) in `docs/decisions/`. Before work read the relevant ADRs.
   Only Accepted ones bind. Stop and ask the owner if the task conflicts with one.
@@ -83,8 +85,9 @@ down, wherever the session started. Defer GitHub-only steps for other hosts. Wha
   one repository").
 - **Hazards**: anything a command can destroy or spend: a test suite that wipes a database,
   a script that places real calls, sends email, publishes or costs money.
-- **Machines**: the owner's machines, how to tell which one this is, and what differs.
-- **Sibling repositories**: path, host and repository name, the issue-title prefixes both ways
+- **Machines**: the owner's machines, how to tell which one this is, and what differs. In a
+  public repository "not recorded here" ([End session](references/end-session.md), step 5).
+- **Sibling repositories**: path (not in a public repository), host and repository name, the issue-title prefixes both ways
   (`From <this repo>:` out, `From <sibling>:` in), and that they are read-only from here;
   "none" if there are none (a single project, or several projects kept in one repository).
 - **Agent tooling**: whether Orca is used, which agents may be workers, the Orca bot's

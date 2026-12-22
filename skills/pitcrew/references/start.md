@@ -40,9 +40,10 @@ git -C <path> rev-list --count origin/<release>..origin/<working>
 
 These refs may be stale. Read current tips on the sibling's host, or report their
 currency unknown. Use `origin/<release>` locally: the checkout may have no local release branch, and one must not
-be made there. If the sibling is not cloned on this machine, or its remote or branches are
-named differently, say so and read what GitHub shows instead (`gh repo view`, its latest
-commits on the release branch); never clone or create anything for it from here.
+be made there. If no path is recorded here or in the person's own instructions, the sibling is
+not cloned on this machine, or its remote or branches are
+named differently, say so and read what GitHub shows instead (`gh repo view <owner>/<repo>`, its
+latest commits on the release branch); never clone or create anything for it from here.
 
 **The date of the last session** is used twice. Take it from the plan's next-session list
 ("Written <YYYY-MM-DD>"), or else from the last commit that changed the plan file
@@ -83,16 +84,20 @@ on the owner. An agent's own memory holds only what this machine alone needs.
 
 - Which of the owner's machines this is (`$env:COMPUTERNAME` in PowerShell,
   `scutil --get ComputerName` on macOS, `hostname` elsewhere), and what "Project
-  specifics" says differs on it.
+  specifics" says differs on it, or the person's own instructions where it is not recorded
+  there.
 - **Hazards in the environment.** If a command can destroy data (for instance a test suite
   that drops a database), check what it would point at, including variables inherited from
   the shell, and say whether that is safe. Report whether a secret is set, never its value.
 - **Before any install or restore**, check each destination and its parents up to
   the checkout root, including ignored folders. Hold and report the step if a path
   is shared, linked, redirected outside the checkout or uncertain.
-- **Pitcrew's own copy is never updated at Start.** Identify the loaded copy and its
-  installer, and remind the owner to update through that installer
-  ([`toolbox.md`](toolbox.md)). Never switch installers. That adds a second copy.
+- **Pitcrew's own copy is never updated at Start.** Compare the loaded copy's version
+  (`metadata.version` in its `SKILL.md`) with the latest release
+  (`gh release view -R atsolute/pitcrew --json tagName,url`). Only if the release is newer,
+  or either cannot be read, tell the owner, with the release link and the update command
+  for the copy's installer ([`toolbox.md`](toolbox.md)). Never switch installers. That adds
+  a second copy.
 - The runtime version the project needs, its dependencies installed as recorded in
   "Start the project" (for Node, the package manager its lock file names: `npm ci`,
   `pnpm install --frozen-lockfile`, …; never an install that rewrites the lock file), and the
