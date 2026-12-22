@@ -5,6 +5,11 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Check: read whether Dependabot alerts are on without admin access, report branch rules the
+  GitHub plan does not include as missing, and flag an Orca setup script that cannot run.
+
 ## [1.0.2] - 2026-12-22
 
 ### Changed
