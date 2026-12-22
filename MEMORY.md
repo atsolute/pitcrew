@@ -34,6 +34,15 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Agents install or update a skill only when the owner asks for that skill. A
   third-party skill such as `archify` stays optional.
 
+### Orca updates
+
+- Checked through Orca 1.4.318.
+- Pitcrew's worker guidance depends on Orca's commands, so an Orca update can make it
+  wrong. After one, read the release notes since the version above, the newer issues on
+  what we use and the state of each Orca issue we cite. Compare our guidance with the
+  installed guide and help. Correct what is out of date on `dev`, take rule changes to
+  the maintainer, update the version above and report what changed.
+
 ### Contributions and review
 
 - Use Bug report, Skill gap and Proposal forms to collect comparable evidence. State the

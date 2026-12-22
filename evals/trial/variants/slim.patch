@@ -1,8 +1,8 @@
 diff --git a/skills/pitcrew/SKILL.md b/skills/pitcrew/SKILL.md
-index d019a7e..d48d267 100644
+index f953a4d..5943826 100644
 --- a/skills/pitcrew/SKILL.md
 +++ b/skills/pitcrew/SKILL.md
-@@ -141,4 +141,6 @@ not a rule. Other untried ones wait as candidates in `sources.md`, read only whe
+@@ -143,4 +143,6 @@ not a rule. Other untried ones wait as candidates in `sources.md`, read only whe
  itself is changed.
 
 +Only when directed: [Orca bots](references/bot.md), [Scheduled cleanup](references/scheduled-cleanup.md), [Joining repositories](references/join.md), [Approved history rewrites](references/rewrite.md), [Trial isolation](references/isolation.md).
@@ -11,7 +11,7 @@ index d019a7e..d48d267 100644
 
 diff --git a/skills/pitcrew/references/bot.md b/skills/pitcrew/references/bot.md
 new file mode 100644
-index 0000000..9991ef9
+index 0000000..a367644
 --- /dev/null
 +++ b/skills/pitcrew/references/bot.md
 @@ -0,0 +1,41 @@
@@ -34,7 +34,7 @@ index 0000000..9991ef9
 +- **Reach it by its permanent id** in documents and routines (`orca bot list` shows it, as
 +  `bot:<uuid>`): a rename changes the name, not the id. Orca has no command to rename a bot;
 +  the owner does it in Orca's app, and the bot's folder keeps its old name. `orca bot set`
-+  changes its model or effort, not its name (1.4.310). On a new machine, `orca bot list`
++  changes its agent, model or effort, not its name (1.4.318). On a new machine, `orca bot list`
 +  also lists bots on paired computers, with the route to reach them.
 +- **A check of "what was released since last time" compares the release branch then and now**,
 +  not commits by date: a commit made weeks ago can be released today, a move between folders
@@ -146,7 +146,7 @@ index 0000000..7331be8
 +   - point the bots and automations at the one repository;
 +   - move each machine's checkout and the agents' local memory.
 diff --git a/skills/pitcrew/references/learning.md b/skills/pitcrew/references/learning.md
-index 24099d6..e6e1f62 100644
+index 99e6288..4e85bbc 100644
 --- a/skills/pitcrew/references/learning.md
 +++ b/skills/pitcrew/references/learning.md
 @@ -73,34 +73,5 @@ need.
@@ -186,14 +186,15 @@ index 24099d6..e6e1f62 100644
  - **A practice taken from another project starts as a candidate** in
    [`sources.md`](sources.md), "Candidates", not in the files the jobs load: there it costs
 diff --git a/skills/pitcrew/references/orca.md b/skills/pitcrew/references/orca.md
-index 5bac982..92c5b33 100644
+index c1f5dc3..a341510 100644
 --- a/skills/pitcrew/references/orca.md
 +++ b/skills/pitcrew/references/orca.md
-@@ -292,75 +292,5 @@ Use this split only when each area is large enough to repay handing it over.
+@@ -293,75 +293,5 @@ Use this split only when each area is large enough to repay handing it over.
     For review rounds see [`release.md`](release.md), "The release", step 4.
 
 -## A scheduled clean-up of leftovers
--
++[A scheduled clean-up of leftovers](scheduled-cleanup.md)
+
 -End session cleans up only what its own session made; what a session that crashed or timed
 -out leaves behind (build output, scratch, logs, worker worktrees, stray copies of settings) is
 -caught by a scheduled Orca automation in the repository's checkout, set up when the owner asks:
@@ -243,7 +244,7 @@ index 5bac982..92c5b33 100644
 -- **Reach it by its permanent id** in documents and routines (`orca bot list` shows it, as
 -  `bot:<uuid>`): a rename changes the name, not the id. Orca has no command to rename a bot;
 -  the owner does it in Orca's app, and the bot's folder keeps its old name. `orca bot set`
--  changes its model or effort, not its name (1.4.310). On a new machine, `orca bot list`
+-  changes its agent, model or effort, not its name (1.4.318). On a new machine, `orca bot list`
 -  also lists bots on paired computers, with the route to reach them.
 -- **A check of "what was released since last time" compares the release branch then and now**,
 -  not commits by date: a commit made weeks ago can be released today, a move between folders
@@ -265,8 +266,6 @@ index 5bac982..92c5b33 100644
 -- **Its alert automations need the repository's alerts switched on** (Dependabot alerts at
 -  least; [`check.md`](check.md)), or they have nothing to watch; code scanning and secret
 -  scanning alerts raise the same event.
-+[A scheduled clean-up of leftovers](scheduled-cleanup.md)
-+
 +[The Orca bot](bot.md)
 diff --git a/skills/pitcrew/references/rewrite.md b/skills/pitcrew/references/rewrite.md
 new file mode 100644
@@ -346,7 +345,7 @@ index 0000000..81604f5
 +- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
 +  what it reports. Start's look at skipped scheduled runs covers it.
 diff --git a/skills/pitcrew/references/setup.md b/skills/pitcrew/references/setup.md
-index 4b37a9c..451b7ce 100644
+index 12037a4..56446c0 100644
 --- a/skills/pitcrew/references/setup.md
 +++ b/skills/pitcrew/references/setup.md
 @@ -288,51 +288,5 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
@@ -403,7 +402,7 @@ index 4b37a9c..451b7ce 100644
 
  ## 8. Commit, and report
 diff --git a/skills/pitcrew/references/working-rules.md b/skills/pitcrew/references/working-rules.md
-index 368fdb3..b656254 100644
+index 5376a22..c2cbe5d 100644
 --- a/skills/pitcrew/references/working-rules.md
 +++ b/skills/pitcrew/references/working-rules.md
 @@ -151,38 +151,5 @@ When the owner steps away and says to carry on:

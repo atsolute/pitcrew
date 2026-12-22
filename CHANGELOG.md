@@ -14,6 +14,9 @@ and use [Semantic Versioning](https://semver.org/).
 - The README shows how to turn on auto-update for the Claude Code plugin.
 - Toolbox: skills.sh audits are looked up by repository and skill name, not version, and
   merging a workflow change needs the `workflow` scope on `gh`'s token.
+- Orca guidance, checked against Orca 1.4.318: follow-up work continues a finished worker,
+  `orca agent models` lists the models, tasks say when to wait for CI, and Antigravity workers
+  report with a one-line message and a report path.
 - CI uses `actions/checkout` 7.0.1 and `actions/setup-node` 7.2.0.
 
 ## [1.0.1] - 2026-12-21

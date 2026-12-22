@@ -66,7 +66,8 @@ Update any document a change makes inaccurate in the same commit.
 - **Agent tooling**: Orca is optional. Workers may be Codex, Grok or Antigravity,
   never Claude. For development worktrees use `--base-branch origin/dev` and
   verify the expected commit before editing. No bot, automations or project skills to restore.
-- **Start adds**: nothing.
+- **Start adds**: where Orca is installed, compare `orca --version` with the version under
+  [Orca updates](MEMORY.md#orca-updates). If it is newer, follow that section.
 - **End session adds**: nothing.
 - **Defaults turned off**: none.
 

@@ -54,22 +54,15 @@ The rows are examples of good fits. Choose by the tools and model the work needs
 | Browser work | Antigravity | its configured model; never one of the `claude-*` models it also offers |
 
 **Read the current model names; do not trust a list in a document.** They change with every
-update:
-
-```
-~/.codex/models_cache.json      (Codex)
-~/.grok/models_cache.json       (Grok)
-agy models                      (Antigravity)
-```
-
-On Windows, `~` is the user's profile folder (`%USERPROFILE%`).
+update. `orca agent models --environment local --agent <codex|grok|antigravity>` lists the ids
+to pass with `--model` (Orca 1.4.318).
 
 Antigravity's configured model is the `model` setting in
-`~/.gemini/antigravity-cli/settings.json`, a name or an id; `agy models` gives its id
-(version unknown). An Antigravity id ending `-<level>` already names its effort.
+`~/.gemini/antigravity-cli/settings.json`, a name or an id. An Antigravity id
+ending `-<level>` already names its effort.
 Start Antigravity workers on this machine: Orca prepares their trust for a
-local worktree, not over SSH (Orca's orchestration docs, 1.4.310). `--effort xhigh` was
-refused for an Antigravity model on 1.4.304 (stablyai/orca#63680). Codex's `ultra` effort
+local worktree, not over SSH (Orca's orchestration docs, 1.4.310). `--effort xhigh` is
+refused for Antigravity models (stablyai/orca#45701). Codex's `ultra` effort
 starts sub-agents inside the worker; `max` is the highest without them (stablyai/orca#54979).
 `--agent grok` starts a Grok worker (Orca 1.4.310), though the help's
 list of example agent ids leaves it out.
@@ -111,6 +104,10 @@ Write the specification to a file (`--spec-file`), and in it:
   write there reaches the primary checkout) and `.worktreeinclude` (copied, `.env` files
   among them). If a secret would come in, the work stays with the coordinator; an install
   never runs into a linked folder (Orca's `orca.yaml` docs, 1.4.310).
+- **Where the worker should wait for CI or a review, say so.** Otherwise Orca's preamble tells
+  it to send `worker_done` and name what is pending (Orca 1.4.315).
+- For Antigravity: send `worker_done` with a one-line `--body` and `--report-path <path>`.
+  A multi-line body or `--body-file` can stop for approval (stablyai/orca#76383, #73516).
 - For Antigravity (and Codex in a terminal): wait for any background script to finish and end
   with `worker_done`; one that ends its turn while its own script runs can be reported as
   stopped with nothing said (stablyai/orca#52826).
@@ -195,11 +192,13 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
   worktree shares this checkout's objects, so an unpushed commit is reachable by its id.
   With **no remote**, pass the local working branch (`--base-branch <working>`).
   Orca 1.4.304 can otherwise take the local branch's latest commit.
-- **A message to a worker opens a new dispatch** if it has finished, and also if it is still
-  in its turn (stablyai/orca#54979); each has to be released as well. Put follow-up work in
-  the first task where you can; `--delivery immediate` refuses a busy or finished worker
-  rather than opening one. A Codex follow-up has started a new Codex thread
-  (stablyai/orca#63105): restate the context in it.
+- **Follow-up work for a finished worker goes to that worker**: `send --to dispatch:<id>
+  --subject "<title>" --body-file <file>` continues it or reopens its conversation. Where the
+  receipt says `started_fresh`, check it has the context it needs (Orca's guide, 1.4.318).
+  Unrelated work and independent reviews get a new worker. The follow-up opens a new
+  dispatch, and so can a message to a worker still in its turn (stablyai/orca#54979); each
+  has to be released as well. `--delivery immediate` refuses a busy or finished worker
+  rather than opening one.
 - **On Windows, `orca` "not recognized" or "access denied" in a worker's sandboxed shell**,
   before Orca itself answers, means the sandbox cannot reach Orca. It is not a missing
   CLI. The worker asks for the permission through its agent's own approval prompt, which
@@ -344,7 +343,7 @@ one machine (it does not travel with git). If "Project specifics" names one:
 - **Reach it by its permanent id** in documents and routines (`orca bot list` shows it, as
   `bot:<uuid>`): a rename changes the name, not the id. Orca has no command to rename a bot;
   the owner does it in Orca's app, and the bot's folder keeps its old name. `orca bot set`
-  changes its model or effort, not its name (1.4.310). On a new machine, `orca bot list`
+  changes its agent, model or effort, not its name (1.4.318). On a new machine, `orca bot list`
   also lists bots on paired computers, with the route to reach them.
 - **A check of "what was released since last time" compares the release branch then and now**,
   not commits by date: a commit made weeks ago can be released today, a move between folders
