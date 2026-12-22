@@ -19,8 +19,7 @@ Written 2026-12-22.
 4. Maintainer's proposal #3 (keep the method light) waits on the routing trial for evidence.
    A reply with a plan to measure which rules sessions skip goes to the maintainer first.
 5. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
-   `node evals/trial/verify.mjs`. Prepare the [cases](evals/routing.md) in
-   skill-creator's `evals.json` format for the next run and pin the release tag.
+   `node evals/trial/verify.mjs`. Pin the release tag for the next run.
    - Prove two-way file transfer without host mounts, disposable sign-in under
      the sealed profile and network access limited to approved inference services.
      Verify that real profiles, connected apps, other skills and scoring files

@@ -67,6 +67,10 @@ Snapshots omit other Git internals, empty directories, file metadata, `tmp`,
 `result.json` after the snapshots. Repack after changing `guest.mjs` because
 each package carries its own copy.
 
+To use the requests with Anthropic's skill-creator, write them in its `evals.json` format
+outside the repository: `node evals/trial/run.mjs evals <file>`. It never overwrites a file.
+Generate it again after changing `routing.md` rather than editing it.
+
 ## Before any live run
 
 - Obtain owner approval for spending. Verify sign-in, quota, the approved model,
