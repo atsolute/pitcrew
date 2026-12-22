@@ -43,6 +43,8 @@ Written 2026-12-22.
   remains of #6 (handoffs in public repositories): recording visibility at Setup, a private
   place for handoffs and a Check step.
   Add routing requests in everyday words, such as "pick up where we left off".
+  Consider read-only checks with their expected answers in the handoff, so Start can spot what
+  changed, as in [coding-agent-toolkit](https://github.com/stefan-jansen/coding-agent-toolkit).
   Decide whether Pitcrew needs a weekly report-only Orca job or a bot. Until then the
   check at Start is enough.
 - **By 15 March 2027** — Review the [candidates](skills/pitcrew/references/sources.md#candidates).

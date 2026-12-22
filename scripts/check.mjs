@@ -9,7 +9,8 @@
 // link or junction (a tracked path reached through one is reported), so an ignored or
 // untracked file, such as `.env` or a scratch note, is never read. It prints file names and
 // line numbers, never content; it names untracked Markdown files it skipped (never ignored
-// ones), as a note. With --private-names, supply local patterns on standard input.
+// ones), as a note. With --private-names, supply local patterns on standard input. That also
+// reads commits on no remote yet and staged text that differs from the working files.
 //
 // It reads Markdown with regular expressions, not a full parser: a convenience, not proof.
 // It covers the forms this repository uses (inline links, reference definitions, ATX
@@ -59,13 +60,41 @@ if (process.argv.includes("--private-names")) {
       problems.push(`Invalid private name pattern on line ${i + 1}`);
     }
   }
-  for (const f of present) {
-    if (patterns.some(p => f.search(p) !== -1)) problems.push(`${f}: private name`);
-    const text = readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+  const scan = (label, raw) => {
+    const text = raw.replace(/\r\n/g, "\n");
     const hits = new Set();
     for (const pattern of patterns)
       for (const match of text.matchAll(pattern)) hits.add(lineOf(text, match.index));
-    for (const line of [...hits].sort((a, b) => a - b)) problems.push(`${f}:${line}: private name`);
+    for (const line of [...hits].sort((a, b) => a - b)) problems.push(`${label}:${line}: private name`);
+  };
+  const scanPath = (label, f) => {
+    if (patterns.some(p => f.search(p) !== -1)) problems.push(`${label}: private name`);
+  };
+  const git = (...args) =>
+    execFileSync("git", args, { encoding: "utf8", maxBuffer: 2 ** 28, stdio: ["ignore", "pipe", "pipe"] });
+  const list = (...args) => git(...args).split("\0").filter(Boolean);
+  for (const f of present) {
+    scanPath(f, f);
+    scan(f, readFileSync(f, "utf8"));
+  }
+  for (const f of list("diff", "--name-only", "--diff-filter=du", "--ignore-submodules", "-z"))
+    scan(`staged ${f}`, git("cat-file", "blob", `:0:${f}`));
+  // A name added in one commit and removed in the next still reaches the remote.
+  const seen = new Set();
+  for (const id of git("rev-list", "--branches", "HEAD", "--not", "--remotes").split("\n").filter(Boolean)) {
+    const commit = `commit ${id.slice(0, 9)}`;
+    scan(`${commit} details`, git("show", "-s", "--format=%an <%ae>%n%cn <%ce>", id));
+    scan(`${commit} message`, git("show", "-s", "--format=%B", id));
+    const changes = list("diff-tree", "--root", "-r", "-z", "--no-commit-id", "--no-renames",
+      "--diff-merges=first-parent", "--diff-filter=d", id);
+    for (let i = 0; i < changes.length; i += 2) {
+      const [, mode, , blob] = changes[i].split(" ");
+      const f = changes[i + 1];
+      scanPath(`${commit} ${f}`, f);
+      if (mode === "160000" || seen.has(blob)) continue;
+      seen.add(blob);
+      scan(`${commit} ${f}`, git("cat-file", "blob", blob));
+    }
   }
 }
 const files = new Set(present.map((f) => normalize(f)));

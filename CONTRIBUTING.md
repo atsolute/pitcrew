@@ -57,6 +57,8 @@ node scripts/check.mjs --private-names < .private-names
 
 In PowerShell use `Get-Content .private-names | node scripts/check.mjs --private-names`.
 The checker reads the patterns from standard input. An empty or invalid list fails.
+It covers tracked files, staged text and every local commit that is on no remote yet:
+its message, author details, filenames and contents. Run it after committing and before pushing.
 Never commit that list or `.private-notes.md`. CI has no private list. Review your
-diff and filenames manually too. The check misses history, hosted text, staged changes
-absent from working files, and encoded or UTF-16 text.
+diff and filenames manually too. The check misses pushed history, hosted text, and encoded or
+UTF-16 text.

@@ -30,6 +30,31 @@ jobs:
             exit 1
           fi
           diff -u <(printf 'evals/private-names.txt:%s: private name\n' 1 2 3) - <<< "$output"
+      - name: Exercise the private name check on commits not yet pushed
+        shell: bash
+        run: |
+          git clone -q . "$RUNNER_TEMP/names"
+          cd "$RUNNER_TEMP/names"
+          git config user.name Synthetic
+          git config user.email synthetic@example.com
+          git config commit.gpgsign false
+          names() { echo 'zqx-planted' | node scripts/check.mjs --private-names 2>&1; }
+          names
+          echo zqx-planted > note.txt
+          git add note.txt
+          git commit -qm 'Add a note'
+          git rm -q note.txt
+          git commit -qm 'Remove the note'
+          git commit -q --allow-empty -m 'Mention zqx-planted'
+          printf '\nzqx-planted\n' >> LICENSE
+          git add LICENSE
+          git show HEAD:LICENSE > LICENSE
+          if output=$(names); then exit 1; fi
+          echo "$output"
+          test "$(wc -l <<< "$output")" -eq 3
+          grep -Eq '^commit [0-9a-f]{9} note\.txt:1: private name$' <<< "$output"
+          grep -Eq '^commit [0-9a-f]{9} message:1: private name$' <<< "$output"
+          grep -Eq '^staged LICENSE:[0-9]+: private name$' <<< "$output"
       - run: node evals/trial/verify.mjs
       - name: Select GitHub CLI with skill validation
         shell: bash

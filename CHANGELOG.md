@@ -9,6 +9,10 @@ and use [Semantic Versioning](https://semver.org/).
 
 - Check: read whether Dependabot alerts are on without admin access, report branch rules the
   GitHub plan does not include as missing, and flag an Orca setup script that cannot run.
+- Toolbox: a clean audit does not prove a skill is safe. Confirm its source and read its
+  scripts before installing.
+- This repository's private name check also reads commits not yet pushed (message, author
+  details, filenames and contents) and staged text.
 
 ## [1.0.2] - 2026-12-22
 
