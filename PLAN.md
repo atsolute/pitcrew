@@ -38,7 +38,8 @@ Written 2026-12-22.
   the maintainer. Use available trial results and issue reports to decide what
   to simplify and whether to resume feature releases. Decide proposals #3 (keep the
   method light), #5 (contributors who cannot push), #7 (combining handoffs from parallel
-  sessions), #9 (naming a sibling repository only where its readers may know it) and what
+  sessions), #9 (naming a sibling repository only where its readers may know it), #10
+  (projects without a separate working branch, decided with #5) and what
   remains of #6 (handoffs in public repositories): recording visibility at Setup, a private
   place for handoffs and a Check step.
   Add routing requests in everyday words, such as "pick up where we left off".
