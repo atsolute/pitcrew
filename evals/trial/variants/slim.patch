@@ -184,10 +184,10 @@ index 6818d2a..ae0240e 100644
  - **A practice taken from another project starts as a candidate** in
    [`sources.md`](sources.md), "Candidates", not in the files the jobs load: there it costs
 diff --git a/skills/pitcrew/references/orca.md b/skills/pitcrew/references/orca.md
-index 42fa67e..844b8d3 100644
+index 81a3836..3bd5ec3 100644
 --- a/skills/pitcrew/references/orca.md
 +++ b/skills/pitcrew/references/orca.md
-@@ -268,74 +268,7 @@ Use this split only when each area is large enough to repay handing it over.
+@@ -281,75 +281,7 @@ Use this split only when each area is large enough to repay handing it over.
     For review rounds see [`release.md`](release.md), "The release", step 4.
 
 -## A scheduled clean-up of leftovers
@@ -216,8 +216,9 @@ index 42fa67e..844b8d3 100644
 -  `orca automations create --environment local --name <name> --prompt <what it does>
 -  --provider <agent> --workspace path:<checkout> --trigger "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=30"
 -  --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
--  `--model` and `--effort` directly. For a plain automation pass them through
--  `--extra-agent-args="--model <id> --effort <level>"`.
+-  `--model` and `--effort` directly. For a plain automation with fresh runs pass
+-  them through `--extra-agent-args`, in the agent's own flags: `"--model <id> --effort <level>"`
+-  for Grok and Antigravity, `"--model <id> -c model_reasoning_effort=<level>"` for Codex.
 -- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
 -  what it reports. Start's look at skipped scheduled runs covers it.
 -
@@ -307,10 +308,10 @@ index 0000000..396f3c6
 +       in one.
 diff --git a/skills/pitcrew/references/scheduled-cleanup.md b/skills/pitcrew/references/scheduled-cleanup.md
 new file mode 100644
-index 0000000..2fd4daa
+index 0000000..31d4f92
 --- /dev/null
 +++ b/skills/pitcrew/references/scheduled-cleanup.md
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,31 @@
 +## A scheduled clean-up of leftovers
 +
 +End session cleans up only what its own session made; what a session that crashed or timed
@@ -337,8 +338,9 @@ index 0000000..2fd4daa
 +  `orca automations create --environment local --name <name> --prompt <what it does>
 +  --provider <agent> --workspace path:<checkout> --trigger "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=30"
 +  --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
-+  `--model` and `--effort` directly. For a plain automation pass them through
-+  `--extra-agent-args="--model <id> --effort <level>"`.
++  `--model` and `--effort` directly. For a plain automation with fresh runs pass
++  them through `--extra-agent-args`, in the agent's own flags: `"--model <id> --effort <level>"`
++  for Grok and Antigravity, `"--model <id> -c model_reasoning_effort=<level>"` for Codex.
 +- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
 +  what it reports. Start's look at skipped scheduled runs covers it.
 diff --git a/skills/pitcrew/references/setup.md b/skills/pitcrew/references/setup.md

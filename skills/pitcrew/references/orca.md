@@ -59,13 +59,14 @@ The rows are examples of good fits. Choose by the tools and model the work needs
 
 **Read the current model names; do not trust a list in a document.** They change with every
 update. `orca agent models --environment local --agent <codex|grok|antigravity>` lists the ids
-to pass with `--model`.
+to pass with `--model`,
+beside any display name.
 
 Antigravity's configured model is the `model` setting in
 `~/.gemini/antigravity-cli/settings.json`, a name or an id. An Antigravity id
-ending `-<level>` already names its effort.
+ending `-<level>` already names its effort: pass no different `--effort` with it.
 Start Antigravity workers on this machine: Orca prepares their trust for a
-local worktree, not over SSH. Codex's `ultra` effort starts sub-agents inside the worker;
+local child worktree, not over SSH. Codex's `ultra` effort starts sub-agents inside the worker;
 `max` is the highest without them.
 
 ## Writing the task
@@ -80,8 +81,8 @@ Write the specification to a file (`--spec-file`), and in it:
   committed; the worker's `worker_done` carries only a short summary and the report's path.
   Copy it out before the worktree is removed, under a name that differs from the
   specification's by more than letter case: Windows and macOS file names usually ignore
-  case, so a report saved as `REVIEW-A.md` replaces a brief named `review-a.md`. A worker that finished is `succeeded` even
-  when it found faults; `failed` means it could not finish in Orca.
+  case, so a report saved as `REVIEW-A.md` replaces a brief named `review-a.md`. A worker that
+  finished is `succeeded` even when it found faults; `failed` means it could not finish.
 - **Give only limits the owner set or the tool enforces.** Check there is enough time or
   allowance for the work. Say whether to finish quickly or use it fully. Invent no countdown.
 - **Report a broken environment** (a missing file, a failed credential, a tool that fails
@@ -107,10 +108,15 @@ Write the specification to a file (`--spec-file`), and in it:
   never runs into a linked folder.
 - **Where the worker should wait for CI or a review, say so.** Otherwise Orca tells it to
   send `worker_done` and name what is pending.
-- For Antigravity: send `worker_done` with a one-line `--body` and `--report-path <path>`
+- For Antigravity: send `worker_done` with a one-line `--body`, and `--report-path <path>` when
+  the task asked for a report file
   ([Known Orca problems](orca.md#known-orca-problems)).
 - For Antigravity (and Codex in a terminal): wait for any background script to finish and end
   with `worker_done`.
+- **On Windows, `orca` "not recognized" or "access denied" in a worker's shell** before Orca
+  itself answers means its sandbox cannot reach Orca, not a missing CLI. The worker asks
+  through its agent's own approval prompt, never works around a refusal, and reports what it
+  could not send.
 - For research: every figure from the provider's or author's own page, marked unverified
   otherwise; say "not published" rather than guess; end with what could not be verified.
 - **Keep guidance apart from text the worker is to copy word for word** (titles, headings,
@@ -124,33 +130,35 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
 
 - With `--repo` for another repository, include it in the worker's name. Orca lists
   that worktree under the coordinator's workspace.
-- Record the run's host with its id. Use **`--environment local`** for every local command
-  from `run-create` through cleanup, even when the shell selects a paired server. For a
-  paired run use its recorded selector throughout.
+- Record where the run lives and where each worker was placed. Use **`--environment local`** for
+  every command on a local run, even when the shell selects a paired server, and the recorded
+  selector for a run that lives on a paired server. A local run can also hold workers placed
+  on a paired server with `--on`.
 - **Check the repository's own Orca settings once per machine**: `orca repo show --environment
   local --repo path:<checkout>` gives `worktreeBaseRef`, where a `new-child` worktree starts when no
-  `--base-branch` is passed, and `hookSettings.scripts.setup`, the setup hook a worktree runs
-  unless `--setup skip`. Verify the checkout in the result before changing its base ref (`orca
+  `--base-branch` is passed, and `hookSettings`, its setup script and whether new worktrees run it.
+  Verify the checkout in the result before changing its base ref (`orca
   repo set-base-ref --environment local --repo path:<checkout> --ref refs/remotes/origin/<working>`).
-  The base ref must name the working branch and the setup script must install
-  without rewriting the lock file (`npm ci`, not `npm install`), or workers pass `--setup
-  skip`.
+  The base ref must name the working branch. If the setup script would rewrite the lock file
+  (`npm install`, not `npm ci`), workers pass `--setup skip`.
 - **A start whose turn was not observed** (the concise receipt still exits 0) may already
   have the brief. Do not resend or abandon it: let Orca wake you. If nothing comes, read it
   (`worker-show --dispatch <id> --full`, `worker-read --dispatch <id>`). An idle-looking
   screen is not proof the brief was lost. Send the task again only if the worker's own output
   shows it never arrived, with `--type handoff --delivery immediate`, so it neither sits
-  unread as a status nor opens a second dispatch.
+  unread as a status nor, for a worker on this machine, opens a second dispatch.
 - **A start that failed or whose answer was lost** is not run again blind. Follow its receipt
-  and Orca's `recovery-and-cleanup`. With no receipt, list the run's workers and worktrees
-  before starting anything.
-- **At a usage limit**, read the escalation before acting: Orca may continue a chat after the
-  reset, or move the worker to another saved account where **Switch accounts automatically**
-  is on. To use the fallback agent instead, stop the worker, check that it and its helpers
-  have stopped (`worker-show`), then `worker-start --task <task> --retry-of <dispatch> --agent
-  <fallback> --model <id> --effort <level>`, which reuses its worktree. A replacement on the
-  same exhausted account hits the same limit. **`worker-abandon` stops nothing**: the process
-  may go on writing.
+  and Orca's `recovery-and-cleanup`. With a request id, `request-show --request <id>` says
+  whether it took effect, though "absent" is not proof that nothing happened. Otherwise list
+  the run's workers and worktrees before starting anything.
+- **At a usage limit**, read the escalation before acting: Orca continues a chat by
+  itself only when the reset time is known, and moves a worker to another saved account only
+  where **Switch accounts automatically** is on (Codex and Antigravity, not Grok). To use the
+  fallback agent instead, stop the worker, check that it and its helpers have stopped
+  (`worker-show`), then `worker-start --task <task> --retry-of <dispatch> --agent <fallback>
+  --model <id> --effort <level>`, which reuses its worktree. A replacement on the same
+  exhausted account hits the same limit. **`worker-abandon` stops nothing**: the process may
+  go on writing.
 - A trust dialog for hooks (or any other permission prompt) in a worker is the owner's
   decision, not an agent's. Where the owner refused, `orca orchestration deny` refuses that
   one prompt with a reason and lets the worker carry on. Use `approve` only for a prompt the
@@ -166,20 +174,22 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
   are worth passing on too (borrowed, not yet tried). So are the owner's approvals it relies
   on, in their words (for a secret or personal detail, where it is kept), saying which are
   used up (borrowed, not yet tried).
-- **A worker's base**: without `--base-branch` Orca takes the project's saved base or the
-  remote's default branch, which may be the release branch, and the parent workspace does
-  not change that. So pass `--base-branch origin/<working>`, name the expected commit in the
-  task, and have the worker confirm it with `git log -1` before work: if Orca could not
-  fetch, it starts from the copy fetched earlier. On a mismatch the worker stops
-  and reports. Push first only commits that are checked and ready (never unchecked work just to start a
-  worker, such as a review of it). Otherwise name the commit in the task and have the worker
-  fast-forward to it (`git merge --ff-only <sha>`) and confirm with `git log -1`: the
-  worktree shares this checkout's objects, so an unpushed commit is reachable by its id.
-  With **no remote**, pass the local working branch (`--base-branch <working>`).
+- **A worker's base**: without `--base-branch` Orca takes the project's saved base, else
+  `origin/HEAD`, `origin/main` or `origin/master`, then a local `main` or `master`. That may be
+  the release branch, and the parent workspace does not change it. So pass `--base-branch
+  origin/<working>`, name the expected commit in the task, and have the worker confirm it with
+  `git log -1` before work: if Orca could not fetch, it starts from the copy fetched earlier.
+  On a mismatch the worker stops and reports. Push first only commits that are checked and
+  ready (never unchecked work just to start a worker, such as a review of it). Otherwise name
+  the commit in the task and have the worker fast-forward to it (`git merge --ff-only <sha>`)
+  and confirm with `git log -1`: the worktree shares this checkout's objects, so an unpushed
+  commit is reachable by its id. With **no remote**, pass the local working branch
+  (`--base-branch <working>`). Where the remote is not named `origin`, use its name.
 - **Follow-up work for a finished worker goes to that worker** with `send --to
-  dispatch:<id>`, which continues it or reopens its conversation. Where the receipt says
-  `started_fresh`, check it has the context it needs. Unrelated work and independent reviews
-  get a new worker. Each follow-up is a new dispatch to release as well.
+  dispatch:<id>`, which continues it or reopens its conversation. It can also start fresh
+  (`started_fresh` in the receipt), so restate the scope and every later limit in the message.
+  Unrelated work and independent reviews get a new worker. Each follow-up is a new dispatch
+  to release as well.
 
 ## Checking what a worker reports
 
@@ -216,18 +226,21 @@ ends miss.
   **Before pushing, test the combined result** even after a clean merge. Exercise both
   paths together. Test affected migrations on populated disposable data. Regenerate and
   verify shared outputs once from the checked result.
-- List this session's workers with `orca orchestration worker-list --environment local --run <run_id>`.
-  For a paired run use its recorded selector in place of `local` on every command, including
-  `worker-stop` and `worker-show`. Read all pages (up to 100 rows each), repeating the
-  same query with `--cursor <nextCursor>` until no cursor remains. If the host or ownership
-  is uncertain, leave the worker alone and report it. Report any unread pages.
+- List this session's workers from where the run lives: `orca orchestration worker-list
+  --environment local --run <run_id> --include-remote` (the recorded selector in place of
+  `local` for a run on a paired server). Read all pages (up to 100 rows each),
+  repeating the same query with `--cursor <nextCursor>` until no cursor remains. Match the
+  rows to the dispatches you recorded: a worker on a paired server may be missing, so check it
+  there (`worker-list --on <server>`). If the host or ownership is uncertain, leave the worker
+  alone and report it. Report any unread pages.
 - A worker in a new worktree can stay open after it finishes (`keepOpenByDefault`). Copy out its report,
   then run `orca orchestration worker-release --environment local --dispatch <id>` on
-  the same host. History remains available through `worker-read`. Recheck all pages.
+  the same host. `worker-read` works afterwards only while the history exists. Recheck all pages.
   Each worker's `terminalState` must be `released` or `retained` with a reason below; for
   `release_pending` or `release_unknown` follow Orca's `worker-teardown`.
   Report retained workers and any state you could not verify.
-- **Just before removing a worker's worktree**, check that its branch tip is still the
+- **Just before removing a worker's worktree**, check that no worker, chat, setup or terminal
+  is still running in it, that its branch tip is still the
   commit that was reviewed and, where its work was brought in, that the working branch
   contains it (`git merge-base --is-ancestor <tip> <working>`); a later commit stays for
   review. After rebase or cherry-pick, try `git cherry <working> <branch>`. Every
@@ -237,8 +250,8 @@ ends miss.
   owner says otherwise; with no answer, keep them and name them in the report.
 - Remove its worktree (`git worktree remove`) and branch once its work is in. On Windows,
   remove leftover junctions in its `node_modules` as links, never through them.
-- Orca will not remove a parent workspace while a child worker in it still runs:
-  finish or release the child first.
+- Finish or release child workers, and bring in their work, before removing a parent
+  workspace: deleting the parent in Orca's app deletes its children too.
 - An abandoned worker's chat may not close from the command line: name it for the owner.
 - **`retained`** (exit 0, like `released`) has several reasons, and calling
   `worker-release` again closes none of them:
@@ -246,8 +259,8 @@ ends miss.
     Release that later dispatch once it has finished; if the first still shows `retained`
     and its terminal and worktree are gone (check both), there is nothing more to close.
   - Any other reason, such as `external_terminal` (started on a terminal Orca did not
-    create), `user_takeover`, `user_requested` or `user_kept` (someone typed in it, or chose
-    to keep it), `identity_unproven` (Orca restarted under it) or `no_owned_resource` (made
+    create), `user_takeover`, `user_requested` or `user_kept` (a person took it over or
+    chose to keep it), `identity_unproven` (Orca cannot prove whose process it is) or `no_owned_resource` (made
     with `orchestration dispatch`): leave it, check whether anything still runs in its
     worktree, and name it with its reason.
 
@@ -293,8 +306,9 @@ caught by a scheduled Orca automation in the repository's checkout, set up when 
   `orca automations create --environment local --name <name> --prompt <what it does>
   --provider <agent> --workspace path:<checkout> --trigger "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=30"
   --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
-  `--model` and `--effort` directly. For a plain automation pass them through
-  `--extra-agent-args="--model <id> --effort <level>"`.
+  `--model` and `--effort` directly. For a plain automation with fresh runs pass
+  them through `--extra-agent-args`, in the agent's own flags: `"--model <id> --effort <level>"`
+  for Grok and Antigravity, `"--model <id> -c model_reasoning_effort=<level>"` for Codex.
 - **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
   what it reports. Start's look at skipped scheduled runs covers it.
 
@@ -340,17 +354,17 @@ one machine (it does not travel with git). If "Project specifics" names one:
 
 ## Known Orca problems
 
-Workarounds for faults seen or reported in Orca and the agents it runs. The steps above
-already include them. Remove a row once its issue is fixed and the fix is checked.
+Workarounds for faults seen or reported in Orca and the agents it runs. Once an issue is fixed
+and the fix is checked, remove its row and any step above that repeats the workaround.
 
 | Problem | What to do | Source |
 |---|---|---|
-| Antigravity stops for approval on a multi-line `worker_done` or one with `--body-file` | One-line `--body` with `--report-path` | stablyai/orca#76383, stablyai/orca#73516 |
+| Antigravity stops for approval on a multi-line `worker_done` or one with `--body-file` | One-line `--body`, with `--report-path` for a longer report | stablyai/orca#76383, stablyai/orca#73516 |
 | Antigravity, or Codex in a terminal, is reported as stopped while its own script runs | Have it wait for the script before ending its turn | stablyai/orca#52826 |
-| `--effort xhigh` is refused for Antigravity | Use a lower effort | stablyai/orca#45701 |
+| `--effort xhigh` is refused for Antigravity | Use `high` or lower, and no model id ending in a different level | stablyai/orca#45701 |
 | Codex's automatic review can refuse to start a server | The coordinator starts it | Seen on 1.4.316 |
-| A message to a busy worker can become a second dispatch and report | Put the work in the first task where you can; `--delivery immediate` refuses instead. Release both | stablyai/orca#54979, reported on 1.4.286 |
+| A message to a busy worker can become a second dispatch and report | Put the work in the first task where you can; for a worker on this machine `--delivery immediate` refuses instead. Release both | stablyai/orca#54979, reported on 1.4.286 |
 | The start receipt does not name the base, and only a remote named `origin` is probed for one | Always pass `--base-branch` and confirm with `git log -1` | stablyai/orca#21316, stablyai/orca#65789 |
 | A usage limit can look like a stall, with no reset time | Read the escalation and the worker's output | Seen on 1.4.316 |
-| After a long gap only the latest missed automation run is recorded | Report the times with no row | stablyai/orca#47794 |
-| Missed automations all start together on waking | Allow for the load | stablyai/orca#27545 |
+| After a long gap only the latest missed automation run may be recorded | Report the times with no row | stablyai/orca#47794 |
+| Missed automations can all start together on waking, even if staggered | Keep jobs that load the machine few or light | stablyai/orca#27545 |
