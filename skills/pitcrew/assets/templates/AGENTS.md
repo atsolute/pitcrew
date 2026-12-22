@@ -13,7 +13,7 @@ a document disagree, one of them is wrong: fix it in the same commit as the chan
 What the pitcrew skill reads from this repository.
 
 - **Owner**: <who decides; who may ask for a release>.
-- **Documents**: the plan is `<docs/PLAN.md or TODO.md>`, its next-session list is headed
+- **Documents**: the plan is `<PLAN.md, docs/PLAN.md or TODO.md>`, its next-session list is headed
   "<Next session>"; the memory file is `MEMORY.md`.
   <With product code: architecture decision records (ADRs) are in `docs/decisions/`.>
 - **Branches**: <host and repository>. Work on `<dev>`; releases on `<main>`, by <a pull request from dev, reviewed

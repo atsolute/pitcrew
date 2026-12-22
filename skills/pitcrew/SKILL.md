@@ -72,7 +72,7 @@ Before working in a project folder, read its instructions and its parents' from 
 down, wherever the session started. Defer GitHub-only steps for other hosts. What it holds:
 
 - **Owner**: who decides, and who may ask for a release.
-- **Documents**: the plan file (`PLAN.md` or `TODO.md`) and the heading of its list for the
+- **Documents**: the plan file (`PLAN.md`, `docs/PLAN.md` or `TODO.md`) and the heading of its list for the
   next session, the memory file (`MEMORY.md`) and, for product code, architecture
   decision records (ADRs) in `docs/decisions/`. Before work read the relevant ADRs.
   Only Accepted ones bind. Stop and ask the owner if the task conflicts with one.

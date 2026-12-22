@@ -230,9 +230,10 @@ deploy preview) only when the change calls for them and the owner agrees to any 
   without the fix first: a test that never failed may not test anything. Check that it
   failed for the reason you meant, not a setup error, and prefer an expected result taken
   from the requirement over one computed by the code under test.
-- **For a change others depend on, follow one real use past what a search finds**: within those bounds, through
-  stored data, messages, scheduled work or another program. Say what must stay true there,
-  and try the case that would break it, or say it is unproven.
+- **For a change others depend on, follow one real use past what a search finds**, through
+  stored data, messages, scheduled work or another program, within the bounds in
+  "Questions". Say what must stay true there, and try the case that would break it, or say
+  it is unproven.
 - **A change meant to last is worth reading back independently**: reopen the saved item,
   fetch it again, or read the file as a new process would; a success message can come from
   local state while the write failed.
