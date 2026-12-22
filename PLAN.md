@@ -1,5 +1,7 @@
 # Plan
 
+For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md).
+
 ## Next session
 
 Written 2026-12-22.

@@ -1,5 +1,6 @@
 # Memory
 
+For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md).
 Read before the plan at Start. Keep each decision and its reason current.
 Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 
@@ -56,6 +57,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Use Bug report, Skill gap and Proposal forms to collect comparable evidence. State the
   problem in the title and select the lesson kind in the form. Questions go to
   Discussions so the issue list stays actionable.
+- When a session here finds that something needs a rule change or a major change, ask the
+  maintainer. If they decide at once, make the change and record the reason here. If it has
+  to wait, needs evidence or would gain from public input, open one short issue per decision
+  with the problem, the evidence and a recommendation, after checking that none covers it.
+  Small corrections go straight to `dev`. Maintainers of popular skill repositories mostly
+  use issues on their own work this way, and it keeps the list actionable.
 - Prepare an outside [lesson](skills/pitcrew/references/learning.md) in the same
   session, even with write access. Show the full anonymised Skill gap title, body
   and public address to the maintainer of the source repository (its owner).
