@@ -80,6 +80,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Use the [Contributor Covenant](CODE_OF_CONDUCT.md) and GitHub's Report content
   for conduct concerns. Use [private vulnerability reporting](SECURITY.md) for
   security flaws. Both routes keep reports private without publishing an email address.
+- Keep the shell call in `agents-setup.mjs`. It runs one fixed command, and Windows starts
+  `npx` only through a shell. The skill scanner flags any script that starts `npx`, so CI
+  lists reviewed findings in [skill-scan-reviewed.json](.github/skill-scan-reviewed.json)
+  and warns only about new critical ones. Entries match the exact line, because the
+  scanner's own exceptions would hide a new command in the same file. Add one only after
+  review, with its reason.
 - Keep the quick check small. It recognises common Markdown and reads only tracked
   files to protect local notes. It may name skipped untracked Markdown files,
   never ignored files or their contents.

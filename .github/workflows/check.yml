@@ -73,6 +73,12 @@ jobs:
           "$RUNNER_TEMP/scanner/bin/pip" install cisco-ai-skill-scanner==2.3.4
           "$RUNNER_TEMP/scanner/bin/skill-scanner" scan skills/pitcrew --format json > "$RUNNER_TEMP/scan.json"
           jq -e '.findings | map({severity, rule_id, title, file_path, line_number})' "$RUNNER_TEMP/scan.json"
-          if jq -e 'any(.findings[]; .severity == "CRITICAL")' "$RUNNER_TEMP/scan.json"; then
-            echo "::warning::Review critical skill scanner findings in the check log."
+          # Warn only about critical findings that are not on the reviewed list, matched by exact line.
+          # The separate assignment makes a missing or broken list fail this step.
+          new=$(jq --slurpfile reviewed .github/skill-scan-reviewed.json '
+            [.findings[] | select(.severity == "CRITICAL") | {rule_id, file_path, snippet}]
+            - ($reviewed[0] | map({rule_id, file_path, snippet}))' "$RUNNER_TEMP/scan.json")
+          if [ "$new" != "[]" ]; then
+            echo "$new"
+            echo "::warning::Review the new critical skill scanner findings in the check log."
           fi

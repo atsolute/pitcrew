@@ -109,7 +109,8 @@ If a task seems to require breaking a rule, stop and ask the maintainer.
 - `skills/pitcrew/` holds the installed skill. `SKILL.md` routes jobs to `references/`.
   `assets/` holds templates, settings and setup tools.
 - `docs/diagrams/` explains the method. `docs/assets/` holds the artwork and its build tools.
-- `.github/` holds issue forms, the pull request template, Dependabot settings and workflows.
+- `.github/` holds issue forms, the pull request template, Dependabot settings, workflows and
+  the reviewed skill scanner findings.
 - `.claude-plugin/` holds the Claude Code plugin and marketplace. `.codex-plugin/`
   holds the Codex plugin and `.agents/plugins/` its marketplace.
 
