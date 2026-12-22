@@ -112,6 +112,9 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Limit write access because it controls who can merge and tag. Revisit that
   safeguard before extending access. Agents never hold administrative privileges.
   Only the maintainer approves each release and makes administrative changes.
+- `main` requires a pull request and the `offline` check, not an approving review on
+  GitHub. The maintainer's word for each release is the approval, and a second step on
+  GitHub would cost more than it adds. Raise it again only if write access is extended.
 - Release by content, never by commit count. Ship a user-visible fix as a patch
   soon, carrying what has gathered on `dev`. Otherwise let `dev` gather until the
   next review, so each release has a reason users can see.
