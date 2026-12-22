@@ -3,7 +3,9 @@
 When the owner starts working on a machine for the first time, or after a reinstall, get it
 to where any session can run Start. Work through the list, report what is done and what
 needs the person (sign-ins, keys and approvals are always theirs), and record the machine in
-the repository's "Project specifics" and memory file ("Machines").
+the repository's "Project specifics" and memory file ("Machines"). **In a public repository**
+([End session](end-session.md), step 5) record it only in the person's own instructions
+("This machine", [`onboarding.md`](onboarding.md)).
 
 Nothing here is copied from another machine's files: keys, tokens and sign-ins are made
 afresh on each machine by the person.
@@ -54,7 +56,8 @@ Ask which repositories to clone. Never search the machine for them.
 ## What differs between machines
 
 Record each difference where sessions will see it: in the repository's memory file,
-"Machines" (one entry per fact, dated). Typical ones: no containers, so a throwaway database
+"Machines" (one entry per fact, dated), or for a public repository in the person's own
+instructions as above. Typical ones: no containers, so a throwaway database
 is run another way; a different shell (zsh does not split a variable into words); a
 browser extension that drives a browser on another machine; background commands that stop
 at a time limit.

@@ -40,7 +40,8 @@ git -C <path> rev-list --count origin/<release>..origin/<working>
 
 These refs may be stale. Read current tips on the sibling's host, or report their
 currency unknown. Use `origin/<release>` locally: the checkout may have no local release branch, and one must not
-be made there. If the sibling is not cloned on this machine, or its remote or branches are
+be made there. If no path is recorded here or in the person's own instructions, the sibling is
+not cloned on this machine, or its remote or branches are
 named differently, say so and read what GitHub shows instead (`gh repo view <owner>/<repo>`, its
 latest commits on the release branch); never clone or create anything for it from here.
 
@@ -83,7 +84,8 @@ on the owner. An agent's own memory holds only what this machine alone needs.
 
 - Which of the owner's machines this is (`$env:COMPUTERNAME` in PowerShell,
   `scutil --get ComputerName` on macOS, `hostname` elsewhere), and what "Project
-  specifics" says differs on it.
+  specifics" says differs on it, or the person's own instructions where it is not recorded
+  there.
 - **Hazards in the environment.** If a command can destroy data (for instance a test suite
   that drops a database), check what it would point at, including variables inherited from
   the shell, and say whether that is safe. Report whether a secret is set, never its value.

@@ -85,8 +85,9 @@ down, wherever the session started. Defer GitHub-only steps for other hosts. Wha
   one repository").
 - **Hazards**: anything a command can destroy or spend: a test suite that wipes a database,
   a script that places real calls, sends email, publishes or costs money.
-- **Machines**: the owner's machines, how to tell which one this is, and what differs.
-- **Sibling repositories**: path, host and repository name, the issue-title prefixes both ways
+- **Machines**: the owner's machines, how to tell which one this is, and what differs. In a
+  public repository "not recorded here" ([End session](references/end-session.md), step 5).
+- **Sibling repositories**: path (not in a public repository), host and repository name, the issue-title prefixes both ways
   (`From <this repo>:` out, `From <sibling>:` in), and that they are read-only from here;
   "none" if there are none (a single project, or several projects kept in one repository).
 - **Agent tooling**: whether Orca is used, which agents may be workers, the Orca bot's

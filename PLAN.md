@@ -35,7 +35,9 @@ Written 2026-12-22.
 - **First session on or after 15 January 2027** — Review the quiet period with
   the maintainer. Use available trial results and issue reports to decide what
   to simplify and whether to resume feature releases. Decide proposals #3 (keep the
-  method light), #5 (contributors who cannot push) and #6 (handoffs in public repositories).
+  method light), #5 (contributors who cannot push) and what remains of #6 (handoffs in public
+  repositories): recording visibility at Setup, a private place for handoffs and a Check step.
+  Add routing requests in everyday words, such as "pick up where we left off".
   Decide whether Pitcrew needs a weekly report-only Orca job or a bot. Until then the
   check at Start is enough.
 - **By 15 March 2027** — Review the [candidates](skills/pitcrew/references/sources.md#candidates).

@@ -103,7 +103,8 @@ anthropics/skills has no licence at its root).
   (arXiv 2608.22752, loopx); "could not tell" as a result of its own, and a step that may
   have taken effect held (Google's skills, deer-flow, loopx); the release branch left before
   the first edit (superpowers).
-- `end-session.md`: what the next session must obey copied word for word (arXiv 2608.22752).
+- `end-session.md`: what the next session must obey kept in full, word for word in a private
+  repository (arXiv 2608.22752).
 - `orca.md`: a shared interface agreed before dependent work (addyosmani, deer-flow); an
   independent review without the author's diagnosis or the session's history
   (superpowers); approvals passed on with a task; a worker's tip and uncommitted files
@@ -161,9 +162,10 @@ For `working-rules.md`:
   result if it may be rerun (pstack).
 - **For a check that outlives a turn**, keep a separate log per run with its id and how it
   ended, and pass on the log path (Decepticon).
-- **Write the owner's decisions as they are made**, in their own words, a secret or personal
-  detail excepted: a summary drops a rule and its qualifiers sooner than the story around
-  it (arXiv 2608.22752, loopx; End session already copies them word for word).
+- **Write the owner's decisions as they are made**, in their own words (neutral ones in a
+  public repository), a secret or personal detail excepted: a summary drops a rule and its
+  qualifiers sooner than the story around it (arXiv 2608.22752, loopx; End session already
+  keeps them in full).
 
 For `orca.md`:
 - **Models**: check availability on the worker's host and account; treat caches as hints and

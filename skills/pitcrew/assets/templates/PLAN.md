@@ -6,7 +6,7 @@
 
 The list a session starts from ("Start"), rewritten at each "End session".
 
-**Written <YYYY-MM-DD>, on <machine>.** <One sentence on where things stand.>
+**Written <YYYY-MM-DD><, on machine, only in a private repository>.** <One sentence on where things stand.>
 
 ### 1. Waiting on the owner
 

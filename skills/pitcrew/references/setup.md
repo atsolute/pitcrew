@@ -49,7 +49,7 @@ Ask once whether a related repository lives elsewhere. Record the host and repos
 name for each remote and sibling.
 
 From these, fill in as much of "Project specifics" as possible. Then ask the owner only for what is left, one question at a time (typically: who
-may ask for a release, the hazards, the machines, the siblings and their issue prefixes,
+may ask for a release, the hazards, the machines in a private repository, the siblings and their issue prefixes,
 whether Orca is used).
 
 ## 2. The documents

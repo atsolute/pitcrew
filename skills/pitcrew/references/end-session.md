@@ -60,14 +60,25 @@ checks and any chat the owner still needs to close in Orca.
 
 ## 5. Update the plan, memory and any ADRs in one commit and push it
 
+- **First check who can read the repository** the push goes to, by name:
+  `gh repo view <owner>/<repo> --json visibility`, or the host's equivalent. Without a clear
+  answer of private, treat it as public: Git history keeps what a later edit removes.
 - **The plan:** record verified work and findings. Rewrite the next-session list with
-  "Written <YYYY-MM-DD>, on <machine>", first task, owner decisions pending and uncommitted
-  work with reasons. Keep each deferred task's full scope, timing or trigger and evidence
-  together. Cite the revision checked and recheck stale findings before acting.
-- **Copy word for word what the next session must still obey**: the owner's decisions,
-  refusals and conditions, and any approval still open, with what it covers. Only the
-  account of what happened may be shortened. A secret or someone's
-  personal detail inside one is never copied: name where it is kept instead.
+  "Written <YYYY-MM-DD>" (adding ", on <machine>" only in a private repository), first task,
+  owner decisions pending and uncommitted work with reasons. Keep each deferred task's full
+  scope, timing or trigger and evidence together. Cite the revision checked and recheck stale
+  findings before acting.
+- **Keep everything the next session must still obey**: the owner's instructions, decisions,
+  refusals and conditions, and any approval still open, with exactly what it covers. Only the
+  account of what happened may be shortened. A secret or someone's personal detail is never
+  copied: name where it is kept instead, if that is safe to say.
+  - In a private repository, copy the owner's words exactly, but leave out a remark about a
+    person that the instruction does not need.
+  - In a public one, use neutral words with the same scope and conditions. Leave out machine
+    names, private paths, unannounced plans, private reasons and candid remarks, in everything
+    this step writes. If the next session needs something that cannot be said safely, the plan
+    puts the affected work on hold until the owner has been asked. Say what kind of thing was
+    left out, and whether visibility was unclear, in the report, never in the repository.
 - **The memory file:** what a later session needs that no other document records (an
   instruction or lesson). Follow its rules and correct what turned out wrong. With
   product code keep only process decisions and their reasons under "Decisions".

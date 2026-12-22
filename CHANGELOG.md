@@ -28,7 +28,14 @@ and use [Semantic Versioning](https://semver.org/).
 - Commands that failed or did nothing without a terminal are corrected: installing and updating
   through `gh skill`, and opening the release pull request. Reading branch rules covers every
   page, and the verified-commits note says GitHub checks the committer, not the author.
+- Clearer limits on tracing a change, one list of plan locations, and a pinned update command.
 - CI uses `actions/checkout` 7.0.1 and `actions/setup-node` 7.2.0.
+
+### Security
+
+- In a public repository, End session keeps machine names, private paths, unannounced plans
+  and candid remarks out of the handoff, and gives the owner's decisions in neutral words
+  with the same scope. Work it cannot describe safely is put on hold until the owner is asked.
 
 ## [1.0.1] - 2026-12-21
 
