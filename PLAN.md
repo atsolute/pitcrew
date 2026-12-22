@@ -16,8 +16,9 @@ Written 2026-12-22.
    whether the audits now cover `v1.0.1` and read them again. If they still show
    `v1.0.0`, offer the maintainer a re-audit request to skills.sh.
    Then propose the listing as the GitHub homepage link and add the README badge with approval.
-4. Maintainer's proposal #3 (keep the method light) waits on the routing trial for evidence.
-   A reply with a plan to measure which rules sessions skip goes to the maintainer first.
+4. Proposal #3 (keep the method light) has a [measuring plan](https://github.com/atsolute/pitcrew/issues/3#issuecomment-7943163465).
+   The review below decides its sorting of rules and its size limits.
+   Its test runs wait for the same conditions as the routing trial.
 5. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
    `node evals/trial/verify.mjs`. Pin the release tag for the next run.
    - Prove two-way file transfer without host mounts, disposable sign-in under
