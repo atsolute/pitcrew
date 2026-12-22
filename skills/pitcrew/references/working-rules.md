@@ -119,7 +119,8 @@ When the owner steps away and says to carry on:
   and use the latest verified remote release tip instead. Ask before creating the remote
   working branch ([Set up, section 4](setup.md)).
   Read `git log <verified-tip>..<local-commit-id>` for the exact commit to push.
-  Review and check every outgoing commit. Hold and report the push if verification,
+  Review and check every outgoing commit, for private details too
+  ([End session](end-session.md), step 4). Hold and report the push if verification,
   comparison or checks fail. Also hold and report it unless this session made each
   commit or deliberately brought it in after checking it. Identifying another
   session's commit is not enough.

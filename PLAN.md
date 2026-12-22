@@ -21,8 +21,8 @@ Written 2026-12-22.
    Its test runs wait for the same conditions as the routing trial.
 5. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
    `node evals/trial/verify.mjs`. Pin the release tag for the next run.
-   Changing `evals/routing.md` breaks an open trial's plan, so save the cases with the plan
-   or keep that file unchanged during a trial.
+   Changing `evals/routing.md` breaks an open trial's plan, so keep that file unchanged
+   until the trial is finished.
    - Prove two-way file transfer without host mounts, disposable sign-in under
      the sealed profile and network access limited to approved inference services.
      Verify that real profiles, connected apps, other skills and scoring files

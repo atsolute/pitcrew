@@ -38,8 +38,8 @@ and use [Semantic Versioning](https://semver.org/).
 - In a public repository, End session keeps machine names, private paths, unannounced plans,
   private reasons and candid remarks out of the handoff, and gives the owner's decisions in
   neutral words with the same scope. Work it cannot describe safely is put on hold until the
-  owner is asked. It checks who can read the repository before its first push, and without a
-  clear answer treats it as public.
+  owner is asked. Every push checks who can read the repository and looks for private details in
+  its commits. Without a clear answer the repository is treated as public.
 - In a public repository, `AGENTS.md` leaves out the owner's machines and the local paths of
   sibling repositories. Machine details go in the person's own instructions.
 - In a private repository, End session leaves out remarks about a person that the owner's
