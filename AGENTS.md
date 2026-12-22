@@ -17,7 +17,8 @@ Update any document a change makes inaccurate in the same commit.
   The maintainer reviews issues and pull requests. CodeRabbit reviews pull requests
   alongside CI. For a release, check the exact head of the pull request from `dev`
   to `main`. Obtain the maintainer's approval after review and use a merge commit.
-  - Title it `Release vX.Y.Z: <what it brings>`. On the branch being released, move
+  - Title it `Release vX.Y.Z: <what it brings>`. First recheck
+    [what the skill says about other tools](MEMORY.md#tool-updates). On the branch being released, move
     the notes into a dated version section below the empty `[Unreleased]` heading,
     update the links and align the plugin and skill versions. Ask once to merge the exact head
     and publish `vX.Y.Z`. That yes covers pushing a signed annotated tag on the merge.
@@ -66,8 +67,8 @@ Update any document a change makes inaccurate in the same commit.
 - **Agent tooling**: Orca is optional. Workers may be Codex, Grok or Antigravity,
   never Claude. For development worktrees use `--base-branch origin/dev` and
   verify the expected commit before editing. No bot, automations or project skills to restore.
-- **Start adds**: where Orca is installed, compare `orca --version` with the version under
-  [Orca updates](MEMORY.md#orca-updates). If it is newer, follow that section.
+- **Start adds**: where Orca is installed, compare `orca --version` with the version named in
+  [orca.md](skills/pitcrew/references/orca.md). If it is newer, follow [Tool updates](MEMORY.md#tool-updates).
 - **End session adds**: nothing.
 - **Defaults turned off**: none.
 

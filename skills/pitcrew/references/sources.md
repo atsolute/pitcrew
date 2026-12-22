@@ -138,6 +138,8 @@ from these wait under "Candidates" below until tried.
 - `stablyai/orca` (`30d7551`, Orca 1.4.310): worker questions and progress, dependencies
   and decisions, setup, models, bot access and reuse, parallel starts on Windows,
   isolated visual checks, test doubles, limited Git reads and targeted CI reruns.
+- `vercel-labs/agent-browser`, `obra/superpowers` and Orca's own skills: load the guide that
+  ships with the installed tool, and keep a tool's details apart from the method.
 - `anthropics/skills` (`c82f95b`), the prompt and harness audit playbooks: checking
   instructions against one another and against what each job loads exposed gaps in
   routine permissions, answer-only work, folder rules and the order of Start.

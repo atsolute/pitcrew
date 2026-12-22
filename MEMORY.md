@@ -34,14 +34,22 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Agents install or update a skill only when the owner asks for that skill. A
   third-party skill such as `archify` stays optional.
 
-### Orca updates
+### Tool updates
 
-- Checked through Orca 1.4.318.
-- Pitcrew's worker guidance depends on Orca's commands, so an Orca update can make it
-  wrong. After one, read the release notes since the version above, the newer issues on
-  what we use and the state of each Orca issue we cite. Compare our guidance with the
-  installed guide and help. Correct what is out of date on `dev`, take rule changes to
-  the maintainer, update the version above and report what changed.
+- Orca changes almost daily and users update Pitcrew by hand, so no release can keep every
+  install current. [orca.md](skills/pitcrew/references/orca.md) therefore holds our rules,
+  sends agents to the guide that ships with their Orca, lists known problems in one place
+  and names the version it was checked through.
+- When Start finds a newer Orca than that version, read the release notes since it, the
+  newer issues on what we use and the state of each issue we cite. Compare our text with the
+  installed guide and help. Correct it on `dev`, take rule changes to the maintainer, update
+  the version in `orca.md` and report what changed.
+- Release promptly when old text could lose work, stall a worker, make a command fail or
+  cause an unsafe action. Other updates wait for the next release.
+- Recheck what the skill says about other tools (Codex, Grok, Antigravity, Claude Code,
+  the `skills` installer and `gh`) when preparing a release, not at every Start. Those facts
+  are few and change rarely.
+- When unsure how to handle something, see how popular skill repositories do it first.
 
 ### Contributions and review
 

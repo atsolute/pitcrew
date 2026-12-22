@@ -57,7 +57,8 @@ need.
 
 - For a tool or service, name it in the skill and give the version the lesson applies
   to, or say the version is unknown. Put the date and what was tried in the issue or
-  commit. A single observation does not make a rule.
+  commit. A single observation does not make a rule. A fault in Orca goes in
+  [`orca.md`](orca.md), "Known Orca problems", not among the rules.
 - When a lesson stops applying (a tool changed, a workaround is no longer needed), remove or
   correct it; the history keeps the old one. Prefer changing an existing line to adding a
   near-duplicate.
