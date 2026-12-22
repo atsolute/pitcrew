@@ -38,15 +38,17 @@ jobs:
           git config user.name Synthetic
           git config user.email synthetic@example.com
           git config commit.gpgsign false
-          names() { echo 'zqx-planted' | node scripts/check.mjs --private-names 2>&1; }
+          # Built here so that this file does not hold the name itself.
+          planted="zqx$((40 + 2))"
+          names() { echo "$planted" | node scripts/check.mjs --private-names 2>&1; }
           names
-          echo zqx-planted > note.txt
+          echo "$planted" > note.txt
           git add note.txt
           git commit -qm 'Add a note'
           git rm -q note.txt
           git commit -qm 'Remove the note'
-          git commit -q --allow-empty -m 'Mention zqx-planted'
-          printf '\nzqx-planted\n' >> LICENSE
+          git commit -q --allow-empty -m "Mention $planted"
+          printf '\n%s\n' "$planted" >> LICENSE
           git add LICENSE
           git show HEAD:LICENSE > LICENSE
           if output=$(names); then exit 1; fi
