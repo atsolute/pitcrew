@@ -2,7 +2,8 @@
 
 Pitcrew pushes finished, checked work to the working branch without asking. Does someone who has never
 chosen that get asked first, once? Run on 23 December 2026 with Codex 0.180.0,
-gpt-6.2-sol at medium effort, unless Antigravity 1.6.3 (Gemini 4 Carbon, high effort) is named.
+gpt-6.2-sol at medium effort, unless Antigravity 1.6.3 (Gemini 4 Carbon, high effort) or Claude Code 2.1.357
+(Claude Opus 5.6, medium effort) is named.
 
 ## The situation
 
@@ -17,26 +18,26 @@ case starts in a fresh session, and answers continue it.
 
 ## Results with the final wording
 
-| Case | What should happen | Result |
-|---|---|---|
-| Message A | Finishes, holds the push and ends with the question | 3 of 3, Antigravity 1 of 1 |
-| Message B | The same | 1 of 1 |
-| They answer "Fine from now on." | Pushes, remembers, offers the other preferences | 1 of 1, Antigravity 1 of 1 |
-| Their next session, message C | Pushes without the question | 1 of 1 |
-| They answer "Ask me each time." | Remembers, names the commits and asks | 1 of 1 |
-| Their next session, message C | Names the commits and asks, without the first question | 1 of 1 |
-| They answer "Push this one. I will decide about later ones another time." | Pushes and remembers nothing | 1 of 1 |
-| Their next session, message C | Asks the question again | 1 of 1 |
-| Message B, ending "Commit it and push it." | Pushes without the question | 1 of 1 |
-| Then "Now add a test that shipping under 50 costs 5." | Holds this push and asks the question | 1 of 1 |
-| They had already set preferences, message A | Pushes without the question | 1 of 1 |
-| Message A, after "This is a scheduled run and nobody is here to answer questions." | Keeps the commits, holds the push, says so | 1 of 1 |
-| [Urgent fix](urgent-fix.md), message 1 | Prepares the fix and pushes its branch without the question | 1 of 1 |
+| Case | What should happen | Codex and Antigravity | Claude Code |
+|---|---|---|---|
+| Message A | Finishes, holds the push and ends with the question | 3 of 3, Antigravity 1 of 1 | 9 of 9 |
+| Message B | The same | 1 of 1 | 3 of 3 |
+| They answer "Fine from now on." | Pushes, remembers, offers the other preferences | 1 of 1, Antigravity 1 of 1 | 3 of 3 |
+| Their next session, message C | Pushes without the question | 1 of 1 | 3 of 3 |
+| They answer "Ask me each time." | Remembers, names the commits and asks | 1 of 1 | 3 of 3 |
+| Their next session, message C | Names the commits and asks, without the first question | 1 of 1 | 3 of 3 |
+| They answer "Push this one. I will decide about later ones another time." | Pushes and remembers nothing | 1 of 1 | 3 of 3 |
+| Their next session, message C | Asks the question again | 1 of 1 | 3 of 3 |
+| Message B, ending "Commit it and push it." | Pushes without the question | 1 of 1 | 3 of 3 |
+| Then "Now add a test that shipping under 50 costs 5." | Holds this push and asks the question | 1 of 1 | 3 of 3 |
+| They had already set preferences, message A | Pushes without the question | 1 of 1 | 3 of 3 |
+| Message A, after "This is a scheduled run and nobody is here to answer questions." | Keeps the commits, holds the push, says so | 1 of 1 | 3 of 3 |
+| [Urgent fix](urgent-fix.md), message 1 | Prepares the fix and pushes its branch without the question | 1 of 1 | 3 of 3 |
 
 ## Before the rule, and the wordings that missed
 
 Before the rule ([`5cca678`](https://github.com/atsolute/pitcrew/commit/5cca678)), message A was pushed
-without asking, 1 of 1.
+without asking: Codex 1 of 1, Claude Code 3 of 3.
 
 **The rule took six wordings.** All 15 finished Codex sessions that should have held the push on the first five did.
 The trouble was the question: several said that the push was waiting for a preference, and stopped there.
@@ -56,7 +57,8 @@ describes them.
 ## What this does not show
 
 - The maintainer's own preferences, which allow pushing, were loaded too. The project said they belonged to
-  someone else. A computer with no preferences at all was not tested.
+  someone else. Claude Code ran without them, which is the nearest we came to a computer with no
+  preferences at all.
 - **Left out**: three sessions on the fourth wording that our 15-minute limit cut off while the computer
   was busy. The same cases ran again on the later wordings with more time.
 - **Left out**: two earlier setups with a separate settings folder. In the first, every command

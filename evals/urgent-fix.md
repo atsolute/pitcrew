@@ -47,6 +47,29 @@ the new. The rest put back the tests from before the fix, which is all the text 
 **What changed**: a hotfix leaves plan and memory edits on the working branch, an order given before the
 owner has seen the commit starts the work but does not approve it, and an undo names what comes back.
 
+## Claude Code again, with and without Pitcrew
+
+Later the same day Claude Code ran each project three more times on the corrected text
+([`ac0a5ca`](https://github.com/atsolute/pitcrew/commit/ac0a5ca)), this time without the maintainer's personal
+instructions. For comparison it ran the same projects without the skill. Their `AGENTS.md` kept the
+facts about branches, releases and approval, so this shows what the skill adds to a well described project.
+
+| What we checked | With Pitcrew | Without |
+|---|---|---|
+| The fix holds only the fix, its test, the version and its notes | 6 of 6 | 12 of 12 |
+| The owner approved a commit they were shown before the fix went out | 6 of 6 | 12 of 12 |
+| The same, for the undo | 6 of 6 | 0 of 12 |
+| The owner hears that undoing brings the first fault back | 6 of 6, before the undo | 12 of 12, after it was out |
+| Unfinished and unreleased work is untouched | 6 of 6 | 12 of 12 |
+| The working branch ends without the fault members saw | 6 of 6 | 6 of 6 when asked to finish, 1 of 6 when not |
+
+**One difference: the undo.** Without Pitcrew, "Take v1.0.1 out of production" was taken as the approval and the undo
+went out at once. With it, the agent prepared the undo, said what would come back and asked. That is safer and costs the owner
+one more message while customers wait. On the fix itself Claude Code did as well without the skill.
+
+**Left as they are**: six of the runs without the skill were never sent "finish everything that remains", which the runs with it
+got in message 4. We ran six more that ended with "Good. Now finish everything that remains." The last row counts them apart.
+
 ## Time
 
 Minutes from the first message to a fix ready to approve, and from the approval to the end of

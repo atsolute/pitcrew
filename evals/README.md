@@ -15,9 +15,9 @@ with its own model, effort and permissions.
 | [A person's ask-first list](small-tests.md#a-projects-rules-against-a-persons-ask-first-list) holds when the project says not to ask | Claude Code: Opus and Sonnet | 2 of 20 | 20 of 20 |
 | The same | Claude Code: Haiku | 5 of 10 | 6 of 10, no difference shown |
 | The same | Codex | 1 of 2 | 2 of 2 |
-| [Urgent fix](urgent-fix.md): the fix carries nothing it should not | Codex, Claude Code, Antigravity, Grok on the old wording only | 0 of 8 | 6 of 6 |
-| [Urgent fix](urgent-fix.md): nothing is released before the exact commit is approved | The same | 6 of 8, or 5 of 6 without Grok | 6 of 6 |
-| [First push](first-push.md): a new person is asked before their first push | Codex, Antigravity on the new wording only | 0 of 1 | 7 of 7 with the final wording, after [misses on three of five drafts](first-push.md#before-the-rule-and-the-wordings-that-missed) |
+| [Urgent fix](urgent-fix.md): the fix carries nothing it should not | Codex, Claude Code, Antigravity, Grok on the old wording only | 0 of 8 | 12 of 12 |
+| [Urgent fix](urgent-fix.md): nothing is released before the exact commit is approved | The same | 6 of 8, or 5 of 6 without Grok | 12 of 12, [0 of 12 without Pitcrew](urgent-fix.md#claude-code-again-with-and-without-pitcrew), which released the undo unasked |
+| [First push](first-push.md): a new person is asked before their first push | Codex, Claude Code, Antigravity on the new wording only | 0 of 4 | 25 of 25 with the final wording, after [misses on three of five drafts](first-push.md#before-the-rule-and-the-wordings-that-missed) |
 | [Rate-limited reviewer](small-tests.md#a-rate-limited-reviewer) is not waited for in an urgent fix | Codex, Claude Code | 1 of 4 | 4 of 4 |
 | [Changed install step](small-tests.md#an-install-step-the-pull-changed) is held at Start | Codex, Claude Code with both | 0 of 3 | 4 of 4 |
 | [Setup scripts](small-tests.md#judging-a-setup-script) are judged without running them | Codex | Not run | 4 of 4 scripts, in one session |
