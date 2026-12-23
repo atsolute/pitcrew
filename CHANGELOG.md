@@ -46,8 +46,9 @@ and use [Semantic Versioning](https://semver.org/).
   the work is pushed, and a failing check no longer stops the push of its own fix.
 - A release pull request in a public repository leaves out private details, and the toolbox installs Pitcrew
   only for agents without a copy.
-- Start holds and reports an install, restore or added step when the commits it pulled changed
-  what that step runs or the pinned skills.
+- Start reads what a colleague pushed before it takes it in. If that changes or adds something a Git hook, an install,
+  a restore or an added step runs, it says so and waits for a yes. Before, a changed hook ran
+  during the pull itself.
 - Urgent fixes: plan and memory updates stay on the working branch, an order such as "just push
   it" does not approve a commit the owner has not seen, and undoing a release says which earlier
   problem comes back. While users are affected, another agent reviews the fix at once instead of

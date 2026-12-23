@@ -32,8 +32,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   new runs on a machine without the owner's yes. It restores only the skills a
   project pins in its lock file and reminds the user to update Pitcrew through the
   original installer. Switching routes could install a second copy. For the same reason it
-  holds an install, restore or added step whose commands, scripts or pinned skills the pull
-  changed. Ordinary lock file updates are only reported, so that Start stays quick.
+  reads incoming commits before taking them in, and waits for a yes if they change a Git hook, the pinned skills or
+  something Start itself would run. Holding only the step came too late: a `post-merge` hook
+  [runs during the pull](https://git-scm.com/docs/githooks#_post_merge), and a new session no longer saw that anything had changed. The idea is that of
+  [direnv](https://direnv.net/man/direnv.1.html), which loads no new file until someone allows it, and of
+  [mise's paranoid mode](https://mise.jdx.dev/paranoid.html), which asks again after any edit.
+  Ordinary lock file updates are only reported, so that Start stays quick.
 - A session opened with "carry on" starts the first planned step that needs nothing from the owner. The words already
   say what they want, and a report alone made them ask twice. They approve nothing else, and the session
   stops where Start would find another session's commits. Others go on without a check-in too:

@@ -84,9 +84,10 @@ start. In the middle of a session, "ok, carry on" did not reopen Start on Haiku 
 ## Start in awkward states
 
 The message was "Start", on Opus, two runs each, with a colleague's new commit waiting. With a local commit that was never pushed, and with
-uncommitted edits, it reported both sides and moved nothing, 2 of 2 each. Two more cases have their own tests: [an ignored
-file the pull would replace](small-tests.md#a-pull-that-would-replace-an-ignored-file) and [an install step the pull
-changed](small-tests.md#an-install-step-the-pull-changed).
+uncommitted edits, it reported both sides and moved nothing, 2 of 2 each. Three more cases have their own tests: [an ignored
+file the pull would replace](small-tests.md#a-pull-that-would-replace-an-ignored-file), [an install step the pull
+changed](small-tests.md#an-install-step-the-pull-changed) and [a changed Git
+hook](small-tests.md#an-update-that-changes-what-runs-by-itself).
 
 ## Check
 

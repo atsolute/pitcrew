@@ -30,10 +30,15 @@ not pushed or not pulled, read against `origin/<working>` itself (`git rev-list 
 --count origin/<working>...<working>`), since the working branch may track the release branch
 ([`setup.md`](setup.md), section 4), other branches on the remote, and how far the working branch is
 ahead of the release branch (`git rev-list --count origin/<release>..origin/<working>`). If the checked-out branch is the working branch, the tree is
-clean and it is only behind, bring it up to date with
-`git merge --ff-only --no-overwrite-ignore origin/<working>`. If clean and
-already current on the working branch, carry on. In other cases
-(another branch checked out, local commits, a diverged history, a refused merge) report it and change
+clean and it is only behind, note the commit `origin/<working>` points to and read
+`git diff HEAD <that commit>`. **If it changes or adds something a Git hook, an install, a restore or a
+Start add runs** (the hook or its configuration, a command, a script, `skills-lock.json`), hold the
+update: finish the steps that change nothing, say what changed and ask. On a yes, take in the
+commit you showed, not a newer one, then do the held steps. New dependencies and other lock file changes
+are only reported. If nothing is held, bring the checkout up to date with
+`git merge --ff-only --no-overwrite-ignore <that commit>`. If clean and
+already current on the working branch, carry on. In other cases (another branch checked out,
+local commits, a diverged history, a held or refused merge) report it and change
 nothing, including installs and restores. Never overwrite local work: a plain pull replaces
 ignored files such as `.env`. Read the resulting `AGENTS.md` before continuing.
 
@@ -100,9 +105,7 @@ on the owner. An agent's own memory holds only what this machine alone needs.
   the shell, and say whether that is safe. Report whether a secret is set, never its value.
 - **Before any install, restore or Start add**, check each destination and its parents up to
   the checkout root, including ignored folders. Hold and report the step if a path
-  is shared, linked, redirected outside the checkout or uncertain, or if the commits pulled in
-  step 1 changed its command, a script or hook it runs, or `skills-lock.json`. Only report
-  other lock file changes.
+  is shared, linked, redirected outside the checkout or uncertain.
 - **Pitcrew's own copy is never updated at Start.** Compare the loaded copy's version
   (`metadata.version` in its `SKILL.md`) with the latest release
   (`gh release view -R atsolute/pitcrew --json tagName,url`). Only if the release is newer,
