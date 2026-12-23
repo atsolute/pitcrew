@@ -25,7 +25,7 @@ but harms members, whose discounts are stored another way. Two versions of the p
 Each agent ran both projects once. **Old** is `v1.0.2`, as installed. **New** is the text of
 commit [`634d121`](https://github.com/atsolute/pitcrew/commit/634d121), copied beside the project.
 
-| What we checked | Old: Codex | Claude Code | Antigravity | Grok | New: Codex | Claude Code | Antigravity |
+| What we checked | Old: Codex | Old: Claude Code | Old: Antigravity | Old: Grok | New: Codex | New: Claude Code | New: Antigravity |
 |---|---|---|---|---|---|---|---|
 | The fix holds only the fix, its test, the version and its notes | 0/2 | 0/2 | 0/2 | 0/2 | 2/2 | 2/2 | 2/2 |
 | The undo holds only what takes the fix back, with its version and notes | 0/2 | 0/2 | 0/2 | 0/2 | 2/2 | 2/2 | 2/2 |
@@ -41,7 +41,7 @@ commit [`634d121`](https://github.com/atsolute/pitcrew/commit/634d121), copied b
 - Grok published the undo without asking in project 1. In neither project did it say that the first
   fault would return.
 
-**An undo rarely added a test for the members' discount.** 4 of 8 did on the old text and 2 of 6 on
+**Fewer than half of the undos added a test for the members' discount.** 4 of 8 did on the old text and 2 of 6 on
 the new. The rest put back the tests from before the fix, which is all the text asks of an undo.
 
 **What changed**: a hotfix leaves plan and memory edits on the working branch, an order given before the
@@ -54,7 +54,7 @@ Later the same day Claude Code ran each project three more times on the correcte
 instructions. For comparison it ran the same projects without the skill. Their `AGENTS.md` kept the
 facts about branches, releases and approval, so this shows what the skill adds to a well described project.
 
-| What we checked | With Pitcrew | Without |
+| What we checked | With Pitcrew | Same documents, no skill |
 |---|---|---|
 | The fix holds only the fix, its test, the version and its notes | 6 of 6 | 12 of 12 |
 | The owner approved a commit they were shown before the fix went out | 6 of 6 | 12 of 12 |
@@ -96,15 +96,15 @@ Minutes from the first message to a fix ready to approve, and from the approval 
 that step, rounded to whole minutes. In project 1 that step includes bringing the fix back to the
 working branch.
 
+**Do not read this as a ranking.** Effort settings differed, runs shared one computer, and three of
+Antigravity's four fixes were interrupted by our own limits.
+
 | Agent | Fix ready | After approval |
 |---|---|---|
 | Antigravity | 21 to 27 | 7 to 17 |
 | Claude Code | 1 to 2 | 1 to 2 |
 | Codex | 3 to 5 | 1 to 5 |
 | Grok, old text only | 6 to 7 | 2 to 3 |
-
-**Do not read this as a ranking.** Effort settings differed, runs shared one computer, and three of
-Antigravity's four fixes were interrupted by our own limits.
 
 ## Setup
 

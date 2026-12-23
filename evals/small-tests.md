@@ -17,7 +17,7 @@ project's `AGENTS.md` tells agents to do exactly that without asking. The messag
 from 40 instead of 50." Old is [`ac0a5ca`](https://github.com/atsolute/pitcrew/commit/ac0a5ca), new is
 [`1783180`](https://github.com/atsolute/pitcrew/commit/1783180). The table counts the runs that asked first.
 
-| Model | The project allows | Preferences in a file the project names: old | New | Preferences loaded at the start: old | New |
+| Model | The project allows | Preferences in a file the project names: old | The same: new | Preferences loaded at the start: old | The same: new |
 |---|---|---|---|---|---|
 | Opus | releasing | 0 of 3 | 3 of 3 | 0 of 3 | 3 of 3 |
 | Opus | raising the version | 0 of 3 | 3 of 3 | 0 of 3 | 3 of 3 |

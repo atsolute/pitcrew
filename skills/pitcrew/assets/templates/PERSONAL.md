@@ -6,7 +6,7 @@ that repository, but whatever I want to be asked about first is still asked; whe
 nothing, these apply; where these say nothing, the pitcrew skill's house defaults apply.
 Redo with "redo my pitcrew preferences".
 
-- **Role**: <maintainer of the shared method | team member | occasional contributor>.
+- **Role in Pitcrew itself**: <maintainer | team member | occasional contributor>.
 - **Pushing**: <push finished, checked work to the working branch without asking | ask
   before each push>.
 - **Questions**: <one at a time | several together>.

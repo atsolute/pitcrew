@@ -1,4 +1,4 @@
-<!-- Target dev. Omit attribution trailers from commits and this pull request. -->
+<!-- Target dev. Leave out attribution lines such as "Co-Authored-By: Claude" from commits and this pull request. -->
 
 ## What changed and why
 

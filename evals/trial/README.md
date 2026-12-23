@@ -1,7 +1,7 @@
 # Pitcrew routing trial
 
-Run from the repository root with Git and Node 26. The [requests and scoring
-rules](../routing.md) are the source of truth. The trial compares the tracked working files by
+Run from the repository root with Git and Node 26. The examples use PowerShell. The
+[requests and scoring rules](../routing.md) are the source of truth. The trial compares the tracked working files by
 default, a patched copy and a baseline without the skill. Set `TRIAL_VERSION`
 to a local tag or commit to test that version instead.
 

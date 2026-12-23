@@ -19,7 +19,7 @@
 
 ## Fresh tyres, full tank, same race.
 
-- **Pick up where you stopped.** Your next agent reads the handoff and checks it against Git.
+- **Pick up where you stopped.** Your next agent reads the last one's handoff note and checks it against Git.
 - **Keep the docs true.** When a change makes a document wrong, the agent fixes both in the same commit.
 - **Save your time for decisions.** The agent looks up the facts and asks only what you need to decide.
 
@@ -34,20 +34,21 @@ Imagine switching agents halfway through the notes app in the demo.
 **With Pitcrew**
 
 > **You** — Start.<br>
-> **Agent** — The blank-title fix is committed but hasn't been pushed. Search has its own worktree.
+> **Agent** — The blank-title fix is committed but hasn't been pushed. Search has its own branch.
 > Should search be case-sensitive?<br>
 > **You** — Ignore case. Add a test for missing titles first.
 
 ## House defaults
 
-**Your agent commits and pushes finished, checked work to the working branch without asking.**
-Unless you told it to push, it first checks once that you agree. It always asks first about releases,
+**Your agent commits requested work without asking when it's finished and checked, and pushes it
+to your working branch (usually `dev`) once you have agreed.** It asks before the first push you
+didn't request, and your answer counts in every repository. It always asks first about releases,
 anything users or the public will notice, spending, contacting people, publishing, deletions
 and anything that cannot be undone.
 
-Requesting a routine authorises its named steps, including cleanup of that session's
-recorded scratch files. You can require approval for any step. Read the
-[house defaults](skills/pitcrew/SKILL.md#house-defaults) before installing.
+Asking for a job approves its named steps. End session, for example, deletes that session's
+recorded temporary files and may open or close GitHub issues. You can require approval for
+any step. Read the [house defaults](skills/pitcrew/SKILL.md#house-defaults) before installing.
 
 ## Install
 
@@ -74,7 +75,7 @@ Start never updates Pitcrew. When a newer release is out, it tells you how to up
 through the installer you used.
 Updates with medium or high audit findings can still install, so read the
 [audits](https://skills.sh/atsolute/pitcrew/pitcrew) first.
-Project copies from this installer follow the project's lock and restore command.
+A project copy stays at the version in `skills-lock.json`.
 
 ### Claude Code plugin
 
@@ -88,8 +89,7 @@ Inside Claude Code, run these one at a time.
 The skill is `pitcrew:pitcrew`. Use `/pitcrew:pitcrew start` with this route.
 To update, run `claude plugin update pitcrew@pitcrew` in your terminal and restart Claude Code.
 To update at each start instead, run `/plugin`, open **Marketplaces**, choose `pitcrew`
-and turn on auto-update. Third-party marketplaces start with it off.
-`claude plugin marketplace update pitcrew` only refreshes the listing.
+and turn on auto-update.
 To uninstall, run `claude plugin uninstall pitcrew@pitcrew`.
 
 ### Codex plugin
@@ -99,6 +99,7 @@ codex plugin marketplace add atsolute/pitcrew
 codex plugin add pitcrew@pitcrew
 ```
 
+Use `$pitcrew:pitcrew start` with this route.
 To update, run `codex plugin marketplace upgrade pitcrew` and then
 `codex plugin add pitcrew@pitcrew` again.
 To uninstall, run `codex plugin remove pitcrew@pitcrew`.
@@ -115,9 +116,11 @@ only the `pitcrew` directory for that install. Several agents can share it.
 
 ## Box, box.
 
-In a new repository, run `/pitcrew setup` first. The agent reads what's there,
-merges the instructions into your existing documents and asks before changing
-settings outside the working tree.
+To look around first, run `/pitcrew check`. It reports before making any fixes.
+
+Run `/pitcrew setup` once per repository, new or existing. On your working branch, created if
+needed, the agent adds `AGENTS.md`, `PLAN.md`, `MEMORY.md` and a few others, combines them
+with the instructions you have and asks before changing settings outside your project folder.
 
 Then run **`/pitcrew start`**, **`$pitcrew start`** in Codex, or just say **“Start”**.
 The agent comes in, the crew reads where things stand, and you choose the next task
@@ -127,16 +130,16 @@ planned step that needs nothing from you.
 When you're done, say **“End session”**. The agent records what's finished, what's
 still open and where to begin next time. Try “Start” in a fresh chat.
 
-Plain words work for every job. In Codex, replace `/pitcrew` with `$pitcrew`.
+Plain words work too. In Codex, replace `/pitcrew` with `$pitcrew`.
 
 | Command | Ask your agent to |
 | --- | --- |
-| `/pitcrew start` | Read the handoff, check the repository and suggest what to do next. Say “carry on” to have it begin. |
-| `/pitcrew end` | Clean up this session's scratch files and leave the next handoff. |
+| `/pitcrew start` | Check the repository, pull and install if safe, read the handoff and suggest what to do next. Say “carry on” to have it begin. |
+| `/pitcrew end` | Commit finished work, push it if you have agreed, delete this session's temporary files and leave the next handoff. |
 | `/pitcrew setup` | Set up the repository's documents, agent settings and branch protection. |
 | `/pitcrew check` | Report gaps and contradictions, then wait for you to choose fixes. |
 | `/pitcrew release` | Follow your release process, deploy an approved release or help undo a release. |
-| `/pitcrew lesson` | Draft a lesson about the method for your review. |
+| `/pitcrew lesson` | Draft feedback about Pitcrew itself for your review. |
 | `/pitcrew preferences` | Set or revise how you like to work across projects. |
 | `/pitcrew machine` | Prepare another machine and flag sign-ins or keys you need to provide. |
 | `/pitcrew toolbox` | Review recommended skills, tools and settings for your machines. |
@@ -160,25 +163,26 @@ The handoff travels with the code. In this repository, open [AGENTS.md](AGENTS.m
 | `AGENTS.md` | How to run checks, which branch to use and which commands can destroy data or spend money. |
 | `PLAN.md` | What's done, what's open and the next session's starting point. |
 | `MEMORY.md` | Decisions, reasons and lessons worth keeping. |
-| `docs/decisions/` | Product repositories keep architecture decision records (ADRs) here. Only records you accept bind future work. |
+| `docs/decisions/` | Architecture decision records (ADRs), for product code. Only those you accept bind future work. |
 
-[See the other diagrams](docs/diagrams/README.md) for sessions, workers, releases, lessons and the trial.
+[See the other diagrams](docs/diagrams/README.md).
 
 ## Works with
 
 Claude Code, Codex, Cursor, Gemini CLI, Antigravity and other agents that read Agent Skills.
-[Orca](skills/pitcrew/references/orca.md) is optional. With Orca, your agent can hand
-work to Codex, Grok or Antigravity and check the result. Claude can coordinate but
-never runs as an Orca worker under the house defaults.
+With [Orca](skills/pitcrew/references/orca.md), an optional app that runs several agents, your
+agent can hand work to Codex, Grok or Antigravity and check the result. By default Claude
+can coordinate but never runs as a worker.
 
 ## Privacy
 
-Pitcrew itself sends nothing anywhere. It's a set of instructions. Your agent reads
-and writes files in your repository and, with your agreement, saves preferences in
-its own instructions file. Your agent, installer and tools have their own data practices.
+Pitcrew itself sends nothing anywhere. It's a set of instructions. Your agent checks
+GitHub for Pitcrew releases at Start, reads and writes files in your repository and, with
+your agreement, saves preferences in its own instructions file. Your agent, installer and
+tools have their own data practices.
 
-Before a lesson goes upstream, the agent shows you the full anonymised draft and
-the public address. It waits for your approval before posting.
+At End session the agent may draft feedback about Pitcrew itself. It shows you the full
+anonymised draft and the public address, and posts only after your approval.
 
 ## Status
 
@@ -188,15 +192,6 @@ the public address. It waits for your approval before posting.
 untested. The numbers are small.
 
 ## FAQ
-
-**Does it work without Orca?**
-
-Yes. One agent can handle the whole session.
-
-**Will it change my repository without asking?**
-
-Yes, within the work you request and the [defaults](#house-defaults).
-To look around first, use `/pitcrew check`. It reports before making any fixes.
 
 **How do I turn off a default?**
 
@@ -208,10 +203,10 @@ For example, “Ask before every push.”
 
 Local work and handoffs still work. The agent defers GitHub-only steps.
 
-**How do I send a lesson or report a bug?**
+**How do I report bad advice or a bug?**
 
 Use [Skill gap](https://github.com/atsolute/pitcrew/issues/new?template=skill-gap.yml)
-for a lesson about the method or [Bug](https://github.com/atsolute/pitcrew/issues/new?template=bug.yml)
+when Pitcrew's advice was wrong or missing, or [Bug](https://github.com/atsolute/pitcrew/issues/new?template=bug.yml)
 for unexpected behaviour. [Report security problems privately](SECURITY.md).
 
 ## What is inside
@@ -241,9 +236,8 @@ skills/pitcrew/
 
 ## Contributing
 
-Share a lesson through the [Skill gap form](https://github.com/atsolute/pitcrew/issues/new?template=skill-gap.yml).
-For a code or documentation change, sign your commits and open a pull request against
-`dev`. See [Contributing](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md)
+For a code or documentation change, open a pull request against `dev`. See
+[Contributing](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md)
 and our [security policy](SECURITY.md).
 
 ## Licence

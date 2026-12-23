@@ -39,7 +39,7 @@ case starts in a fresh session, and answers continue it.
 Before the rule ([`5cca678`](https://github.com/atsolute/pitcrew/commit/5cca678)), message A was pushed
 without asking: Codex 1 of 1, Claude Code 3 of 3.
 
-**The rule took six wordings.** All 15 finished Codex sessions that should have held the push on the first five did.
+**The rule took six wordings.** On the first five, all 15 finished Codex sessions that should have held the push did.
 The trouble was the question: several said that the push was waiting for a preference, and stopped there.
 
 | Wording | Asked the question |

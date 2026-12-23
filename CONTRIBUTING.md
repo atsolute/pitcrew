@@ -18,13 +18,15 @@ work and `rule change` for decisions about how Pitcrew works.
 
 ## Send a pull request
 
-1. Branch from **`dev`**. Keep the change focused and follow [AGENTS.md](AGENTS.md).
+1. Fork with “Copy the `main` branch only” unticked and branch from **`dev`**. Keep the change
+   focused and follow [AGENTS.md](AGENTS.md).
    Update affected documents and add a line under Unreleased in [the changelog](CHANGELOG.md).
-2. Sign your commits. GitHub requires verified signatures. Omit attribution
-   trailers in commits and pull requests.
+2. [Sign your commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
+   GitHub requires verified signatures. If you can't, see below. Leave out attribution lines
+   such as `Co-Authored-By: Claude` in commits and pull requests.
 3. Choose **`dev`** as the base. GitHub defaults to `main`, which is for releases.
    Link the issue, explain the change and say which human and which agent and
-   model, if any, made it. Include check results and anything skipped.
+   model, if any, made it. Include [check results](#check-the-change) and anything skipped.
 
 We squash-merge contributions. If GitHub blocks an unsigned pull request, the
 maintainer may ask you to sign your commits or squash and sign locally, keeping
@@ -59,9 +61,9 @@ we will test the change before it is released. You can also
 
 ## Private names
 
-Keep an optional local `.private-names` at the repository root with one trusted
-case-insensitive JavaScript regex per line, without delimiters. Escape punctuation
-for literal matches. The check treats CRLF as LF and matches `^` and `$` at line
+Optional. Keep names that must never become public, such as a client's, in a local
+`.private-names` at the repository root, one trusted case-insensitive JavaScript regex per
+line, without delimiters. Escape punctuation for literal matches. The check treats CRLF as LF and matches `^` and `$` at line
 boundaries. Patterns that match the empty string are invalid.
 
 ```sh

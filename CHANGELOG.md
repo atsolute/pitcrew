@@ -15,6 +15,8 @@ and use [Semantic Versioning](https://semver.org/).
 - [How Pitcrew is tested](evals/README.md) shows what each test found, including misses, how to
   repeat it and how contributors can add results or report everyday use. The smaller tests now
   include Claude Code on Opus, Sonnet and Haiku.
+- The README, contributing guide, issue forms and preferences say more plainly what happens without asking, what Setup
+  adds, what each form is for and how to call the Codex plugin.
 
 ### Fixed
 

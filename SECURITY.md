@@ -35,7 +35,8 @@ and keep what the method needs within these limits:
 
 ## Privacy
 
-Pitcrew itself sends nothing anywhere. Your agent and the tools it runs have
-their own permissions and data practices. The `npx skills` installer sends
+Pitcrew itself sends nothing anywhere. Your agent checks GitHub for Pitcrew releases at
+Start. It and the tools it runs have their own permissions and data practices.
+The `npx skills` installer sends
 [usage telemetry](https://github.com/vercel-labs/skills#telemetry).
 Set `DISABLE_TELEMETRY=1` in its environment to opt out.

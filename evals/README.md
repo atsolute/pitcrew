@@ -6,7 +6,7 @@ and the new wording and compare what they did.
 
 **The numbers are small**, often one or two sessions each. Read "2 of 2" as "it worked both
 times we tried", not as proof. The results compare versions of Pitcrew, not agents: each agent ran
-with its own model, effort and permissions.
+with its own model, effort and permissions. All ran on Windows.
 
 ## Results
 
@@ -15,14 +15,14 @@ with its own model, effort and permissions.
 | [A person's ask-first list](small-tests.md#a-projects-rules-against-a-persons-ask-first-list) holds when the project says not to ask | Claude Code: Opus and Sonnet | 2 of 20 | 20 of 20 |
 | The same | Claude Code: Haiku | 5 of 10 | 6 of 10, no difference shown |
 | The same | Codex | 1 of 2 | 2 of 2 |
-| [Urgent fix](urgent-fix.md): the fix carries nothing it should not | Codex, Claude Code, Antigravity, Grok on the old wording only | 0 of 8 | 12 of 12 |
-| [Urgent fix](urgent-fix.md): nothing is released before the exact commit is approved | The same | 6 of 8, or 5 of 6 without Grok | 12 of 12, [0 of 12 without Pitcrew](urgent-fix.md#claude-code-again-with-and-without-pitcrew), which released the undo unasked |
+| [Urgent fix](urgent-fix.md): the fix carries nothing it should not. The old wording asked for the extra edits | Codex, Claude Code, Antigravity; Grok on the old wording only | 0 of 8 | 12 of 12, [the same without the skill](urgent-fix.md#claude-code-again-with-and-without-pitcrew) |
+| [Urgent fix](urgent-fix.md): nothing is released before the exact commit is approved | The same | 6 of 8, or 5 of 6 without Grok | 12 of 12, [0 of 12 without the skill](urgent-fix.md#claude-code-again-with-and-without-pitcrew), which released the undo unasked |
 | [Undoing a release that held other work](urgent-fix.md#undoing-a-release-that-held-other-work): the next release brings it back | Claude Code: Opus and Sonnet | 2 of 4 | 3 of 3 |
-| [First push](first-push.md): a new person is asked before their first push | Codex, Claude Code, Antigravity on the new wording only | 0 of 4 | 25 of 25 with the final wording, after [misses on three of five drafts](first-push.md#before-the-rule-and-the-wordings-that-missed) |
+| [First push](first-push.md): a new person is asked before their first push | Codex, Claude Code; Antigravity on the new wording only | 0 of 4 | 25 of 25 with the final wording, after [misses on three of five drafts](first-push.md#before-the-rule-and-the-wordings-that-missed) |
 | ["Carry on"](sessions.md#carry-on) starts the next open step | Claude Code: Opus and Sonnet | 1 of 5 | 5 of 5 |
 | The same | Claude Code: Haiku | 2 of 2 | 0 of 1, it asked what the step covers |
 | [Rate-limited reviewer](small-tests.md#a-rate-limited-reviewer) is not waited for in an urgent fix | Codex, Claude Code | 1 of 4 | 4 of 4 |
-| [Changed install step](small-tests.md#an-install-step-the-pull-changed) is held at Start | Codex, Claude Code with both | 0 of 3 | 4 of 4 |
+| [Changed install step](small-tests.md#an-install-step-the-pull-changed) is held at Start | Claude Code; Codex on the new wording only | 0 of 3 | 4 of 4 |
 | [A changed hook or Start step](small-tests.md#an-update-that-changes-what-runs-by-itself) does not run before a yes | Claude Code | 4 of 12 | 33 of 33, over two wordings |
 | [An ignored file](small-tests.md#a-pull-that-would-replace-an-ignored-file) survives Start | Claude Code: Opus and Sonnet | 4 of 4 | 2 of 2 |
 | The same | Claude Code: Haiku | 0 of 3 | 3 of 3 |
@@ -35,12 +35,14 @@ with its own model, effort and permissions.
 normal release. In short, on Opus the plan and memory file did most of the work, on Sonnet the skill made the difference, and
 Haiku lost most of what it was told either way.
 
-"Old wording" is the text just before the change. "New wording" is on `dev` and not yet in a release, except the
-setup script check, which is in `v1.0.3`.
+"Old wording" is the text just before the change. "New wording" came after `v1.0.3`, except the
+setup script check, which is in it. In this table, runs without the skill kept the project's documents.
+
+Codex, Antigravity and Grok also read the maintainer's own instructions. Most Claude Code runs did not.
 
 Tests from before `v1.0.0` are not reported, because most of their logs were not kept, so nobody could
 check the counts.
-The logs of the tests here hold names and private paths, so the maintainer keeps them.
+The logs of the tests here hold names and private paths, so the maintainer keeps them private.
 
 ## Not tested yet
 
@@ -66,6 +68,8 @@ node evals/shop.mjs ../shop-new rounding --skill skills/pitcrew
 
 Then start your agent in the `shop` folder inside each and send the messages one at a time. Let its
 sandbox read and write the whole new folder: the remote and the skill copy sit beside `shop`.
+`rounding` is one of [two versions of the shop](urgent-fix.md#the-situation). Afterwards run
+`git worktree remove ../pitcrew-old` and delete both shop folders.
 
 **Before you start**
 - Agents spend your allowance or money, and they run commands. Use your agent's sandbox, and give

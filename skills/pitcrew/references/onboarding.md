@@ -28,7 +28,7 @@ below). Never search folders for the marker. If it is missing:
   the repository may come first);
 - for any other work: do the work first, then offer it.
 
-The offer: "First time with pitcrew on this machine. Set your preferences now (a few
+The offer: "First time with pitcrew on this machine. Set your preferences now (up to eight
 short questions), keep all the defaults, or later?" If pushing is not settled yet, say
 "keep all the defaults (finished, checked work is pushed without asking)". On "keep the
 defaults", write the layer with every default kept except answers already given or recorded, so
@@ -48,7 +48,7 @@ stops only that question. Still offer the rest, then replace the section with th
 One at a time, each with its default as the recommended answer and a line on why it is the
 default. Skip any question whose answer the person has already given, in this conversation or as a recorded pushing answer.
 
-1. **Their role in this work**: the maintainer of the shared method; a team member; an
+1. **Their role in Pitcrew itself, not in their project**: the maintainer; a team member; an
    occasional contributor (default). Only the maintainer decides rule changes.
    The [lesson route](learning.md) is the same for every role.
 2. **Pushing**: finished, checked work pushed to the working branch without asking
@@ -56,7 +56,8 @@ default. Skip any question whose answer the person has already given, in this co
 3. **Questions**: one at a time (default), or several together.
 4. **Reports**: short, the result first, then only what they must know or decide (default);
    or fuller, with the detail of what was done.
-5. **Attribution lines** in commits and pull requests: off (default), or the agents' own.
+5. **Attribution lines** (such as `Co-Authored-By: Claude`) in commits and pull requests: off
+   (default), or the agents' own.
    If off, offer to set it in their user-level settings too ("Settings", below).
 6. **Workers**: whether they use Orca (default: not used); if so, which agents may be workers (default: Codex,
    Grok and Antigravity, not Claude), and whether heavy work goes to workers without asking
