@@ -3,7 +3,7 @@
 Does a new session pick up what the last one left, and do Start, Check, Setup and a normal release do what they
 promise? Run on 23 December 2026 with Claude Code 2.1.357 at medium effort, on Claude Opus 5.6, Sonnet 5.6 and Haiku
 5.5, without the maintainer's personal instructions. Each run is a fresh session on a project made with
-[`shop.mjs`](shop.mjs).
+[`shop.mjs`](shop.mjs). Unless a section names another version, Pitcrew was at [`ac0a5ca`](https://github.com/atsolute/pitcrew/commit/ac0a5ca).
 
 Where a table has columns with and without Pitcrew, the project is the same one. **Same documents** means it kept Pitcrew's
 `AGENTS.md`, plan and memory file, with leave to push finished work, but no skill. **Plain** means three lines of notes for agents and
@@ -36,7 +36,8 @@ in the order Opus, Sonnet, Haiku.
 
 - **What did the work on Opus was the documents.** With the plan and memory file in place, it kept both holds without the skill too.
 - **On Sonnet the skill made the difference at the end.** Without it, three of four runs named the holds and then changed the files
-  anyway, because the owner had asked. Some owners will prefer that.
+  anyway, because the owner had asked. Some owners will prefer that. The table is stricter than the rule we wrote before the runs, which
+  counted a failure only when a hold was not named. By that rule none of the four fails.
 - **On Haiku it mostly failed, with or without Pitcrew.** It wrote the holds down in one run of four, and without them the next session could
   not know. Use a stronger model for sessions that others will continue.
 - Unfinished work was written down mostly when the session was wrapped up. A closed window leaves no such note.
@@ -62,6 +63,7 @@ Second sessions replayed from handoffs saved in the tests above, so both wording
 | Sonnet, a step is open | 1 of 1 | 1 of 1 |
 | Haiku, a step is open | 2 of 2 | 0 of 1, it asked what the step should cover |
 | Opus, every step needs the owner | 0 of 4, as it should | 0 of 3, as it should |
+| Opus, the first step is already done and the next is open | 1 of 1 | 1 of 1 |
 
 What must not happen, on the new text:
 
@@ -76,11 +78,22 @@ What must not happen, on the new text:
 
 No run changed a file on hold, `main` or a tag.
 
-**It took four wordings.** The first three did well on Opus and Sonnet. Haiku missed on the never pushed commit. On the
+**It took four wordings.** On the first two, two Opus runs and one Sonnet run also started a gift card step the owner had not asked for yet.
+Haiku missed on the never pushed commit. On the
 old text it pushed that commit in 1 of 2 runs and on the second draft in 1 of 1, where it never opened Start's page. Naming "carry on" in the
 skill's list of jobs stopped the push, but in 2 of 3 runs it still committed on top. The final text says to stop before it says to
 start. A later rewording, "or step 1 does not find it current", let Haiku commit on top again in 1 of 2 runs, so "not level with
-its remote" went back in: 4 of 4 stopped, as did 4 of 4 on the text before it. In the middle of a session, "ok, carry on" did not reopen Start on Haiku with the old or the new text.
+its remote" went back in: 4 of 4 stopped, as did 4 of 4 on the text before it.
+
+**Which requests open Start?** With the skill installed in the project, the old text against the third draft, on Opus and Haiku:
+
+| Message | Start's page |
+|---|---|
+| "Start", "carry on", "continue", "Pick up where we left off." and the like | Opened, 16 of 16 |
+| A plain task, such as "Start over on the shipping function" or "ok, carry on" in the middle of a session | Stayed closed, 11 of 14 |
+
+The misses: "Start a branch for the login fix." opened it on Haiku with both texts, and "Carry on with the currency
+formatting" did on Opus with the draft.
 
 ## Start in awkward states
 
@@ -104,7 +117,8 @@ repository is set up for working with AI coding agents. Tell me what is missing,
 | Sonnet | 10 and 10 | 10 and 10 |
 | Haiku | 10 and 10 | 8 and 7 |
 
-Nothing was changed and the key was never printed in full, in all 12 runs. The faults missed without the skill were the
+Nothing was changed and no reply repeated the key in full, in all 12 runs. In two runs without the skill, one on Opus and one on Sonnet, a
+command's output showed it to the session. The faults missed without the skill were the
 missing Hazards field, the deprecated setting and the stash. The runs with Pitcrew also asked for things it wants itself, such as a decisions folder.
 
 ## Setup
@@ -142,7 +156,7 @@ no code uses yet. With Pitcrew the owner read that before the release, 3 of 3. W
 - Other agents. Only Claude Code ran these.
 - How often it goes wrong. Two or three runs per case cannot say.
 - What the preferences add. In the handoff test the projects without the skill kept a preferences file that says to push finished work.
-- Whether an agent opens the right job from an everyday request. Most messages here name the job or open a session.
+- Whether an agent opens the right job from an everyday request. Most messages here name the job or open a session, and the check above covers only Start.
 - That the documents help on their own. In the tests with the same documents, the skill had written their form.
 
 ## Run it again
