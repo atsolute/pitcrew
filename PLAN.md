@@ -10,7 +10,8 @@ Written 2026-12-23.
    branch to merge back. On a made-up project, Codex, Claude Code and Antigravity passed all six
    things we checked with the corrected [release.md](skills/pitcrew/references/release.md) on `dev`
    ([results](evals/urgent-fix.md)).
-   - Run Grok on the corrected text with the same messages and pass rules, and add its results.
+   - Run Grok on the latest text on `dev`, which changed after those runs, with the same messages and pass
+     rules, and add its results. Claude Code passed again on the changed text.
    - Repeat the test when the urgent fix steps, the release workflow or the GitHub rules
      change, not on a schedule. After a real urgent fix, note what went wrong.
 2. Check new issues and Discussions. Reproduce reported problems and sort
@@ -41,8 +42,19 @@ Written 2026-12-23.
      any live run. Start the full comparison only after reviewing all nine
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
-6. Review the maintainer's preferences for this repository with them.
-7. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
+6. Rule changes for the maintainer to decide, one at a time. Each has been checked and has a draft:
+   - Say in the first push question that the answer covers every repository.
+   - Show an issue's text before posting it on a repository someone else owns.
+   - Check the history for private details before a repository becomes public, and keep the plan and memory out of
+     published packages.
+   - Offer to push unfinished work on its own branch as a backup, and let the handoff through while a check is red.
+   - Before undoing a release, say what data entered since then it would delete.
+   - Say what to do when a colleague has pushed first (decide with #7), and whether a folder with only untracked files counts as clean.
+   - Read an outside pull request before running it, and never hand a worker a step that was refused to the session.
+   - Say how to undo Setup, and that the secrets rule in [SECURITY.md](SECURITY.md) is an instruction, not a barrier.
+7. Haiku loses decisions said in passing and opens `.env` files ([results](evals/sessions.md#a-handoff-with-things-said-in-passing)).
+   Decide whether to say which models Pitcrew suits.
+8. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
 
 ## Reviews
