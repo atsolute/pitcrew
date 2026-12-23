@@ -30,10 +30,12 @@ and the memory file, and send the change as a pull request into `dev`.
 - **Checks, cheapest first**:
   1. `node scripts/check.mjs` checks tracked files. Stage new files first.
   2. Run `node scripts/check.mjs --private-names < <your list>` locally, replacing
-     `<your list>` with the path to a private pattern file outside the repository.
+     `<your list>` with your own pattern file, which is never committed. Contributors without one skip this.
      See [Private names](CONTRIBUTING.md#private-names) for the format and PowerShell.
   3. Run `node evals/trial/verify.mjs` offline.
-  4. Try a changed routine on a scratch repository.
+  4. Try a changed rule or routine with an agent on a made-up project, old wording against new,
+     and add the result to [evals](evals/README.md#add-a-result), misses included. If you could not
+     run one, say so in the pull request or the plan.
   5. For a description or job table change, use the [routing set](evals/routing.md).
 
   The required CI check for merging into `main` is [offline](.github/workflows/check.yml).
@@ -106,7 +108,8 @@ If a task seems to require breaking a rule, stop and ask the maintainer.
 
 ## How the code is laid out
 
-- `evals/` holds the routing set, trial runner and fixtures. `scripts/` holds the
+- `evals/` holds the test results, the made-up project's builder, the routing set, trial runner
+  and fixtures. `scripts/` holds the
   repository checker. Neither folder ships in the skill.
 - `skills/pitcrew/` holds the installed skill. `SKILL.md` routes jobs to `references/`.
   `assets/` holds templates, settings and setup tools.
@@ -127,6 +130,7 @@ The [offline probes](evals/trial/README.md) cannot establish that a live agent i
 |---|---|
 | Any change | Add its line under `[Unreleased]` in `CHANGELOG.md` |
 | Behaviour, commands, installation, release process or file list | `README.md` |
+| A rule that was tested, or a new release | `evals/README.md` and the test's page |
 | A shared rule or routine | `skills/pitcrew/SKILL.md` or the relevant reference and templates |
 | A repository rule or contribution step | `AGENTS.md`, `CONTRIBUTING.md` and the relevant GitHub templates |
 | Open work or the next session | `PLAN.md` |

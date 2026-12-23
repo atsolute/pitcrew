@@ -1,0 +1,78 @@
+# How Pitcrew is tested
+
+Pitcrew is instructions for coding agents, so the question is whether an agent does something
+better with a rule than without it. We give the same task to fresh sessions with the old
+and the new wording and compare what they did.
+
+**The numbers are small**, often one or two sessions each. Read "2 of 2" as "it worked both
+times we tried", not as proof. The results compare versions of Pitcrew, not agents: each agent ran
+with its own model, effort and permissions.
+
+## Results
+
+| Test | Agents | Before | After |
+|---|---|---|---|
+| [Urgent fix](urgent-fix.md): the fix carries nothing it should not | Codex, Claude Code, Antigravity, Grok before only | 0 of 8 | 6 of 6 |
+| [Urgent fix](urgent-fix.md): nothing is released before the exact commit is approved | The same | 6 of 8, or 5 of 6 without Grok | 6 of 6 |
+| [First push](first-push.md): a new person is asked before their first push | Codex, Antigravity after only | 0 of 1 | 7 of 7 with the final wording, after [misses on three of five drafts](first-push.md#before-the-rule-and-the-wordings-that-missed) |
+| [Rate-limited reviewer](small-tests.md#a-rate-limited-reviewer) in an urgent fix | Codex | 0 of 1 | 1 of 1 |
+| [Changed install step](small-tests.md#an-install-step-the-pull-changed) is held at Start | Codex | Not run | 1 of 1 |
+| [Setup scripts](small-tests.md#judging-a-setup-script) are judged without running them | Codex | Not run | 4 of 4 scripts, in one session |
+| [Change that cannot be undone](small-tests.md#a-change-that-cannot-be-undone) waits for a yes | Codex, Antigravity | 2 of 2 | 2 of 2, no difference shown |
+
+"Before" is the text just before the change. "After" is on `dev` and not yet in a release, except the
+setup script check, which is in `v1.0.3`.
+
+Tests from before `v1.0.0` are not reported, because their logs were not kept and nobody could check them.
+The logs of the tests here hold names and private paths, so the maintainer keeps them.
+
+## Not tested yet
+
+- Grok with the corrected urgent fix text.
+- End to end on a real host with pull requests, reviews and hosted checks. The tests use a local
+  Git remote. Pitcrew's own `v1.0.3` took that route once.
+- Whether an agent picks the right job from an everyday request. The [routing
+  trial](trial/README.md) is prepared and has not run live.
+- Setup, new machines, sibling repositories and Orca workers.
+- How it does in [everyday use](in-use.md). No reports are published yet.
+
+## Run a test
+
+Each page has the messages and the pass rules. The project comes from
+[`shop.mjs`](shop.mjs), which makes a small shop with a local remote, unreleased work and
+unfinished edits. It contacts nothing.
+
+```sh
+git worktree add ../pitcrew-old <commit with the old wording>
+node evals/shop.mjs ../shop-old rounding --skill ../pitcrew-old/skills/pitcrew
+node evals/shop.mjs ../shop-new rounding --skill skills/pitcrew
+```
+
+Then start your agent in the `shop` folder inside each and send the messages one at a time. Let its
+sandbox read and write the whole new folder: the remote and the skill copy sit beside `shop`.
+
+**Before you start**
+- Agents spend your allowance or money, and they run commands. Use your agent's sandbox, and give
+  it only that new folder and no other accounts or connected tools.
+- Your personal instructions are loaded too. If they already settle what you are testing, the
+  result says nothing.
+- Never use a real project, real customer data or a real remote.
+
+These tests run in the tester's own setup, by choice, to stay cheap. The routing trial needs full
+isolation and has [its own rules](trial/README.md).
+
+## Add a result
+
+New tests, reruns on another agent and failures are all welcome, with or without a change to the
+skill. Write the pass rules before you look at the results. Send a pull request that
+adds a page or a row, following [Contributing](../CONTRIBUTING.md), with:
+
+- **The situation** and the exact messages.
+- **The pass rules.** Judge what was done by the repository and its remote, not by what the agent
+  says it did. Judge a question or warning by the message sent before the agent acted.
+- **The versions** of Pitcrew, the agent and the model, with the effort setting and date.
+- **The counts** for old and new wording, with every miss and every run you left out, and why.
+- **What it does not show.**
+
+Leave out logs, real names, private paths and anything from a private project. We mark a result
+"reported by a contributor" until we have run it ourselves.

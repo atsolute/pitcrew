@@ -127,6 +127,16 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   so installations can catch up. Keep routines short by merging or removing a
   rule, step or practice for each one added.
 
+### Test results
+
+- Publish [behaviour tests](evals/README.md) with small counts, every miss and what was left
+  out, so readers can judge a rule. They compare versions of the skill, not agents.
+- They may run in the tester's own agent setup on a made-up project, which keeps them cheap
+  enough to repeat. The routing trial's ban on personal accounts covers that trial only.
+- Accept results from contributors, marked as theirs until rerun here. Never require one,
+  because running agents costs money.
+- A report from a private project needs its owner's yes on the exact text.
+
 ### Routing trial
 
 - Keep the [trial](evals/trial/README.md) offline until isolation is proven and

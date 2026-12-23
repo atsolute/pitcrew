@@ -10,6 +10,8 @@ and use [Semantic Versioning](https://semver.org/).
 - Before the first push a person did not ask for, the agent asks whether to push finished work
   without asking from now on. The other preferences are still offered after the report. With
   no one to answer, the push is held and reported.
+- [How Pitcrew is tested](evals/README.md) shows what each test found, including misses, how to
+  repeat it and how contributors can add results or report everyday use.
 
 ### Fixed
 

@@ -181,8 +181,10 @@ the public address. It waits for your approval before posting.
 
 ## Status
 
-**[Latest release](https://github.com/atsolute/pitcrew/releases/latest)** · Used daily by its maintainer. The [routing trial](evals/trial/README.md)
-is prepared and checked offline. It hasn't run live yet.
+**[Latest release](https://github.com/atsolute/pitcrew/releases/latest)** · Used daily by its maintainer.
+
+[How Pitcrew is tested](evals/README.md) has the results so far, with the misses and what is still
+untested. The numbers are small.
 
 ## FAQ
 

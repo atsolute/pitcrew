@@ -8,11 +8,9 @@ Written 2026-12-23.
 
 1. **First: finish the urgent fix test.** `v1.0.3` took the route in this repository from
    branch to merge back. On a made-up project, Codex, Claude Code and Antigravity passed all six
-   things we checked with the corrected [release.md](skills/pitcrew/references/release.md) on `dev`.
+   things we checked with the corrected [release.md](skills/pitcrew/references/release.md) on `dev`
+   ([results](evals/urgent-fix.md)).
    - Run Grok on the corrected text with the same messages and pass rules, and add its results.
-   - The results of all tests so far are written up on a local branch, `test-pages`. Publish it only
-     after the maintainer has read the pages and said yes. If the branch is not on this computer,
-     ask the maintainer before writing the pages again.
    - Repeat the test when the urgent fix steps, the release workflow or the GitHub rules
      change, not on a schedule. After a real urgent fix, note what went wrong.
 2. Check new issues and Discussions. Reproduce reported problems and sort

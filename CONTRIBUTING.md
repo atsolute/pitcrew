@@ -41,8 +41,21 @@ gh skill publish --dry-run
 ```
 
 The [offline trial](evals/trial/README.md) uses synthetic data. The last command
-requires GitHub CLI 2.96 or newer. Try changed routines in a safe repository and
-use the [routing cases](evals/routing.md) for description or job table changes.
+requires GitHub CLI 2.96 or newer. Use the [routing cases](evals/routing.md) for description
+or job table changes.
+
+## Show what an agent does
+
+| Change | What to send |
+|---|---|
+| Typo, link or small clarification | Nothing extra |
+| A rule or routine | The same task on a made-up project with the old and the new wording, and what happened in each |
+| A new test, or a rerun on another agent | Welcome on its own, failures included |
+
+[How Pitcrew is tested](evals/README.md) has the project, the messages and what to report.
+Running agents costs money or allowance, so it is never required. If you could not, say so and
+we will test the change before it is released. You can also
+[report how Pitcrew does in your own project](evals/in-use.md#send-a-report).
 
 ## Private names
 
