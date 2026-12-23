@@ -24,6 +24,9 @@ and use [Semantic Versioning](https://semver.org/).
   what a person wants to be asked about is still asked where a repository's rules win.
 - Start holds and reports an install, restore or added step when the commits it pulled changed
   what that step runs or the pinned skills.
+- Urgent fixes: plan and memory updates stay on the working branch, an order such as "just push
+  it" does not approve a commit the owner has not seen, and undoing a release says which earlier
+  problem comes back.
 
 ## [1.0.2] - 2026-12-22
 

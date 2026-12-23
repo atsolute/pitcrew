@@ -19,8 +19,9 @@ for a release starts the review. The merge needs separate approval.
 
 ## The release
 
-1. **Update the plan and memory before the merge** ([End session](end-session.md), step 5).
-   Prepare any version and notes on the working branch or the hotfix branch.
+1. **Update the plan and memory on the working branch** before the merge
+   ([End session](end-session.md), step 5), never on a hotfix branch.
+   Prepare any version and notes on the branch being released.
 2. **The checks run on the exact commit being released**, all of those in "Project
    specifics" the release calls for, not only the last change's.
    If stored data changes (a schema or file format), run the previous version against
@@ -41,8 +42,10 @@ for a release starts the review. The merge needs separate approval.
    For a last look, try a different agent without the earlier reports. When rounds
    find only smaller points, let the owner choose to stop.
 5. **The merge** uses a merge commit. After checks and review, show the owner the full
-   head commit id and wait for approval to merge that exact commit. Where a tag or
-   publication follows, ask for it in the same question, naming the version. If the head changes,
+   head commit id and wait for approval to merge that exact commit. An order given before
+   they saw that id ("just push it", "take it down now") starts the work and does not approve
+   the commit. Where a tag or publication follows, ask for it in the same question,
+   naming the version. If the head changes,
    repeat checks and review. Tell the owner what changed since their approval before
    asking them to approve the new full id. A bot that reviews only when a pull request
    opens misses later pushes.
@@ -79,7 +82,8 @@ for a release starts the review. The merge needs separate approval.
 ## An urgent fix to production
 
 When other work is not ready, branch `hotfix/<name>` from the latest release tip.
-Make only the fix, with no database changes. Use its own pull request and the same
+It holds only the fix, its test, the version and the release notes, with no database
+changes. Use its own pull request and the same
 checks, review and owner's word. As soon as the merge is confirmed, do step 8 with
 a merge of the fetched release branch into the working branch, even if it cannot
 fast-forward. Check and push the result, then delete the hotfix branch. Otherwise
@@ -91,7 +95,9 @@ the next release can undo the fix.
 - **Undo by a new commit, never by rewriting history**: revert the merge
   (`git revert -m 1 <merge>`) from the freshly fetched release tip. If the working branch
   cannot safely start there or later changes intervene, show the difference and agree a
-  recovery with the owner. Check the diff and release only the revert by the same process.
+  recovery with the owner. Check the diff and release only the revert by the same process,
+  including the owner's approval of its exact commit. Tell them which earlier problem the
+  revert brings back and put it in the plan.
 - **A host's own rollback** (a deploy platform keeping earlier versions) changes production
   outside the release process: prepare it (which earlier version, what it undoes), and use
   it only on the owner's word, unless their written incident rules already allow it; then

@@ -66,7 +66,8 @@ Write access does not replace the maintainer's yes where a rule asks for it.
   ancestry on `main`, both plugin versions and the skill's version, then publishes a GitHub Release
   from the matching section of [CHANGELOG.md](CHANGELOG.md).
 - **Urgent fix**: when `dev` is not ready for one, branch `hotfix/<name>` from
-  the latest `main`. Include only the fix, with no database changes. Use a
+  the latest `main`. Include only the fix, its test, the version files and the release
+  notes, with no database changes. Keep plan and memory updates on `dev`. Use a
   separate pull request into `main` with the same checks, review, approval,
   merge and tag process. Immediately merge the updated `main` back into `dev`,
   check and push the result, then remove the hotfix branch.
