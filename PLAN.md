@@ -43,10 +43,7 @@ Written 2026-12-23.
      any live run. Start the full comparison only after reviewing all nine
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
-6. Codex 0.180.0 also deprecates the `-c model_reasoning_effort` in
-   [orca.md](skills/pitcrew/references/orca.md). Codex now lists `--effort` in its help. Confirm
-   that an Orca automation accepts it there before changing it.
-7. Review the maintainer's preferences for this repository with them.
+6. Review the maintainer's preferences for this repository with them.
 
 ## Reviews
 
