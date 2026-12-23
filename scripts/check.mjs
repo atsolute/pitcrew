@@ -313,6 +313,8 @@ for (const skill of present.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f)))
     if (!description.trim()) problems.push(`${skill}: frontmatter description missing`);
     else if (description.length > 1024) problems.push(`${skill}: frontmatter description longer than 1024 characters (${description.length})`);
   }
+  if (folder === "pitcrew" && !readFileSync(skill, "utf8").split(/\r?\n/).includes(`  version: "${version}"`))
+    problems.push(`${skill}: expected the same metadata version as the plugins`);
   // Every reference file is reachable from SKILL.md, so no job loses its route.
   const linkedFrom = new Set(
     [...withoutCode(readFileSync(skill, "utf8")).matchAll(/\]\(\s*<?(references\/[^\s)#>]+)/g)].map((m) => m[1]),
