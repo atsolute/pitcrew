@@ -72,7 +72,7 @@ the command whose answer it rests on.
   owner). On another host, these checks are "not applicable" unless
   "Project specifics" names an equivalent.
 - GitHub's security alerts are on, at least Dependabot alerts (free on private repositories;
-  `gh api graphql -f query='{repository(owner:"<o>",name:"<r>"){hasVulnerabilityAlertsEnabled}}'`;
+  `gh api graphql -f o=<o> -f r=<r> -f query='query($o:String!,$r:String!){repository(owner:$o,name:$r){hasVulnerabilityAlertsEnabled}}'`;
   the REST address `vulnerability-alerts` can answer 404 without admin access even when they
   are on). A bot or automation that watches for alerts has nothing to watch otherwise. An absence of alerts proves little:
   GitHub's GraphQL `dependenciesCount` can read 0 even for public repositories with full
@@ -87,9 +87,9 @@ the command whose answer it rests on.
   (the move is a change of its own: [`toolbox.md`](toolbox.md), "Moving a project's skills
   to 1.12.1").
 - Where Orca is used, `orca repo show --environment local --repo path:<checkout>`: the worktree base
-  ref names the working branch, and the setup script (read it, do not run it) names commands and
-  paths that exist from the root and does not rewrite the lock file ([`orca.md`](orca.md),
-  "Starting, watching and recovering workers"); a scheduled clean-up,
+  ref names the working branch. Read the setup script without running it: started at the root,
+  each step finds the commands and files it needs, and none rewrites the lock file
+  ([`orca.md`](orca.md), "Starting, watching and recovering workers"); a scheduled clean-up,
   if the owner asked for one, is recorded under "Agent tooling" ([`orca.md`](orca.md), "A
   scheduled clean-up of leftovers").
 - `AGENTS.md` and the README name this skill as `pitcrew`.
