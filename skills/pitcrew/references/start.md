@@ -15,18 +15,19 @@ own Start run at their place below.
 ## 1. The repositories
 
 **This one:** Check the branch, uncommitted changes, stashes and remote. With no remote,
-skip host queries for this repository. If `git fetch --prune` cannot run, fails or leaves
-the working tip unverified, report the comparison as unknown and keep the checkout
+skip host queries, the fetch and the comparison, and treat the branch as current. If
+`git fetch --prune origin` cannot run, fails or leaves the working tip unverified, report the comparison as unknown and keep the checkout
 unchanged, including installs and restores. Otherwise check commits
 not pushed or not pulled, read against `origin/<working>` itself (`git rev-list --left-right
 --count origin/<working>...<working>`), since the working branch may track the release branch
 ([`setup.md`](setup.md), section 4), other branches on the remote, and how far the working branch is
 ahead of the release branch (`git rev-list --count origin/<release>..origin/<working>`). If the checked-out branch is the working branch, the tree is
-clean and it is only behind, bring it up to date with `git pull --ff-only origin <working>`. If clean and
+clean and it is only behind, bring it up to date with
+`git merge --ff-only --no-overwrite-ignore origin/<working>`. If clean and
 already current on the working branch, carry on. In other cases
-(another branch checked out, local commits, a diverged history) report it and change
-nothing, including installs and restores. Never overwrite local work. Read the resulting
-`AGENTS.md` before continuing.
+(another branch checked out, local commits, a diverged history, a refused merge) report it and change
+nothing, including installs and restores. Never overwrite local work: a plain pull replaces
+ignored files such as `.env`. Read the resulting `AGENTS.md` before continuing.
 
 **Each sibling, read only** (never pull, commit, branch or change anything there; its own
 sessions do that): without fetching or pruning, read its checkout's branch, uncommitted

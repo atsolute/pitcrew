@@ -88,7 +88,8 @@ Write access does not replace the maintainer's yes where a rule asks for it.
   git push --dry-run
   ```
 
-  On `dev` use `git pull --ff-only origin dev`. A plain pull takes `main` with this setup.
+  On `dev` take new work as in [Start, step 1](skills/pitcrew/references/start.md). A plain pull
+  takes `main` with this setup.
 
 ## Commands
 

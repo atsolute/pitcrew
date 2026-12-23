@@ -33,14 +33,14 @@ checks and any chat the owner still needs to close in Orca.
 - Workers' child worktrees and their branches, once their work is in (checked as in
   [`orca.md`](orca.md), "Finishing: worktrees and release"), and the folder Orca
   made for this repository's worktrees once it is empty. On Windows a worktree's
-  `node_modules` can hold **junctions**: remove a junction itself (`rmdir`, or
-  `[System.IO.Directory]::Delete` on the link), never with a recursive delete that follows
-  it into the folder it points at.
+  `node_modules` can hold **junctions**: remove a junction itself (`rm <link>` in Git
+  Bash, `[System.IO.Directory]::Delete('<full path>')` in PowerShell), never with a recursive
+  delete that follows it into the folder it points at, as `rm -rf <link>/` does.
 - After collecting deliverables, remove only scratch, probes and test or simulation
   recordings this session demonstrably created or wrote. Use paths listed in its plan
-  (its report if the repository was unchanged). Keep clones and worktrees with unpushed work through
-  the push in step 5. Keep and report anything of uncertain origin. Never delete the
-  owner's files or tracked files.
+  (its report if the repository was unchanged). Keep clones and worktrees with unpushed work until
+  it is pushed (step 5), then remove them as above. Keep and report anything of uncertain origin.
+  Never delete the owner's files or tracked files.
 - **If authorised cleanup is `blocked by policy` in Orca's Codex chat**, check the active
   mode. **Full access** disables approval prompts. If the owner switches to
   **Approve for me**, the next turn can request automatic review. Recheck ownership, active use,
@@ -66,9 +66,9 @@ checks and any chat the owner still needs to close in Orca.
 
 ## 5. Update the plan, memory and any ADRs in one commit and push it
 
-- **The plan:** record verified work and findings. Rewrite the next-session list with
-  "Written <YYYY-MM-DD>" (adding ", on <machine>" only in a private repository), first task,
-  owner decisions pending and uncommitted work with reasons. Keep each deferred task's full
+- **The plan:** record verified work and findings (those from a request to explain, review or
+  plan only if asked). Rewrite the next-session list with "Written <YYYY-MM-DD>" (adding ", on <machine>" only in a private repository), first task,
+  owner decisions pending and uncommitted or unpushed work with reasons. Keep each deferred task's full
   scope, timing or trigger and evidence together. Cite the revision checked and recheck stale
   findings before acting.
 - **Keep everything the next session must still obey**: the owner's instructions, decisions,
@@ -89,8 +89,8 @@ checks and any chat the owner still needs to close in Orca.
 - **With product code**, record each architectural decision in `docs/decisions/`
   by title as Proposed ([Set up](setup.md), section 2). Only the owner can accept it.
 - **On a release day**, do this before the release's merge, so the working and release
-  branches end the session the same except for hotfixes and the next release's notes.
-  Report anything found after the merge for the next release.
+  branches end the session the same except for hotfixes, the next release's notes
+  and anything found after the merge. Add that to the plan once the merge is brought back.
 - **Lessons about the method** follow [Learning](learning.md). Outside Pitcrew show
   the owner the full anonymised "Skill gap" title, body and public address. Post only
   after a yes. Report the link or say it is pending. In Pitcrew report the commit.

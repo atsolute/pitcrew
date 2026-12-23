@@ -28,7 +28,8 @@ for a release starts the review. The merge needs separate approval.
    a copy of the new data before merging to check that undo is safe (borrowed, not yet tried).
 3. **Push the checked head** to its own branch under [Commits](working-rules.md#commits),
    including the first push of a hotfix. Verify the remote head matches.
-   **Open a pull request** with the list above. Name both branches explicitly:
+   **Open a pull request** with the list above, in a public repository without the private
+   details in [End session](end-session.md), step 5. Name both branches explicitly:
    `gh pr create --base <release> --head <head> --title "<title>" --body-file <file>`
    (without a terminal it fails if the title or body is missing). Keep GitHub's
    "Automatically delete head branches" off or a merge can delete the working branch.
@@ -90,8 +91,8 @@ agent review the exact commit at once, read-only, for whether it fixes the probl
 Tell the owner which review is missing and ask for their approval. After the release, have
 the fix reviewed again without the hurry.
 
-As soon as the merge is confirmed, do step 8 with a merge of the fetched release branch
-into the working branch, even if it cannot fast-forward. Check and push the result, then
+As soon as the merge is confirmed, publish as approved, then do step 8 with a merge of the
+fetched release branch into the working branch, even if it cannot fast-forward. Check and push the result, then
 delete the hotfix branch. Otherwise the next release can undo the fix.
 
 ## When a release breaks something
@@ -102,7 +103,9 @@ delete the hotfix branch. Otherwise the next release can undo the fix.
   cannot safely start there or later changes intervene, show the difference and agree a
   recovery with the owner. Check the diff and release only the revert by the same process,
   including the owner's approval of its exact commit. Tell them which earlier problem the
-  revert brings back and put it in the plan.
+  revert brings back and put it in the plan. If the release held other work, that goes too, from
+  both branches. Put in the plan: `git revert <the revert commit>` on the working branch, with
+  the fix, before the next release.
 - **A host's own rollback** (a deploy platform keeping earlier versions) changes production
   outside the release process: prepare it (which earlier version, what it undoes), and use
   it only on the owner's word, unless their written incident rules already allow it; then

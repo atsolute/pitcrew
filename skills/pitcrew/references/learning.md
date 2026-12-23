@@ -12,7 +12,7 @@ reporting for `atsolute/pitcrew`, never an issue.
   usually lost.
 - **The second time the same correction is needed**, at the latest: if the owner has to say
   the same thing twice, or the same mistake is made twice, it goes where it will be loaded
-  next time (the repository's documents, the person's preferences, or this skill), or
+  next time (the repository's documents, the person's preferences if they agree, or this skill), or
   becomes a check ([`working-rules.md`](working-rules.md), "Checking a change").
 
 ## Three layers, each with its own place

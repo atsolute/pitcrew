@@ -149,8 +149,8 @@ When the owner steps away and says to carry on:
   reordered.
 - **After a push, watch its checks on the host in the background** and carry on with
   work that does not depend on them. Report the result when it arrives. A red check
-  on the working branch is the next thing to fix and stops the next push. Share one
-  wait only when the workflow rules show that all earlier pushes skip their substantive
+  on the working branch is the next thing to fix and stops the next push, except the fix itself.
+  Share one wait only when the workflow rules show that all earlier pushes skip their substantive
   checks on the actual comparison base, which may be the release branch. Otherwise
   watch each push. Report skipped checks and any still running. Wait for the last
   push's checks before calling the work done.
@@ -328,15 +328,15 @@ Each repository is changed only by its own sessions. What a sibling needs to kno
 goes as a GitHub issue on it:
 
 - Titled with this repository's outgoing prefix (`From <this repo>: …`): what changed or is
-  needed, where (commit, file), and what the sibling may have to do.
+  needed, where (pushed commit, file), and what the sibling may have to do.
 - **Before filing, search the sibling's issues** by subject, then add to an open one only if
   it tracks the same defect or the same request (two problems with one feature can need two
   issues); a closed issue for the same defect may mean it came back, so say so.
 - Write the body to a file: `gh issue create -R <sibling> --title "…" --body-file <file>`.
 - **If `gh` reports an error, list the sibling's latest issues before retrying**: GitHub can
   answer an error and still create the issue.
-- Incoming issues (`From <sibling>: …`): when what it asks is settled in full, comment with
-  the commit and close it; if only part is done, say what remains in a comment and leave it
+- Incoming issues (`From <sibling>: …`): when what it asks is settled in full and pushed, comment
+  with the commit and close it; if only part is done, say what remains in a comment and leave it
   open; if it needs the owner, say so in a comment and leave it open.
 - Issues are visible to everyone with access to the repository: no secrets, no customer
   data, no personal details in them, and on a public one no unannounced plans.

@@ -30,6 +30,20 @@ and use [Semantic Versioning](https://semver.org/).
 - A repository's rules no longer override what a person wants to be asked about first, such as a
   release. The skill, the preferences template and the README now all say so. Preferences saved
   earlier work with it. Say "redo my pitcrew preferences" to refresh their opening lines.
+- Start and Setup no longer replace files Git ignores, such as `.env`, when they bring a checkout up to date.
+  They stop and report them. If your project's `AGENTS.md` names `git pull --ff-only`, point it
+  to Start instead.
+- Start compares with `origin` even when the branch tracks another remote, and works in a project with
+  no remote. Setup works in a single-branch clone.
+- Undoing a release says how to bring its other work back before the next release, and an urgent fix is
+  published before it is merged back.
+- The offer to keep all the defaults says that they include pushing, unless that is already settled.
+- End session records unpushed work and what is found after a release, and leaves out findings nobody asked
+  to keep. On Windows it names commands that remove a junction without touching its target.
+- A worker's worktree is kept while it holds commits on no branch. A sibling's issue is closed only once
+  the work is pushed, and a failing check no longer stops the push of its own fix.
+- A release pull request in a public repository leaves out private details, and the toolbox installs Pitcrew
+  only for agents without a copy.
 - Start holds and reports an install, restore or added step when the commits it pulled changed
   what that step runs or the pinned skills.
 - Urgent fixes: plan and memory updates stay on the working branch, an order such as "just push

@@ -163,11 +163,12 @@ settings"). The shared Claude settings cover attribution only.
   With no commits, use that branch for the first local commit and skip the rest of
   sections 4 and 5. With existing history, stop if the tree is dirty or a switch is unsafe.
   - With a remote, verify the working tip (`git ls-remote --heads origin refs/heads/<working>`)
-    and fetch it if present. Stop on a failed lookup or fetch. If the remote has no
+    and fetch it if present (in a single-branch clone, first run
+    `git remote set-branches --add origin <working>`). Stop on a failed lookup or fetch. If the remote has no
     working branch, verify the remote release tip before using it as a base.
-  - Switch to the local working branch if present. If only the remote has it,
-    use `git switch -c <working> --track origin/<working>`. If neither has it, create
-    the local branch from the verified release tip (local without a remote).
+  - Pass `--no-overwrite-ignore` to each `git switch`. Switch to the local working branch if
+    present. If only the remote has it, use `git switch -c <working> --track origin/<working>`. If neither
+    has it, create the local branch from the verified release tip (local without a remote).
   - If both working refs exist, apply the fast-forward checks in [Start, step 1](start.md).
   - Verify the branch and base. Without a remote, skip the remaining branch settings
     and section 5.
@@ -180,7 +181,7 @@ settings"). The shared Claude settings cover attribution only.
   `git config push.default current`, `git config branch.<working>.pushRemote origin`; check
   with `git push --dry-run` and `git rev-parse --abbrev-ref '@{push}'`. Record it under
   "Branches" in `AGENTS.md`. A plain `git pull` then brings in the release branch: take
-  another machine's work with `git pull --ff-only origin <working>`. Orca's base ref must
+  another machine's work as in [Start, step 1](start.md). Orca's base ref must
   name the working branch ([`orca.md`](orca.md), "Starting, watching and recovering
   workers").
 

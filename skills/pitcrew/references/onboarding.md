@@ -29,8 +29,10 @@ below). Never search folders for the marker. If it is missing:
 - for any other work: do the work first, then offer it.
 
 The offer: "First time with pitcrew on this machine. Set your preferences now (a few
-short questions), keep all the defaults, or later?" On "keep the defaults", write the layer
-with every default kept except answers already given or recorded, so the question is not asked again. On "later", ask again next time.
+short questions), keep all the defaults, or later?" If pushing is not settled yet, say
+"keep all the defaults (finished, checked work is pushed without asking)". On "keep the
+defaults", write the layer with every default kept except answers already given or recorded, so
+the question is not asked again. On "later", ask again next time.
 With no one to answer (a session run without a person), write nothing and offer again next
 time: keeping the defaults is the person's answer, never assumed.
 
@@ -59,7 +61,7 @@ default. Skip any question whose answer the person has already given, in this co
 6. **Workers**: whether they use Orca (default: not used); if so, which agents may be workers (default: Codex,
    Grok and Antigravity, not Claude), and whether heavy work goes to workers without asking
    (default) or only when they say.
-7. **What else needs approval?** Record only extra conditions the person gives, or
+7. **What else needs approval?** Record only conditions the person gives, or
    "nothing more". Copying defaults here can turn authorised routine cleanup into an
    extra approval. Optional, free text.
 8. **This machine**: a short name for it and anything particular to it (for example "no

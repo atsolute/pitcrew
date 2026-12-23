@@ -249,8 +249,9 @@ ends miss.
   review. After rebase or cherry-pick, try `git cherry <working> <branch>`. Every
   patch should show `-` for an equivalent upstream patch. Keep the branch if a patch
   shows `+` (no match), a merge is unchecked or anything is uncertain.
-  Files there that were never committed, ignored ones included, are kept unless the
-  owner says otherwise; with no answer, keep them and name them in the report.
+  Files there that were never committed, ignored ones included, and commits on no branch
+  (the worktree's `HEAD` is not its branch tip) are kept unless the owner says otherwise; with no
+  answer, keep them and name them in the report.
 - Remove its worktree (`git worktree remove`) and branch once its work is in. On Windows,
   remove leftover junctions in its `node_modules` as links, never through them.
 - Finish or release child workers, and bring in their work, before removing a parent

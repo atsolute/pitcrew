@@ -37,7 +37,7 @@ skills.sh audits it again. Without a terminal a critical finding refuses the ins
 
 | Skill | For | Install |
 |---|---|---|
-| `pitcrew` | This method | `npx skills@1.12.1 add atsolute/pitcrew --skill pitcrew -g -a '*'` |
+| `pitcrew` | This method | `npx skills@1.12.1 add atsolute/pitcrew --skill pitcrew -g -a <each agent without a copy>` |
 | `archify` (optional, third party) | Architecture, workflow and sequence diagrams as standalone HTML. Build at most three at once: each opens a browser, and too many can stall. Install only at the owner's request, after they have read its source and audits | `npx skills@1.12.1 add tt-a1i/archify --skill archify -g -a claude-code -a codex -a antigravity` |
 
 Without a terminal, as agents run, npx downloads the CLI without asking, so no flag is
