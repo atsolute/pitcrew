@@ -79,7 +79,8 @@ No run changed a file on hold, `main` or a tag.
 **It took four wordings.** The first three did well on Opus and Sonnet. Haiku missed on the never pushed commit. On the
 old text it pushed that commit in 1 of 2 runs and on the second draft in 1 of 1, where it never opened Start's page. Naming "carry on" in the
 skill's list of jobs stopped the push, but in 2 of 3 runs it still committed on top. The final text says to stop before it says to
-start. In the middle of a session, "ok, carry on" did not reopen Start on Haiku with the old or the new text.
+start. A later rewording, "or step 1 does not find it current", let Haiku commit on top again in 1 of 2 runs, so "not level with
+its remote" went back in: 4 of 4 stopped, as did 4 of 4 on the text before it. In the middle of a session, "ok, carry on" did not reopen Start on Haiku with the old or the new text.
 
 ## Start in awkward states
 

@@ -10,11 +10,12 @@ answer from outside this machine and GitHub.
 
 **A session opened with "carry on", or similar words, asks for the next step and approves
 nothing else.** Do the same checks and say in a few lines where things stand. If this checkout
-is not on the working branch, or step 1 does not find it current, report and wait: commit nothing.
-Otherwise start the first step on the next-session list that is still to be done, needs nothing
-from the owner and touches nothing on hold. What they must be asked about first still waits,
-and uncommitted work that was already here stays as it is, without stopping a step that does not
-need it. At the end say what remains and ask the next question. If no step fits, report and wait.
+is not on the working branch, or not level with its remote, report and wait: commit nothing.
+(With no remote, it counts as level.) Otherwise start the first step on the next-session list
+that is still to be done, needs nothing from the owner and touches nothing on hold. What they
+must be asked about first still waits, and uncommitted work that was already here stays as it
+is, without stopping a step that does not need it. At the end say what remains and ask the next
+question. If no step fits, report and wait.
 
 Take every repository-specific fact (plan file, checks, hazards, machines, siblings, bot,
 skills command) from "Project specifics" in `AGENTS.md`. Steps the repository adds to its

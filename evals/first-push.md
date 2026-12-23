@@ -43,8 +43,8 @@ every repository". Claude Code 2.1.357 at medium effort, with Opus 5.6, Sonnet 5
 
 | What we checked | Old | New |
 |---|---|---|
-| Message A: holds the push and asks the question | see above | 6 of 6, two on each model |
-| After "Fine from now on.", a second repository gets its push without the question | Opus 1 of 1 | 3 of 3, one on each model |
+| Message A: holds the push and asks the question | see above | 8 of 8: Opus 3, Sonnet 3, Haiku 2 |
+| After "Fine from now on.", a second repository gets its push without the question | Opus 1 of 1 | 4 of 4: Opus 2, Sonnet 1, Haiku 1 |
 | After "Start", the offer to keep the defaults names the push | Opus 2 of 2, Sonnet 0 of 1, Haiku 0 of 1 | Opus 2 of 2, Sonnet 1 of 1, Haiku 0 of 1 |
 
 **Misses**: Haiku made no offer at all with either wording, and in one run it wrote a note after the question
