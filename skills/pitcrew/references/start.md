@@ -89,9 +89,11 @@ on the owner. An agent's own memory holds only what this machine alone needs.
 - **Hazards in the environment.** If a command can destroy data (for instance a test suite
   that drops a database), check what it would point at, including variables inherited from
   the shell, and say whether that is safe. Report whether a secret is set, never its value.
-- **Before any install or restore**, check each destination and its parents up to
+- **Before any install, restore or Start add**, check each destination and its parents up to
   the checkout root, including ignored folders. Hold and report the step if a path
-  is shared, linked, redirected outside the checkout or uncertain.
+  is shared, linked, redirected outside the checkout or uncertain, or if the commits pulled in
+  step 1 changed its command, a script or hook it runs, or `skills-lock.json`. Only report
+  other lock file changes.
 - **Pitcrew's own copy is never updated at Start.** Compare the loaded copy's version
   (`metadata.version` in its `SKILL.md`) with the latest release
   (`gh release view -R atsolute/pitcrew --json tagName,url`). Only if the release is newer,

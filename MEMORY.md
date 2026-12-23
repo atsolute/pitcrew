@@ -31,7 +31,9 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - [Start](skills/pitcrew/references/start.md) never updates a skill, so nothing
   new runs on a machine without the owner's yes. It restores only the skills a
   project pins in its lock file and reminds the user to update Pitcrew through the
-  original installer. Switching routes could install a second copy.
+  original installer. Switching routes could install a second copy. For the same reason it
+  holds an install, restore or added step whose commands, scripts or pinned skills the pull
+  changed. Ordinary lock file updates are only reported, so that Start stays quick.
 - Agents install or update a skill only when the owner asks for that skill. A
   third-party skill such as `archify` stays optional.
 

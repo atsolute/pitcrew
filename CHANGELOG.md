@@ -22,6 +22,8 @@ and use [Semantic Versioning](https://semver.org/).
 - The bug and proposal forms warn that issues are public and link to private security reports.
 - Check reads an Orca setup script instead of running it, and the preferences template says that
   what a person wants to be asked about is still asked where a repository's rules win.
+- Start holds and reports an install, restore or added step when the commits it pulled changed
+  what that step runs or the pinned skills.
 
 ## [1.0.2] - 2026-12-22
 
