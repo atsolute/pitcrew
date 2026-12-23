@@ -29,8 +29,8 @@ below). Never search folders for the marker. If it is missing:
 - for any other work: do the work first, then offer it.
 
 The offer: "First time with pitcrew on this machine. Set your preferences now (up to eight
-short questions), keep all the defaults, or later?" If pushing is not settled yet, say
-"keep all the defaults (finished, checked work is pushed without asking)". On "keep the
+short questions), keep all the defaults (finished, checked work is pushed in every
+repository without asking), or later?" Leave the bracket out once pushing is settled. On "keep the
 defaults", write the layer with every default kept except answers already given or recorded, so
 the question is not asked again. On "later", ask again next time.
 With no one to answer (a session run without a person), write nothing and offer again next

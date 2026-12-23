@@ -118,9 +118,9 @@ say otherwise. These are the maintainer's choices for the shared method. Changin
 is a rule change ([`references/learning.md`](references/learning.md)).
 
 1. **Finished, checked work is committed and pushed to the working branch without being
-   asked**, once the person has agreed to that, so nothing exists
-   only on one machine. Half-done work goes on a branch named
-   for it with "unfinished" in the commit subject, or stays uncommitted and is reported.
+   asked**, so nothing exists only on one machine. Only the push waits until the person has
+   agreed to pushing. Half-done work goes on a branch named for it with "unfinished" in the
+   commit subject, or stays uncommitted and is reported.
 2. **The release branch changes only when the owner asks**, through the release process in
    "Project specifics".
 3. **Documents are the source of truth.** A change and every document it makes false are

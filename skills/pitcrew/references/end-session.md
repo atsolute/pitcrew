@@ -97,7 +97,7 @@ checks and any chat the owner still needs to close in Orca.
   Trials report only. Security problems go through private vulnerability reporting.
 - If the session's work concerns a sibling, open its issue ([`working-rules.md`](working-rules.md),
   "Issues between repositories"); comment on and close the incoming issues this session
-  settled.
+  settled, once that work is pushed.
 
 ## 6. Report
 

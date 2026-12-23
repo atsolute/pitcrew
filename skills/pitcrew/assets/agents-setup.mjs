@@ -56,27 +56,9 @@ if ((lock.version ?? 1) < 2) {
     process.exitCode = 1;
   }
   if (fetch.length) {
-    // In the project, not the temp folder: npx runs programs from any node_modules above it.
-    const scratch = fs.mkdtempSync(path.join(root, ".agents-setup-"));
-    try {
-      const part = { ...lock, skills: Object.fromEntries(fetch.map((name) => [name, lock.skills[name]])) };
-      fs.writeFileSync(path.join(scratch, "skills-lock.json"), JSON.stringify(part, null, 2));
-      try {
-        execSync("npx --yes skills@1.12.1 install --frozen-lockfile -a codex", { cwd: scratch, stdio: "inherit" });
-      } catch {
-        process.exitCode = 1; // One skill gone upstream fails the command. Keep the others, and name it below.
-      }
-      checkDestinations();
-      fs.mkdirSync(shared, { recursive: true });
-      for (const name of fetch) {
-        const from = path.join(scratch, ".agents/skills", name);
-        if (fs.existsSync(path.join(from, "SKILL.md"))) {
-          fs.cpSync(from, path.join(shared, name), { recursive: true, dereference: true, force: false, errorOnExist: true });
-        }
-      }
-    } finally {
-      fs.rmSync(scratch, { recursive: true, force: true });
-    }
+    // One skill gone upstream fails the command and can leave others half written. Copy nothing from a failed
+    // run: try each skill alone, so the rest are still restored. What stays missing is named below.
+    if (!restore(fetch) && fetch.length > 1) fetch.forEach((name) => restore([name]));
   }
 }
 
@@ -112,6 +94,33 @@ if (lost.length) {
     : "See the lines above; for one from a git source, is the network up and its repository still there?";
   console.error(`Not restored: ${lost.join(", ")}. ${why}`);
   process.exitCode = 1;
+}
+
+function restore(group) {
+  // In the project, not the temp folder others can write to. Its own package.json stops npx from running
+  // a `skills` program out of a node_modules above it.
+  const scratch = fs.mkdtempSync(path.join(root, ".agents-setup-"));
+  try {
+    const part = { ...lock, skills: Object.fromEntries(group.map((name) => [name, lock.skills[name]])) };
+    fs.writeFileSync(path.join(scratch, "package.json"), '{ "private": true }');
+    fs.writeFileSync(path.join(scratch, "skills-lock.json"), JSON.stringify(part, null, 2));
+    try {
+      execSync("npx --yes skills@1.12.1 install --frozen-lockfile -a codex", { cwd: scratch, stdio: "inherit" });
+    } catch {
+      return false;
+    }
+    checkDestinations();
+    fs.mkdirSync(shared, { recursive: true });
+    for (const name of group) {
+      const from = path.join(scratch, ".agents/skills", name);
+      if (fs.existsSync(path.join(from, "SKILL.md"))) {
+        fs.cpSync(from, path.join(shared, name), { recursive: true, dereference: true, force: false, errorOnExist: true });
+      }
+    }
+    return true;
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
 }
 
 // Check both trees before fetching and again before copying, even if only a parent exists.

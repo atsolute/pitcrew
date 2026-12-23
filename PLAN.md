@@ -43,7 +43,6 @@ Written 2026-12-23.
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
 6. Rule changes for the maintainer to decide, one at a time. Each has been checked and has a draft:
-   - Say in the first push question that the answer covers every repository.
    - Show an issue's text before posting it on a repository someone else owns.
    - Check the history for private details before a repository becomes public, and keep the plan and memory out of
      published packages.

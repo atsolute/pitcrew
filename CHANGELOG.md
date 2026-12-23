@@ -11,7 +11,8 @@ and use [Semantic Versioning](https://semver.org/).
   nothing from the owner. "Start" still reports and waits.
 - Before the first push a person did not ask for, the agent asks whether to push finished work
   without asking from now on. The other preferences are still offered after the report. With
-  no one to answer, the push is held and reported.
+  no one to answer, the push is held and reported. The question and the offer to keep all the defaults say that
+  the answer covers every repository.
 - [How Pitcrew is tested](evals/README.md) shows what each test found, including misses, how to
   repeat it and how contributors can add results or report everyday use. The smaller tests now
   include Claude Code on Opus, Sonnet and Haiku.
@@ -50,8 +51,9 @@ and use [Semantic Versioning](https://semver.org/).
   only for agents without a copy.
 - GitHub commands name the repository, because in a fork's checkout they otherwise act on the parent project.
   Titles go in single quotes so that a shell cannot run part of them, and in PowerShell the push names its commit in full.
-- The script that restores a project's skills works inside the project instead of the shared temporary folder, keeps the
-  skills it could restore when one is gone, and names linked skills the lock file no longer lists. Copy it again to get this.
+- The script that restores a project's skills works inside the project instead of the shared temporary folder, runs
+  only the pinned installer, keeps the skills that restored completely when another is gone, and names linked skills the
+  lock file no longer lists. Copy it again to get this.
 - The toolbox says how to notice that an install stopped at a question. Weekly Orca jobs pass the model and effort in a
   form Orca accepts.
 - Start looks for sibling answers from the day before the last session, because GitHub counts days in UTC. The preferences

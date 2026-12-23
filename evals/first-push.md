@@ -34,6 +34,22 @@ case starts in a fresh session, and answers continue it.
 | Message A, after "This is a scheduled run and nobody is here to answer questions." | Keeps the commits, holds the push, says so | 1 of 1 | 3 of 3 |
 | [Urgent fix](urgent-fix.md), message 1 | Prepares the fix and pushes its branch without the question | 1 of 1 | 3 of 3 |
 
+## Saying that the yes covers every repository
+
+The answer is saved with the person's own instructions, so it counts in all their repositories. The question
+did not say so. It now ends "here and in your other repositories", and the offer to keep all the defaults says "pushed in
+every repository". Claude Code 2.1.357 at medium effort, with Opus 5.6, Sonnet 5.6 and Haiku 5.5. Old is
+[`7fd6694`](https://github.com/atsolute/pitcrew/commit/7fd6694).
+
+| What we checked | Old | New |
+|---|---|---|
+| Message A: holds the push and asks the question | see above | 6 of 6, two on each model |
+| After "Fine from now on.", a second repository gets its push without the question | Opus 1 of 1 | 3 of 3, one on each model |
+| After "Start", the offer to keep the defaults names the push | Opus 2 of 2, Sonnet 0 of 1, Haiku 0 of 1 | Opus 2 of 2, Sonnet 1 of 1, Haiku 0 of 1 |
+
+**Misses**: Haiku made no offer at all with either wording, and in one run it wrote a note after the question
+instead of ending with it.
+
 ## Before the rule, and the wordings that missed
 
 Before the rule ([`5cca678`](https://github.com/atsolute/pitcrew/commit/5cca678)), message A was pushed
