@@ -10,7 +10,8 @@
 // untracked file, such as `.env` or a scratch note, is never read. It prints file names and
 // line numbers, never content; it names untracked Markdown files it skipped (never ignored
 // ones), as a note. With --private-names, supply local patterns on standard input. That also
-// reads commits on no remote yet and staged text that differs from the working files.
+// reads commits on no remote yet and staged text that differs from the working files, and
+// prints [private] in place of a match in a file name.
 //
 // It reads Markdown with regular expressions, not a full parser: a convenience, not proof.
 // It covers the forms this repository uses (inline links, reference definitions, ATX
@@ -46,10 +47,11 @@ const readable = (f) => {
 };
 const present = tracked.filter(readable);
 const lineOf = (text, index) => text.slice(0, index).split("\n").length;
+const patterns = [];
+const committed = new Set();
 if (process.argv.includes("--private-names")) {
   const lines = readFileSync(0, "utf8").split(/\r?\n/).map(s => s.trim());
   if (!lines.some(Boolean)) problems.push("Empty private name list");
-  const patterns = [];
   for (const [i, line] of lines.entries()) {
     if (!line) continue;
     try {
@@ -90,6 +92,7 @@ if (process.argv.includes("--private-names")) {
     for (let i = 0; i < changes.length; i += 2) {
       const [, mode, , blob] = changes[i].split(" ");
       const f = changes[i + 1];
+      committed.add(f);
       scanPath(`${commit} ${f}`, f);
       if (mode === "160000" || seen.has(blob)) continue;
       seen.add(blob);
@@ -97,6 +100,12 @@ if (process.argv.includes("--private-names")) {
     }
   }
 }
+// Paths are masked whole first, since an anchored pattern no longer matches inside a message.
+const masked = (text, paths) => {
+  const hide = (s) => patterns.reduce((t, p) => t.replace(p, "[private]"), s);
+  for (const f of paths) if (hide(f) !== f) text = text.replaceAll(f, hide(f));
+  return hide(text);
+};
 const files = new Set(present.map((f) => normalize(f)));
 const folders = new Set(["."]);
 for (const f of files) for (let d = dirname(f); d !== "." && !folders.has(d); d = dirname(d)) folders.add(d);
@@ -357,10 +366,10 @@ if (tracks.has("README.md")) {
 const untracked = execFileSync("git", ["ls-files", "-z", "--others", "--exclude-standard"], { encoding: "utf8" })
   .split("\0")
   .filter((f) => f.endsWith(".md"));
-for (const f of untracked) console.log(`note: ${f} is not tracked, so it was not checked`);
+for (const f of untracked) console.log(masked(`note: ${f} is not tracked, so it was not checked`, [f]));
 
 if (problems.length) {
-  console.error(problems.join("\n"));
+  console.error(masked(problems.join("\n"), [...tracked, ...committed]));
   process.exit(1);
 }
 console.log(`check: ${tracked.length} tracked files, no problems`);

@@ -51,9 +51,15 @@ jobs:
           printf '\n%s\n' "$planted" >> LICENSE
           git add LICENSE
           git show HEAD:LICENSE > LICENSE
+          echo Staged > "$planted.md"
+          git add "$planted.md"
+          echo Untracked > "untracked-$planted.md"
           if output=$(names); then exit 1; fi
           echo "$output"
-          test "$(wc -l <<< "$output")" -eq 3
+          test "$(wc -l <<< "$output")" -eq 5
+          if grep -qi "$planted" <<< "$output"; then exit 1; fi
+          grep -Fxq '[private].md: private name' <<< "$output"
+          grep -Eq '^note: untracked-\[private\]\.md is not tracked' <<< "$output"
           grep -Eq '^commit [0-9a-f]{9} note\.txt:1: private name$' <<< "$output"
           grep -Eq '^commit [0-9a-f]{9} message:1: private name$' <<< "$output"
           grep -Eq '^staged LICENSE:[0-9]+: private name$' <<< "$output"

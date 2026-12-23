@@ -16,6 +16,7 @@ and use [Semantic Versioning](https://semver.org/).
 - Orca guidance, checked through Orca 1.4.320: `worker-release` clears a worker kept open from
   the command line, or one a person kept open once its worktree and process are gone, and a
   worker waiting on its own question can be reported as stopped.
+- The private name check no longer prints a private name it finds in a file name.
 
 ## [1.0.2] - 2026-12-22
 
