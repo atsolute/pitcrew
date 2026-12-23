@@ -41,8 +41,8 @@ Imagine switching agents halfway through the notes app in the demo.
 ## House defaults
 
 **Your agent commits and pushes finished, checked work to the working branch without asking.**
-It asks first about releases, anything customers or the public will notice, spending,
-calls, messages, publishing and deletions.
+It asks first about releases, anything users or the public will notice, spending,
+contacting people, publishing, deletions and anything that cannot be undone.
 
 Requesting a routine authorises its named steps, including cleanup of that session's
 recorded scratch files. You can require approval for any step. Read the

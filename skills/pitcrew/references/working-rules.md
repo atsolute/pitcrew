@@ -24,9 +24,9 @@ turn off a house default ("Project specifics").
   name, a price, a retention period, a legal term: if the owner has not supplied it, it
   stays a placeholder that fails visibly (an `.example` address, `[[OWNER TO PROVIDE: …]]`),
   never a plausible guess. A guess that reads as true survives for weeks.
-- **What the owner must decide goes to the owner first:** anything a customer, a caller or
-  the public will notice; anything that costs money, places a call, sends a message,
-  publishes or deletes; prices and limits. Prepare it fully, then ask.
+- **What the owner must decide goes to the owner first:** anything users or
+  the public will notice; anything that spends money, contacts people, publishes,
+  deletes or cannot be undone; prices and limits. Prepare it fully, then ask.
 - **An approval covers what it named, and is finished only when its effect is seen.** Carry
   it through a hand-over, a summary or a new session in the owner's words (a secret or
   personal detail in them excepted: name where it is kept), or in neutral words in a public
@@ -58,9 +58,10 @@ When the owner steps away and says to carry on:
 - **Go ahead** with what the plan lists as work an agent can do without the owner, with
   checked fixes, tests, documents, research and reviews, and with anything they asked for
   before leaving. Commit and push it as usual.
-- **Stop at** anything that needs their word: what a customer or the public will notice,
-  spending beyond what they agreed, a real call or message, publishing, deleting, a
-  release, a rule change. Prepare it fully and leave it ready for their return.
+- **Stop at** anything that needs their word: what users or the public will notice,
+  spending beyond what they agreed, contacting people, publishing, deleting,
+  anything that cannot be undone, a release, a rule change.
+  Prepare it fully and leave it ready for their return.
 - **Keep a short running note** by requested area, including shared work. Mark what was
   checked, blocked or untouched. Preserve earlier pending decisions, changes of direction,
   reasons and exclusions. Summarise on return.
@@ -336,7 +337,7 @@ goes as a GitHub issue on it:
 - Never print, log or commit a secret. When checking one, report whether it is set, never
   its value. Check a `.env` file by its key names only, never by reading its values.
 - Keys are entered by the owner into a file or the app, never pasted into a chat.
-- Customers' conversations, phone numbers and other personal data are not logged, put in
+- Users' conversations, contact details and other personal data are not logged, put in
   issues, or sent to a service the owner did not choose.
 
 ## Pitfalls already paid for

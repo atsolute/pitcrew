@@ -27,6 +27,9 @@ and use [Semantic Versioning](https://semver.org/).
 - Urgent fixes: plan and memory updates stay on the working branch, an order such as "just push
   it" does not approve a commit the owner has not seen, and undoing a release says which earlier
   problem comes back.
+- The ask-first default names what fits any project: what users or the public will notice, and
+  anything that spends money, contacts people, publishes or deletes. It now also covers what
+  cannot be undone.
 
 ## [1.0.2] - 2026-12-22
 

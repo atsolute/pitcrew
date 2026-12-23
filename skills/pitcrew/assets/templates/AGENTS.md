@@ -26,7 +26,7 @@ What the pitcrew skill reads from this repository.
   3. `<build command>`
   4. <the app in a browser, both themes, if a screen changed>
   5. <slow or paid checks, and when they are needed>
-- **Hazards**: <commands that destroy data, spend money, place calls, send messages or
+- **Hazards**: <commands that destroy data, spend money, contact people or
   publish, and how to stay safe with each>.
 - **Machines**: <"not recorded here" unless the repository is confirmed private; then names,
   how to tell them apart, what differs on each>.

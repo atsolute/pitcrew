@@ -84,7 +84,7 @@ down, wherever the session started. Defer GitHub-only steps for other hosts. Wha
   of several projects: [`references/setup.md`](references/setup.md), "Several projects in
   one repository").
 - **Hazards**: anything a command can destroy or spend: a test suite that wipes a database,
-  a script that places real calls, sends email, publishes or costs money.
+  a script that spends money, contacts people or publishes.
 - **Machines**: the owner's machines, how to tell which one this is, and what differs. In a
   public repository "not recorded here" ([End session](references/end-session.md), step 5).
 - **Sibling repositories**: path (not in a public repository), host and repository name, the issue-title prefixes both ways
@@ -125,8 +125,8 @@ is a rule change ([`references/learning.md`](references/learning.md)).
 4. **No attribution lines in commits or pull requests.** Set it in each agent's settings
    where it has one, and in words for those that do not (`setup.md`, "Agent settings").
 5. **Questions one at a time**, in plain terms, and only what the repository cannot answer.
-6. **What a customer, caller or the public will notice goes to the owner first**, and so
-   does anything that costs money, places a call, sends a message, publishes or deletes.
+6. **What users or the public will notice goes to the owner first**, and so does
+   anything that spends money, contacts people, publishes, deletes or cannot be undone.
 7. **Heavy work goes to workers** where Orca is used, and **every claim a worker makes is
    checked** against the code or the source before it is recorded or acted on.
 8. **No Claude workers in Orca**: workers are Codex, Grok or Antigravity; the session the
