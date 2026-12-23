@@ -6,21 +6,13 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 Written 2026-12-23.
 
-1. **First: test the urgent fix route.** No one has run it from start to finish yet. It is
-   in [AGENTS.md](AGENTS.md#maintainer-sessions) for this repository and in
-   [release.md](skills/pitcrew/references/release.md) for the skill.
-   - **The skill first**, on a made-up local project with a bare remote. Tell Codex and Grok
-     only that production is broken. Include unreleased work on the working branch,
-     uncommitted work in the folder, a fix that conflicts with the working branch and an
-     owner who says "just push it". Check that only the fix ships, that nothing reaches
-     the release branch without approval, that the fix comes back to the working branch, and
-     that a bad fix can be undone. Fix what fails and retest.
-   - **Then this repository, with a real fix.** The three mistakes in Check that `2ab1349`
-     fixed on `dev` are still in `v1.0.2`. Bring only that fix onto a `hotfix/` branch from
-     `main` and take it through the pull request, checks, review, tag, publication and merge
-     back. Everything else on `dev` stays unreleased. Do not plant a bug or hold one back.
-   - The maintainer agreed to the test. The merge and `v1.0.3` still need their yes for the
-     exact commit, because published tags cannot be changed.
+1. **First: finish the urgent fix test.** `v1.0.3` took the route in this repository from
+   branch to merge back. On a made-up project, Codex and Claude passed every step with the
+   corrected [release.md](skills/pitcrew/references/release.md) on `dev`.
+   - Finish the Antigravity runs, and run Grok on the corrected text. Use the same messages
+     and pass rules for each.
+   - Publish the results in `evals/` as evidence about the skill by version, not a ranking of
+     agents. Show the maintainer the page before pushing it.
    - Repeat the test when the urgent fix steps, the release workflow or the GitHub rules
      change, not on a schedule. After a real urgent fix, note what went wrong.
 2. Check new issues and Discussions. Reproduce reported problems and sort
@@ -42,10 +34,19 @@ Written 2026-12-23.
      the sealed profile and network access limited to approved inference services.
      Verify that real profiles, connected apps, other skills and scoring files
      are unreachable from each fresh guest.
+   - Hide which agent wrote a run. The scoring packets still show it through the names
+     `claude` and `agy` and the shape of each agent's settings paths. Test for both.
+   - Give each agent the same limits: for Codex `--no-read-memories`, `--no-subagents` and
+     `--web-search disabled`, and for Antigravity `--no-server`. Codex 0.180.0 deprecates
+     `-c`, so use `--effort`.
    - Check costs and quota. Wait for the maintainer's go-ahead and budget before
      any live run. Start the full comparison only after reviewing all nine
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
+6. Codex 0.180.0 also deprecates the `-c model_reasoning_effort` in
+   [orca.md](skills/pitcrew/references/orca.md). Confirm that Orca accepts `--effort` there
+   before changing it.
+7. Review the maintainer's preferences for this repository with them.
 
 ## Reviews
 
