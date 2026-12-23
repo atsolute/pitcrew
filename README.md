@@ -75,7 +75,7 @@ Start never updates Pitcrew. When a newer release is out, it tells you how to up
 through the installer you used.
 Updates with medium or high audit findings can still install, so read the
 [audits](https://skills.sh/atsolute/pitcrew/pitcrew) first.
-A project copy stays at the version in `skills-lock.json`.
+Project copies are restored at the commit in `skills-lock.json`.
 
 ### Claude Code plugin
 
@@ -116,11 +116,11 @@ only the `pitcrew` directory for that install. Several agents can share it.
 
 ## Box, box.
 
-To look around first, run `/pitcrew check`. It reports before making any fixes.
+To look around first, run `/pitcrew check`. It reports before fixing anything.
 
-Run `/pitcrew setup` once per repository, new or existing. On your working branch, created if
-needed, the agent adds `AGENTS.md`, `PLAN.md`, `MEMORY.md` and a few others, combines them
-with the instructions you have and asks before changing settings outside your project folder.
+Run `/pitcrew setup` once per repository, new or existing. On a working branch beside `main`,
+created if needed, the agent adds `AGENTS.md`, `PLAN.md`, `MEMORY.md` and a few others, combines
+them with your existing instructions and asks before changing settings outside your project folder.
 
 Then run **`/pitcrew start`**, **`$pitcrew start`** in Codex, or just say **“Start”**.
 The agent comes in, the crew reads where things stand, and you choose the next task
