@@ -24,7 +24,8 @@ and use [Semantic Versioning](https://semver.org/).
   what that step runs or the pinned skills.
 - Urgent fixes: plan and memory updates stay on the working branch, an order such as "just push
   it" does not approve a commit the owner has not seen, and undoing a release says which earlier
-  problem comes back.
+  problem comes back. While users are affected, another agent reviews the fix at once instead of
+  waiting for a slow or rate-limited reviewer, and the fix is reviewed again after the release.
 - The ask-first default names what fits any project: what users or the public will notice, and
   anything that spends money, contacts people, publishes or deletes. It now also covers what
   cannot be undone.

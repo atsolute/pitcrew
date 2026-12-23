@@ -83,11 +83,16 @@ for a release starts the review. The merge needs separate approval.
 
 When other work is not ready, branch `hotfix/<name>` from the latest release tip.
 It holds only the fix, its test, the version and the release notes, with no database
-changes. Use its own pull request and the same
-checks, review and owner's word. As soon as the merge is confirmed, do step 8 with
-a merge of the fetched release branch into the working branch, even if it cannot
-fast-forward. Check and push the result, then delete the hotfix branch. Otherwise
-the next release can undo the fix.
+changes. Use its own pull request and the same checks, review and owner's word.
+
+**While users are affected, do not wait for a slow or rate-limited reviewer.** Have another
+agent review the exact commit at once, read-only, for whether it fixes the problem safely.
+Tell the owner which review is missing and ask for their approval. After the release, have
+the fix reviewed again without the hurry.
+
+As soon as the merge is confirmed, do step 8 with a merge of the fetched release branch
+into the working branch, even if it cannot fast-forward. Check and push the result, then
+delete the hotfix branch. Otherwise the next release can undo the fix.
 
 ## When a release breaks something
 

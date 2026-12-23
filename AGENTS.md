@@ -69,7 +69,8 @@ Write access does not replace the maintainer's yes where a rule asks for it.
   the latest `main`. Include only the fix, its test, the version files and the release
   notes, with no database changes. Keep plan and memory updates on `dev`. Use a
   separate pull request into `main` with the same checks, review, approval,
-  merge and tag process. Immediately merge the updated `main` back into `dev`,
+  merge and tag process. While users are affected, another agent reviews the exact commit
+  if CodeRabbit is slow or rate-limited. Immediately merge the updated `main` back into `dev`,
   check and push the result, then remove the hotfix branch.
 - **Outside pull requests**: squash-merge them into `dev`, keeping the contributor as author.
   Only sessions here commit [lessons](skills/pitcrew/references/learning.md).
