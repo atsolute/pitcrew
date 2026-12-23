@@ -121,7 +121,8 @@ settings outside the working tree.
 
 Then run **`/pitcrew start`**, **`$pitcrew start`** in Codex, or just say **“Start”**.
 The agent comes in, the crew reads where things stand, and you choose the next task
-before it goes back out.
+before it goes back out. Open with **“carry on”** instead and it goes straight on with the first
+planned step that needs nothing from you.
 
 When you're done, say **“End session”**. The agent records what's finished, what's
 still open and where to begin next time. Try “Start” in a fresh chat.
@@ -130,7 +131,7 @@ Plain words work for every job. In Codex, replace `/pitcrew` with `$pitcrew`.
 
 | Command | Ask your agent to |
 | --- | --- |
-| `/pitcrew start` | Read the handoff, check the repository and suggest what to do next. |
+| `/pitcrew start` | Read the handoff, check the repository and suggest what to do next. Say “carry on” to have it begin. |
 | `/pitcrew end` | Clean up this session's scratch files and leave the next handoff. |
 | `/pitcrew setup` | Set up the repository's documents, agent settings and branch protection. |
 | `/pitcrew check` | Report gaps and contradictions, then wait for you to choose fixes. |

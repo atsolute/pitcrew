@@ -8,6 +8,14 @@ The owner opens a session with "Start". Do all of it without being asked for the
 then report and wait: begin no other work until the owner picks. No step waits for an
 answer from outside this machine and GitHub.
 
+**A session opened with "carry on", or similar words, asks for the next step and approves
+nothing else.** Do the same checks and say in a few lines where things stand. If this checkout
+is not on the working branch, or not level with its remote, report and wait: commit nothing.
+Otherwise start the first step on the next-session list that is still to be done, needs nothing
+from the owner and touches nothing on hold. What they must be asked about first still waits,
+and so does uncommitted work that was already here. At the end say what remains and ask the
+next question. If no step fits, report and wait.
+
 Take every repository-specific fact (plan file, checks, hazards, machines, siblings, bot,
 skills command) from "Project specifics" in `AGENTS.md`. Steps the repository adds to its
 own Start run at their place below.
@@ -140,4 +148,4 @@ In a few lines, in this order:
 4. What is waiting on the owner.
 5. The next steps you recommend, most valuable first.
 
-Then stop and let the owner choose.
+Then stop and let the owner choose, unless "Carry on" above applies.

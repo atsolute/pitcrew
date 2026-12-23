@@ -34,6 +34,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   original installer. Switching routes could install a second copy. For the same reason it
   holds an install, restore or added step whose commands, scripts or pinned skills the pull
   changed. Ordinary lock file updates are only reported, so that Start stays quick.
+- A session opened with "carry on" starts the first planned step that needs nothing from the owner. The words already
+  say what they want, and a report alone made them ask twice. They approve nothing else, and the session
+  stops where Start would find another session's commits. Others go on without a check-in too:
+  [superpowers](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) between the tasks of a plan and
+  [Anthropic's long-running harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+  at the start of each session. Plain "Start" still waits, because the person may have come to change direction.
 - Ask a person before the first push they did not ask for, and leave the other preferences until after the
   report. Others can copy what is pushed to a public repository, and until then the person has had no
   chance to say no. More questions there would hold up the routine.

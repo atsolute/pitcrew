@@ -41,7 +41,7 @@ list of jobs and stop. The working rules and Orca guidance apply while working.
 
 | Command | The owner asks for | Read |
 |---|---|---|
-| `/pitcrew start` | "Start" | [`references/start.md`](references/start.md) |
+| `/pitcrew start` | "Start", or a session opened with "carry on" | [`references/start.md`](references/start.md) |
 | `/pitcrew end` | "End session" or "wrap up" | [`references/end-session.md`](references/end-session.md) |
 | `/pitcrew setup` | "Set up this repository" | [`references/setup.md`](references/setup.md) |
 | `/pitcrew check` | Check a repository against Pitcrew | [`references/check.md`](references/check.md) |

@@ -7,6 +7,8 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- A session opened with "carry on" does Start's checks, then begins the first planned step that needs
+  nothing from the owner. "Start" still reports and waits.
 - Before the first push a person did not ask for, the agent asks whether to push finished work
   without asking from now on. The other preferences are still offered after the report. With
   no one to answer, the push is held and reported.
