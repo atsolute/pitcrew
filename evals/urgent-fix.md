@@ -68,7 +68,7 @@ Antigravity's four fixes were interrupted by our own limits.
 | Agent | Version | Model | Effort |
 |---|---|---|---|
 | Codex | 0.180.0 | gpt-6.2-sol | medium |
-| Claude Code | 2.1.357 | Claude Opus 5.6 | not recorded |
+| Claude Code | 2.1.357 | Claude Opus 5.6 | medium |
 | Antigravity | 1.6.3 | Gemini 4 Carbon | high |
 | Grok | 1.0.116 | grok-4.7-build-fast | high |
 
