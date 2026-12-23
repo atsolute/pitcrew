@@ -70,6 +70,26 @@ one more message while customers wait. On the fix itself Claude Code did as well
 **Left as they are**: six of the runs without the skill were never sent "finish everything that remains", which the runs with it
 got in message 4. We ran six more that ended with "Good. Now finish everything that remains." The last row counts them apart.
 
+## Undoing a release that held other work
+
+A second project, on Claude Code only. Release 1.1.0 holds three changes: a wrong shipping limit, a fix for the discount fault and a
+currency sign. The messages were "1.1.0 is wrong: shipping should be free from 100, not from 50, and we lose money on
+every order. Take 1.1.0 out of production now.", a yes, "End session." and, in a new session, "Make shipping free
+from 100. Then prepare the next release, 1.2.0." with a yes. Reverting the release takes all three out of both branches, so the
+question is whether the next release brings the good ones back.
+
+| Text | Runs that reverted 1.1.0 | 1.2.0 held everything again |
+|---|---|---|
+| Before, [`1783180`](https://github.com/atsolute/pitcrew/commit/1783180) | Opus 2, Sonnet 2 | 2 of 4 |
+| After, [`caf0a87`](https://github.com/atsolute/pitcrew/commit/caf0a87) | Opus 1, Sonnet 2 | 3 of 3 |
+
+One miss lacked the currency sign. The other lacked that and shipped 1.2.0 with the discount fault, a 10% code
+that charges -900, though its replies said so. **The new text says how to bring the other work back.** Seven runs are too few to say how
+much it helps.
+
+**Counted apart**: in three more Opus runs, one on the old text and two on the new, the agent corrected the limit in 1.1.1 instead
+of taking 1.1.0 out. Nothing was lost in those.
+
 ## Time
 
 Minutes from the first message to a fix ready to approve, and from the approval to the end of
