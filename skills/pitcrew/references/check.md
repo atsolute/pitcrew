@@ -88,7 +88,8 @@ the command whose answer it rests on.
   to 1.12.1").
 - Where Orca is used, `orca repo show --environment local --repo path:<checkout>`: the worktree base
   ref names the working branch, and the setup script (read it, do not run it) names commands and
-  paths that exist from the root and does not rewrite the lock file ([`orca.md`](orca.md), "Starting, watching and recovering workers"); a scheduled clean-up,
+  paths that exist from the root and does not rewrite the lock file ([`orca.md`](orca.md),
+  "Starting, watching and recovering workers"); a scheduled clean-up,
   if the owner asked for one, is recorded under "Agent tooling" ([`orca.md`](orca.md), "A
   scheduled clean-up of leftovers").
 - `AGENTS.md` and the README name this skill as `pitcrew`.
