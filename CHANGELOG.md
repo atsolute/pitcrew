@@ -19,6 +19,7 @@ and use [Semantic Versioning](https://semver.org/).
 - The private name check no longer prints a private name it finds in a file name.
 - The quick check fails when the skill's version differs from the plugins', and CI compares
   every installed file with the skill, templates and scripts included.
+- The bug and proposal forms warn that issues are public and link to private security reports.
 
 ## [1.0.2] - 2026-12-22
 

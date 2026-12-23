@@ -3,6 +3,11 @@ description: Report unexpected behaviour.
 title: "[Bug]: "
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Leave out private names, paths, links, logs and secrets.
+        Report security problems [privately](https://github.com/atsolute/pitcrew/security/advisories/new).
   - type: textarea
     attributes:
       label: What happened
