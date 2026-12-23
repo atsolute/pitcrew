@@ -11,7 +11,8 @@ and use [Semantic Versioning](https://semver.org/).
   without asking from now on. The other preferences are still offered after the report. With
   no one to answer, the push is held and reported.
 - [How Pitcrew is tested](evals/README.md) shows what each test found, including misses, how to
-  repeat it and how contributors can add results or report everyday use.
+  repeat it and how contributors can add results or report everyday use. The smaller tests now
+  include Claude Code on Opus, Sonnet and Haiku.
 
 ### Fixed
 
@@ -27,7 +28,8 @@ and use [Semantic Versioning](https://semver.org/).
   every installed file with the skill, templates and scripts included.
 - The bug and proposal forms warn that issues are public and link to private security reports.
 - A repository's rules no longer override what a person wants to be asked about first, such as a
-  release. The skill, the preferences template and the README now all say so.
+  release. The skill, the preferences template and the README now all say so. Preferences saved
+  earlier work with it. Say "redo my pitcrew preferences" to refresh their opening lines.
 - Start holds and reports an install, restore or added step when the commits it pulled changed
   what that step runs or the pinned skills.
 - Urgent fixes: plan and memory updates stay on the working branch, an order such as "just push
