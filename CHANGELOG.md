@@ -26,8 +26,8 @@ and use [Semantic Versioning](https://semver.org/).
 - The quick check fails when the skill's version differs from the plugins', and CI compares
   every installed file with the skill, templates and scripts included.
 - The bug and proposal forms warn that issues are public and link to private security reports.
-- The preferences template says that what a person wants to be asked about is still asked where a
-  repository's rules win.
+- A repository's rules no longer override what a person wants to be asked about first, such as a
+  release. The skill, the preferences template and the README now all say so.
 - Start holds and reports an install, restore or added step when the commits it pulled changed
   what that step runs or the pinned skills.
 - Urgent fixes: plan and memory updates stay on the working branch, an order such as "just push

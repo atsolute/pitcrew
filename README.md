@@ -149,7 +149,7 @@ Plain words work for every job. In Codex, replace `/pitcrew` with `$pitcrew`.
 
 Three layers tell the agent how to work. **The skill** supplies defaults.
 **Your preferences** override them across projects. **The repository's `AGENTS.md`**
-wins inside that repository.
+wins inside that repository, but whatever you want to be asked about first is still asked.
 
 The handoff travels with the code. In this repository, open [AGENTS.md](AGENTS.md),
 [PLAN.md](PLAN.md) and [MEMORY.md](MEMORY.md) to see what the next agent will read.

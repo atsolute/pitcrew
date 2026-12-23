@@ -37,6 +37,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Ask a person before the first push they did not ask for, and leave the other preferences until after the
   report. Others can copy what is pushed to a public repository, and until then the person has had no
   chance to say no. More questions there would hold up the routine.
+- A repository's `AGENTS.md` wins over a person's preferences, except for what the person wants to be
+  asked about first. The exception can only add a question, never a permission, so it costs a
+  repository little. Other tools protect a person's safeguards too. In
+  [Claude Code](https://code.claude.com/docs/en/permissions#settings-precedence) a project cannot allow
+  what a person's settings deny, and [Git](https://git-scm.com/docs/git-config#_protected_configuration) ignores a
+  repository's own value for settings such as `safe.directory`.
 - Agents install or update a skill only when the owner asks for that skill. A
   third-party skill such as `archify` stays optional.
 

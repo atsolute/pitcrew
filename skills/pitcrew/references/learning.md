@@ -23,8 +23,9 @@ reporting for `atsolute/pitcrew`, never an issue.
 | **A person** | One person's habits and preferences, in every repository they work on | Their own user-level instructions (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, …), never this repository |
 | **A repository** | That project's facts, and its exceptions to the shared defaults | Its `AGENTS.md`, "Project specifics" (including "Defaults turned off") |
 
-**Precedence:** inside a repository, its `AGENTS.md` wins; a person's own instructions apply
-where the repository says nothing; the skill's defaults apply where neither does.
+**Precedence:** inside a repository, its `AGENTS.md` wins, but whatever the person wants to be
+asked about first is still asked; a person's own instructions apply where the repository says
+nothing; the skill's defaults apply where neither does.
 
 ## Sort the lesson first
 

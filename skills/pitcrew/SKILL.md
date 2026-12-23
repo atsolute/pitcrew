@@ -100,10 +100,10 @@ down, wherever the session started. Defer GitHub-only steps for other hosts. Wha
 
 **Precedence.** Three layers: this skill (the shared method), a person's own user-level
 instructions (their habits, in every repository), and the repository's `AGENTS.md` (its
-facts and exceptions). Inside a repository its `AGENTS.md` wins; a person's instructions
-apply where it says nothing; the skill's defaults apply where neither does. Steps a
-repository adds to Start or End session run in addition to the skill's routine, in their
-place in it, not as a second routine.
+facts and exceptions). Inside a repository its `AGENTS.md` wins, but whatever the person wants
+to be asked about first is still asked; a person's instructions apply where it says nothing;
+the skill's defaults apply where neither does. Steps a repository adds to Start or End
+session run in addition to the skill's routine, in their place in it, not as a second routine.
 
 **Asking for a routine authorises its named steps**, including asking the bot, opening
 a sibling issue, closing settled issues and deleting this session's recorded scratch work.

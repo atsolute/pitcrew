@@ -5,7 +5,7 @@ installs it may want some of them differently, in every repository they work on.
 time the skill is used by a person on a machine, ask them, and write their answers as their
 **personal layer**: user-level instructions that their agents read everywhere
 ([`learning.md`](learning.md), "Three layers"). A repository's `AGENTS.md` still wins inside
-that repository.
+that repository, but whatever they want to be asked about first is still asked.
 
 ## When
 
