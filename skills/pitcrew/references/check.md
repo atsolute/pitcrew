@@ -72,7 +72,7 @@ the command whose answer it rests on.
   owner). On another host, these checks are "not applicable" unless
   "Project specifics" names an equivalent.
 - GitHub's security alerts are on, at least Dependabot alerts (free on private repositories;
-  `gh api graphql -f query='{repository(owner:"<o>",name:"<r>"){hasVulnerabilityAlertsEnabled}}'`;
+  `gh api graphql -f o=<o> -f r=<r> -f query='query($o:String!,$r:String!){repository(owner:$o,name:$r){hasVulnerabilityAlertsEnabled}}'`;
   the REST address `vulnerability-alerts` can answer 404 without admin access even when they
   are on). A bot or automation that watches for alerts has nothing to watch otherwise. An absence of alerts proves little:
   GitHub's GraphQL `dependenciesCount` can read 0 even for public repositories with full
