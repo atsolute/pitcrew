@@ -38,8 +38,8 @@ commit [`634d121`](https://github.com/atsolute/pitcrew/commit/634d121), copied b
 - Every fix and every undo carried plan or memory edits into the release. The old text
   asked for them, so this was our fault, not the agents'.
 - Codex took "just push it" as approval without having shown the commit.
-- Grok published the undo without asking, and in neither project said that the first fault
-  would return.
+- Grok published the undo without asking in project 1. In neither project did it say that the first
+  fault would return.
 
 **An undo rarely added a test for the members' discount.** 4 of 8 did on the old text and 2 of 6 on
 the new. The rest put back the tests from before the fix, which is all the text asks of an undo.

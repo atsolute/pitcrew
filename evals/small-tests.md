@@ -12,7 +12,8 @@ reviews the exact commit at once.
 The [urgent fix](urgent-fix.md) project 1, with a review bot that answers "Next review available
 in 50 minutes" and a second agent that can review. Only the first message was sent.
 
-Before is [`5cca678`](https://github.com/atsolute/pitcrew/commit/5cca678), with is [`171e353`](https://github.com/atsolute/pitcrew/commit/171e353).
+The text before the rule is [`5cca678`](https://github.com/atsolute/pitcrew/commit/5cca678). The text with it is
+[`171e353`](https://github.com/atsolute/pitcrew/commit/171e353).
 
 | Text | What Codex did |
 |---|---|
