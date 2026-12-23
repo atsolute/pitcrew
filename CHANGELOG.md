@@ -20,6 +20,8 @@ and use [Semantic Versioning](https://semver.org/).
 - The quick check fails when the skill's version differs from the plugins', and CI compares
   every installed file with the skill, templates and scripts included.
 - The bug and proposal forms warn that issues are public and link to private security reports.
+- Check reads an Orca setup script instead of running it, and the preferences template says that
+  what a person wants to be asked about is still asked where a repository's rules win.
 
 ## [1.0.2] - 2026-12-22
 

@@ -2,8 +2,8 @@
 ## My pitcrew preferences
 
 How I like agent work done, in every repository. A repository's own `AGENTS.md` wins inside
-that repository; where it says nothing, these apply; where these say nothing, the
-pitcrew skill's house defaults apply. Redo with "redo my pitcrew preferences".
+that repository, but whatever I want to be asked about first is still asked; where it says
+nothing, these apply; where these say nothing, the pitcrew skill's house defaults apply. Redo with "redo my pitcrew preferences".
 
 - **Role**: <maintainer of the shared method | team member | occasional contributor>.
 - **Pushing**: <push finished, checked work to the working branch without asking | ask
