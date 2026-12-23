@@ -56,8 +56,9 @@ list of jobs and stop. The working rules and Orca guidance apply while working.
 **First use.** Skip onboarding for dispatched workers. An explicit preferences request
 always shows the current answers and asks what to change. For other jobs, check the person's user-level instructions for the
 marker `<!-- pitcrew preferences: v1, … -->`. If it is missing, offer the onboarding
-in [`references/onboarding.md`](references/onboarding.md): after the report for Start, End
-session and Check, before the work for anything else.
+in [`references/onboarding.md`](references/onboarding.md): before the first change for
+setup or a request about the method, and after the work or report for anything else. The one
+question that comes earlier is whether to push without asking ([`working-rules.md`](references/working-rules.md), "Commits").
 
 ## What the skill reads from a repository
 
@@ -106,7 +107,8 @@ place in it, not as a second routine.
 
 **Asking for a routine authorises its named steps**, including asking the bot, opening
 a sibling issue, closing settled issues and deleting this session's recorded scratch work.
-A step the repository or the person says to ask about first is still asked. Any other
+A step the repository or the person says to ask about first is still asked, and so is
+whether to push without asking, until the person has answered. Any other
 action on the ask-first list is prepared and listed, not done.
 
 ## House defaults
@@ -116,7 +118,8 @@ say otherwise. These are the maintainer's choices for the shared method. Changin
 is a rule change ([`references/learning.md`](references/learning.md)).
 
 1. **Finished, checked work is committed and pushed to the working branch without being
-   asked**, so nothing exists only on one machine. Half-done work goes on a branch named
+   asked**, once the person has agreed to that, so nothing exists
+   only on one machine. Half-done work goes on a branch named
    for it with "unfinished" in the commit subject, or stays uncommitted and is reported.
 2. **The release branch changes only when the owner asks**, through the release process in
    "Project specifics".

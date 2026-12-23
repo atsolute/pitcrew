@@ -54,7 +54,9 @@ checks and any chat the owner still needs to close in Orca.
   answer of private, treat it as public: Git history keeps what a later edit removes.
   In a public one, hold a push whose commits hold anything private listed in step 5.
 - Commit finished, checked work and push to the working branch per
-  [Commits](working-rules.md#commits), including ask-before-push preferences. **Before every push,
+  [Commits](working-rules.md#commits), including ask-before-push preferences. If
+  the question there about pushing without asking is still open, commit here and in step 5, push
+  nothing and ask it in step 6. **Before every push,
   including step 5**, check outgoing history as described there. Hold the push and name
   any commit this session neither made nor brought in after checking it. With no remote,
   report the push pending and wait for the owner before creating one ([`setup.md`](setup.md), section 1).
@@ -99,5 +101,9 @@ checks and any chat the owner still needs to close in Orca.
 
 ## 6. Report
 
-What was done; the commits pushed, with their hashes; which workers ran and what each did;
+What was done; the commits pushed or held, with their hashes; which workers ran and what each did;
 what is left and where it is written down; and anything that could not be cleaned up.
+
+**If the pushes wait for that question**, saying so is not enough: end the report with
+the question itself ([Commits](working-rules.md#commits)). Offer the other preferences once it
+is answered.

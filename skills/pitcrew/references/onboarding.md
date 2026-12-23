@@ -13,7 +13,7 @@ that repository.
 always show the current answers and ask what to change. The marker stops only the
 automatic offer.
 
-For other jobs, check for this line at the start:
+For other jobs, first check whether the file has this line anywhere:
 
 ```
 <!-- pitcrew preferences: v1, <date> -->
@@ -23,20 +23,28 @@ Read only the user-level instructions file of the agent in use ("Where the answe
 below). Never search folders for the marker. If it is missing:
 
 - for **Start**, **End session** and **Check**: run the routine first, then offer onboarding in one line
-  after the report (a routine must not wait on questions);
+  after the report. Only the question before a first push can come earlier;
 - for **set-up** or a request about the method: offer it before the first change (reading
-  the repository may come first).
+  the repository may come first);
+- for any other work: do the work first, then offer it.
 
 The offer: "First time with pitcrew on this machine. Set your preferences now (a few
 short questions), keep all the defaults, or later?" On "keep the defaults", write the layer
-with every default kept, so the question is not asked again. On "later", ask again next time.
+with every default kept except answers already given or recorded, so the question is not asked again. On "later", ask again next time.
 With no one to answer (a session run without a person), write nothing and offer again next
 time: keeping the defaults is the person's answer, never assumed.
+
+**The first push** has a question of its own, asked before it ([`working-rules.md`](working-rules.md),
+"Commits"), because others can see and copy what is pushed to a public repository. An answer for one push
+only is not recorded, so the question comes again. Record the answer in the
+same files as a section with only the **Pushing** line, between
+`<!-- pitcrew preferences: pushing only, <date> -->` and `<!-- /pitcrew preferences -->`. This marker
+stops only that question. Still offer the rest, then replace the section with the full one.
 
 ## The questions
 
 One at a time, each with its default as the recommended answer and a line on why it is the
-default. Skip any question whose answer the person has already given in this conversation.
+default. Skip any question whose answer the person has already given, in this conversation or as a recorded pushing answer.
 
 1. **Their role in this work**: the maintainer of the shared method; a team member; an
    occasional contributor (default). Only the maintainer decides rule changes.

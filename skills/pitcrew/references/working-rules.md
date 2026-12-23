@@ -127,6 +127,18 @@ When the owner steps away and says to carry on:
   session's commit is not enough.
   Push only the checked commit to the named branch
   (`git push origin <sha>:refs/heads/<destination>`). Verify its full id on the remote.
+- **Push without being told only for a person who has agreed to it.** Until their user-level
+  instructions hold a pitcrew preferences marker or a pushing answer, hold the push of any
+  branch and ask, even if they told you to push before. Saying that the push is pending is not
+  enough. End the message with this question, and no other: "Pitcrew pushes finished, checked
+  work to `<branch>` without asking. Is that fine from now on, or should I ask each time?"
+  Then wait, record the answer ([`onboarding.md`](onboarding.md), "The first push") and push or
+  ask as it says. If they answer only for this push, do that and record nothing.
+  - Being told to push, release or fix production covers the pushes that takes, without the
+    question. Being asked for another routine does not.
+  - At End session, finish everything except the pushes first and ask in the report.
+  - With no one to answer, keep the commits, hold the push and report it.
+  - Settle the question before a worker's brief lets it push. Workers follow their brief.
 - **To push checked commits while others still wait for a check**, start from a clean working
   tree (a backup branch saves commits, not uncommitted edits), save the branch under a backup
   name, put the checked commits first (reset and cherry-pick), and confirm that the reordered

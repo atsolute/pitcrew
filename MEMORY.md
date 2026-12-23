@@ -34,6 +34,9 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   original installer. Switching routes could install a second copy. For the same reason it
   holds an install, restore or added step whose commands, scripts or pinned skills the pull
   changed. Ordinary lock file updates are only reported, so that Start stays quick.
+- Ask a person before the first push they did not ask for, and leave the other preferences until after the
+  report. Others can copy what is pushed to a public repository, and until then the person has had no
+  chance to say no. More questions there would hold up the routine.
 - Agents install or update a skill only when the owner asks for that skill. A
   third-party skill such as `archify` stays optional.
 

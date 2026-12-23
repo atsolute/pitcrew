@@ -5,6 +5,12 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Before the first push a person did not ask for, the agent asks whether to push finished work
+  without asking from now on. The other preferences are still offered after the report. With
+  no one to answer, the push is held and reported.
+
 ### Fixed
 
 - Toolbox: a clean audit does not prove a skill is safe. Confirm its source and read its
