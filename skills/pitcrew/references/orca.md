@@ -10,7 +10,7 @@ used.
 matches the installed version. This file adds the method's own rules, what that guide leaves
 out and [known Orca problems](#known-orca-problems).
 
-**Checked through Orca 1.4.318** (guide, help, docs and source). If `orca --version` differs,
+**Checked through Orca 1.4.320** (guide, help, docs and source). If `orca --version` differs,
 details here may not fit. Where the two differ on how a command behaves, the installed guide
 and help win. Our rules on worker agents, owner decisions, checking claims and cleanup hold
 on every version.
@@ -256,14 +256,17 @@ ends miss.
 - Finish or release child workers, and bring in their work, before removing a parent
   workspace: deleting the parent in Orca's app can delete its children too.
 - An abandoned worker's chat may not close from the command line: name it for the owner.
-- **`retained`** (exit 0, like `released`) has several reasons, and calling
-  `worker-release` again closes none of them:
+- **`retained`** (exit 0, like `released`) has several reasons. Calling
+  `worker-release` again clears only the two kept-open ones:
   - `ownership_transferred`: a later dispatch to the same worker took over its terminal.
     Release that later dispatch once it has finished; if the first still shows `retained`
     and its terminal and worktree are gone (check both), there is nothing more to close.
+  - `user_requested` (kept open with `worker-keep-open` or `--keep-open`): release it once no
+    one will use its chat.
+  - `user_kept` (a person chose Keep open in the app): leave it. Once its worktree is deleted and
+    its process has exited, `worker-release` clears it (Orca 1.4.320 or newer).
   - Any other reason, such as `external_terminal` (started on a terminal Orca did not
-    create), `user_takeover`, `user_requested` or `user_kept` (a person took it over or
-    chose to keep it), `identity_unproven` (Orca cannot prove whose process it is) or `no_owned_resource` (made
+    create), `user_takeover` (a person took it over), `identity_unproven` (Orca cannot prove whose process it is) or `no_owned_resource` (made
     with `orchestration dispatch`): leave it, check whether anything still runs in its
     worktree, and name it with its reason.
 
@@ -364,6 +367,7 @@ and the fix is checked, remove its row and any step above that repeats the worka
 |---|---|---|
 | Antigravity stops for approval on a multi-line `worker_done` or one with `--body-file` | One-line `--body`, with `--report-path` for a longer report | stablyai/orca#76383, stablyai/orca#73516 |
 | Antigravity, or Codex in a terminal, is reported as stopped while its own script runs | Have it wait for the script before ending its turn | stablyai/orca#52826 |
+| A worker waiting on its own question can be reported as stopped, and `reply` may not wake it | Look for its open question first. Answer with `reply`, then `send` if it stays idle | stablyai/orca#77325 |
 | `--effort xhigh` is refused for Antigravity | Use `high` or lower, and no model id ending in a different level | stablyai/orca#45701 |
 | Codex's automatic review can refuse to start a server | The coordinator starts it | Seen on 1.4.316 |
 | A message to a busy worker can become a second dispatch and report | Put the work in the first task where you can; for a worker on this machine `--delivery immediate` refuses instead. Release both | stablyai/orca#54979, reported on 1.4.286 |

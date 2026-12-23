@@ -13,6 +13,9 @@ and use [Semantic Versioning](https://semver.org/).
   scripts before installing.
 - This repository's private name check also reads commits not yet pushed (message, author
   details, filenames and contents) and staged text.
+- Orca guidance, checked through Orca 1.4.320: `worker-release` clears a worker kept open from
+  the command line, or one a person kept open once its worktree and process are gone, and a
+  worker waiting on its own question can be reported as stopped.
 
 ## [1.0.2] - 2026-12-22
 
