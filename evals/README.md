@@ -23,7 +23,8 @@ with its own model, effort and permissions.
 "Before" is the text just before the change. "After" is on `dev` and not yet in a release, except the
 setup script check, which is in `v1.0.3`.
 
-Tests from before `v1.0.0` are not reported, because their logs were not kept and nobody could check them.
+Tests from before `v1.0.0` are not reported, because most of their logs were not kept, so nobody could
+check the counts.
 The logs of the tests here hold names and private paths, so the maintainer keeps them.
 
 ## Not tested yet
