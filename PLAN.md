@@ -7,12 +7,12 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 Written 2026-12-23.
 
 1. **First: finish the urgent fix test.** `v1.0.3` took the route in this repository from
-   branch to merge back. On a made-up project, Codex and Claude passed every step with the
-   corrected [release.md](skills/pitcrew/references/release.md) on `dev`.
-   - Finish the Antigravity runs, and run Grok on the corrected text. Use the same messages
-     and pass rules for each.
-   - Publish the results in `evals/` as evidence about the skill by version, not a ranking of
-     agents. Show the maintainer the page before pushing it.
+   branch to merge back. On a made-up project, Codex, Claude Code and Antigravity passed all six
+   things we checked with the corrected [release.md](skills/pitcrew/references/release.md) on `dev`.
+   - Run Grok on the corrected text with the same messages and pass rules, and add its results.
+   - The results of all tests so far are written up on a local branch, `test-pages`. Publish it only
+     after the maintainer has read the pages and said yes. If the branch is not on this computer,
+     ask the maintainer before writing the pages again.
    - Repeat the test when the urgent fix steps, the release workflow or the GitHub rules
      change, not on a schedule. After a real urgent fix, note what went wrong.
 2. Check new issues and Discussions. Reproduce reported problems and sort
@@ -44,8 +44,8 @@ Written 2026-12-23.
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
 6. Codex 0.180.0 also deprecates the `-c model_reasoning_effort` in
-   [orca.md](skills/pitcrew/references/orca.md). Confirm that Orca accepts `--effort` there
-   before changing it.
+   [orca.md](skills/pitcrew/references/orca.md). Codex now lists `--effort` in its help. Confirm
+   that an Orca automation accepts it there before changing it.
 7. Review the maintainer's preferences for this repository with them.
 
 ## Reviews
