@@ -125,7 +125,7 @@ Write the specification to a file (`--spec-file`), and in it:
 ## Starting, watching and recovering workers
 
 ```
-orca orchestration worker-start --environment local --spec-file <file> --agent <codex|grok|antigravity> --model <id> --effort <level> --worktree new-child --base-branch origin/<working> --name <short-name> --task-title "<title>" --setup skip
+orca orchestration worker-start --environment local --spec-file <file> --agent <codex|grok|antigravity> --model <id> --effort <level> --worktree new-child --base-branch origin/<working> --name <short-name> --task-title '<title>' --setup skip
 ```
 
 - With `--repo` for another repository, include it in the worker's name. Orca lists
@@ -304,8 +304,8 @@ caught by a scheduled Orca automation in the repository's checkout, set up when 
 - **Report only**: anything those checks cannot settle, including settings backups and
   unknown untracked or ignored files. Never print secret values or delete tracked files
   from a checkout that will stay in place.
-- **Never touch**: the live settings file, local databases, installed skills and the
-  repository's own list in "Project specifics".
+- **Never touch**: the live settings file, local databases, installed skills and whatever the
+  owner names.
 - **Schedule it to the repository**: weekly for an active one, monthly for a quiet one; just
   after the repository's other weekly job, so the owner reads the reports together; at a time
   the machine is usually awake, with a missed-run grace window (three days) so a sleeping
@@ -314,10 +314,10 @@ caught by a scheduled Orca automation in the repository's checkout, set up when 
   --provider <agent> --workspace path:<checkout> --trigger "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=30"
   --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
   `--model` and `--effort` directly. For a plain automation with fresh runs pass
-  them through `--extra-agent-args`, in the agent's own flags: `"--model <id> --effort <level>"`
-  for Grok and Antigravity, `"--model <id> -c model_reasoning_effort=<level>"` for Codex.
-- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
-  what it reports. Start's look at skipped scheduled runs covers it.
+  them through, in the agent's own flags: `--extra-agent-args="--model <id> --effort <level>"`
+  for Grok and Antigravity, `--extra-agent-args="--model <id> -c model_reasoning_effort=<level>"` for Codex.
+- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes,
+  what it reports and what it must never touch. Start's look at skipped scheduled runs covers it.
 
 ## The Orca bot
 
@@ -332,7 +332,7 @@ one machine (it does not travel with git). If "Project specifics" names one:
 - **Nothing wakes the coordinator when it posts** a review on a pull request (it is not a
   worker of this session). Watch the pull request in the background until the bot's finished
   review appears, as a review or as a comment with its findings
-  (`gh pr view <n> --json reviews,comments`, once a minute, with an upper limit), rather than
+  (`gh pr view <n> -R <owner>/<repo> --json reviews,comments`, once a minute, with an upper limit), rather than
   polling by hand. A status comment is not it: the bot may post "Working…" first.
 - Keep `AGENTS.md` current if a review should check something: the bot reviews against it.
 - **Reach it by its permanent id** in documents and routines (`orca bot list` shows it, as

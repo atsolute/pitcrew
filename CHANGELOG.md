@@ -46,6 +46,14 @@ and use [Semantic Versioning](https://semver.org/).
   the work is pushed, and a failing check no longer stops the push of its own fix.
 - A release pull request in a public repository leaves out private details, and the toolbox installs Pitcrew
   only for agents without a copy.
+- GitHub commands name the repository, because in a fork's checkout they otherwise act on the parent project.
+  Titles go in single quotes so that a shell cannot run part of them, and in PowerShell the push names its commit in full.
+- The script that restores a project's skills works inside the project instead of the shared temporary folder, keeps the
+  skills it could restore when one is gone, and names linked skills the lock file no longer lists. Copy it again to get this.
+- The toolbox says how to notice that an install stopped at a question. Weekly Orca jobs pass the model and effort in a
+  form Orca accepts.
+- Start looks for sibling answers from the day before the last session, because GitHub counts days in UTC. The preferences
+  are found in `$CLAUDE_CONFIG_DIR`, and a missing marker is confirmed in the file itself, because Claude Code hides it.
 - Start reads what a colleague pushed before it takes it in. If that changes or adds something a Git hook, an install,
   a restore or an added step runs, it says so and waits for a yes. Before, a changed hook ran
   during the pull itself.

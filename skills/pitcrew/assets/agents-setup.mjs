@@ -6,7 +6,6 @@
 // in the project. Use Node 22.20 or newer and pin the same CLI version below.
 import { execSync } from "node:child_process";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,7 +14,12 @@ import { fileURLToPath } from "node:url";
 const FROM_CLAUDE_PLUGIN = new Set([]);
 
 const root = fs.realpathSync.native(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
-const lock = JSON.parse(fs.readFileSync(path.join(root, "skills-lock.json"), "utf8"));
+const lockFile = path.join(root, "skills-lock.json");
+if (!fs.existsSync(lockFile)) {
+  console.log("No skills-lock.json, so there are no skills to restore.");
+  process.exit();
+}
+const lock = JSON.parse(fs.readFileSync(lockFile, "utf8"));
 const names = Object.keys(lock.skills);
 const shared = path.join(root, ".agents/skills");
 const claude = path.join(root, ".claude/skills");
@@ -52,11 +56,16 @@ if ((lock.version ?? 1) < 2) {
     process.exitCode = 1;
   }
   if (fetch.length) {
-    const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "agents-setup-"));
+    // In the project, not the temp folder: npx runs programs from any node_modules above it.
+    const scratch = fs.mkdtempSync(path.join(root, ".agents-setup-"));
     try {
       const part = { ...lock, skills: Object.fromEntries(fetch.map((name) => [name, lock.skills[name]])) };
       fs.writeFileSync(path.join(scratch, "skills-lock.json"), JSON.stringify(part, null, 2));
-      execSync("npx --yes skills@1.12.1 install --frozen-lockfile -a codex", { cwd: scratch, stdio: "inherit" });
+      try {
+        execSync("npx --yes skills@1.12.1 install --frozen-lockfile -a codex", { cwd: scratch, stdio: "inherit" });
+      } catch {
+        process.exitCode = 1; // One skill gone upstream fails the command. Keep the others, and name it below.
+      }
       checkDestinations();
       fs.mkdirSync(shared, { recursive: true });
       for (const name of fetch) {
@@ -92,7 +101,11 @@ for (const name of names) {
   fs.symlinkSync(from, to, "junction");
   linked++;
 }
-console.log(`${names.length - lost.length} of ${names.length} skills in .agents/skills; ${linked} newly linked into .claude/skills.`);
+// Links made here for a skill the lock no longer names. A project's own skills have no link or a relative one.
+const dropped = fs.readdirSync(claude, { withFileTypes: true }).filter((e) => e.isSymbolicLink() && !names.includes(e.name) &&
+    !path.relative(path.join(shared, e.name), fs.readlinkSync(path.join(claude, e.name)))).map((e) => e.name);
+if (dropped.length) console.log(`Linked into .claude/skills but not in skills-lock.json: ${dropped.join(", ")}. Check whether the lock dropped it before removing anything.`);
+console.log(`${names.length - lost.length} of ${names.length} skills in .agents/skills (${names.length - missing.length} already there, not compared with the lock); ${linked} newly linked into .claude/skills.`);
 if (lost.length) {
   const why = (lock.version ?? 1) < 2
     ? "The lock is version 1: move it first."

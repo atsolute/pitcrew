@@ -30,7 +30,7 @@ for a release starts the review. The merge needs separate approval.
    including the first push of a hotfix. Verify the remote head matches.
    **Open a pull request** with the list above, in a public repository without the private
    details in [End session](end-session.md), step 5. Name both branches explicitly:
-   `gh pr create --base <release> --head <head> --title "<title>" --body-file <file>`
+   `gh pr create -R <owner>/<repo> --base <release> --head <head> --title '<title>' --body-file <file>`
    (without a terminal it fails if the title or body is missing). Keep GitHub's
    "Automatically delete head branches" off or a merge can delete the working branch.
 4. **The reviewer's findings are checked** against the code before anything is changed for
@@ -38,7 +38,7 @@ for a release starts the review. The merge needs separate approval.
    An incomplete automatic review is no review. Report it and offer a read-only
    worker. If an expected Copilot review and its
    request are both absent from the timeline well past the usual delay, request it
-   once (`gh pr edit <n> --add-reviewer "@copilot"`). If still absent, report the gap
+   once (`gh pr edit <n> -R <owner>/<repo> --add-reviewer "@copilot"`). If still absent, report the gap
    and any error without guessing why. Let the owner choose another review.
    For a last look, try a different agent without the earlier reports. When rounds
    find only smaller points, let the owner choose to stop.
@@ -55,7 +55,7 @@ for a release starts the review. The merge needs separate approval.
    Just before merging, verify the repository, release branch, head branch and approved
    id on the host. Stop on a mismatch. Read the host's merge status and every open
    review thread. Pass the owner's approved full id to the merge command:
-   `gh pr merge <n> --merge --match-head-commit <approved full head id>`.
+   `gh pr merge <n> -R <owner>/<repo> --merge --match-head-commit <approved full head id>`.
    Afterwards, read the pull request back: merged, into the intended branch, with its merge
    commit recorded. If the merge is only queued or not confirmed, stop here and report it as
    pending; steps 6 to 8 wait until it is confirmed.

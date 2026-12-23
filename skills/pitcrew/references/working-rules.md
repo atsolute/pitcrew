@@ -100,7 +100,8 @@ When the owner steps away and says to carry on:
 - **The subject says what the project now does**, in the imperative ("Keep calendar cards
   inside their day"), not "fix bug" or "updates". The body says why, when that is not
   obvious, and what was checked.
-- **Write the message to a file and commit with `git commit -F <file>`**, with a blank line
+- **Write the message to a file and commit with `git commit -F <file>`**, in UTF-8 without a
+  byte-order mark (Windows PowerShell 5.1's `-Encoding utf8` adds one), with a blank line
   after the subject; check `git log -1 --format=%s` before pushing. Inline multi-line
   messages break across shells.
 - **Attribution lines in commits and pull requests** follow the repository's choice,
@@ -117,7 +118,7 @@ When the owner steps away and says to carry on:
   asked. If the person chose to ask before each push, list the commits and ask, even
   during End session or a release. Before each branch push, verify the remote destination
   and fetch its tip. For a new working or hotfix branch, confirm the destination is absent
-  and use the latest verified remote release tip instead. Ask before creating the remote
+  and use the latest verified remote release tip instead (on an empty remote, review every commit). Ask before creating the remote
   working branch ([Set up, section 4](setup.md)).
   Read `git log <verified-tip>..<local-commit-id>` for the exact commit to push.
   Review and check every outgoing commit, for private details too
@@ -126,7 +127,8 @@ When the owner steps away and says to carry on:
   commit or deliberately brought it in after checking it. Identifying another
   session's commit is not enough.
   Push only the checked commit to the named branch
-  (`git push origin <sha>:refs/heads/<destination>`). Verify its full id on the remote.
+  (`git push origin <sha>:refs/heads/<destination>`). Verify its full id on the remote. In
+  PowerShell write the id out: an unquoted `$sha:dev` turns into nothing, and Git pushes the whole branch.
 - **Push without being told only for a person who has agreed to it.** Until their user-level
   instructions hold a pitcrew preferences marker or a pushing answer, hold the push of any
   branch and ask, even if they told you to push before. Saying that the push is pending is not
@@ -145,7 +147,7 @@ When the owner steps away and says to carry on:
   branch has no diff against the backup. Then run the checks on the last checked commit
   itself, checked out on its own: a checked commit can depend on an unchecked one that came
   before it, and equal tips do not show that. Push only that commit
-  (`git push origin <sha>:<working>`), and only if its checks pass. Only unpushed commits are
+  (`git push origin <sha>:refs/heads/<working>`), and only if its checks pass. Only unpushed commits are
   reordered.
 - **After a push, watch its checks on the host in the background** and carry on with
   work that does not depend on them. Report the result when it arrives. A red check
@@ -332,7 +334,8 @@ goes as a GitHub issue on it:
 - **Before filing, search the sibling's issues** by subject, then add to an open one only if
   it tracks the same defect or the same request (two problems with one feature can need two
   issues); a closed issue for the same defect may mean it came back, so say so.
-- Write the body to a file: `gh issue create -R <sibling> --title "…" --body-file <file>`.
+- Write the body to a file: `gh issue create -R <sibling> --title '…' --body-file <file>`.
+  Keep the title in single quotes, with no apostrophe in it: outside them a shell can run what stands in backticks.
 - **If `gh` reports an error, list the sibling's latest issues before retrying**: GitHub can
   answer an error and still create the issue.
 - Incoming issues (`From <sibling>: …`): when what it asks is settled in full and pushed, comment

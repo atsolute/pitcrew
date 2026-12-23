@@ -126,7 +126,7 @@ Even with write access, never change Pitcrew or push to it from another reposito
 3. **Show the owner the full title, body and public address. Wait for a yes.** With no
    answer leave it unposted. If the text changes, show it again for approval.
 4. Post the approved issue. If the form is unavailable, use the same fields in a file
-   and `gh issue create -R atsolute/pitcrew --title "<approved title>" --body-file <file>`.
+   and `gh issue create -R atsolute/pitcrew --title '<approved title>' --body-file <file>`.
    Report the issue link.
 
 ## In Pitcrew's own repository

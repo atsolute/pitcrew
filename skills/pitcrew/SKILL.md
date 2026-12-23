@@ -54,8 +54,8 @@ list of jobs and stop. The working rules and Orca guidance apply while working.
 | `/pitcrew toolbox` | Which skills, tools and settings to have on every machine | [`references/toolbox.md`](references/toolbox.md) |
 
 **First use.** Skip onboarding for dispatched workers. An explicit preferences request
-always shows the current answers and asks what to change. For other jobs, check the person's user-level instructions for the
-marker `<!-- pitcrew preferences: v1, … -->`. If it is missing, offer the onboarding
+always shows the current answers and asks what to change. For other jobs, open the person's user-level instructions file and look for the
+marker `<!-- pitcrew preferences: v1, … -->` (Claude Code leaves comments out of the copy it loads). If it is missing, offer the onboarding
 in [`references/onboarding.md`](references/onboarding.md): before the first change for
 setup or a request about the method, and after the work or report for anything else. The one
 question that comes earlier is whether to push without asking ([`working-rules.md`](references/working-rules.md), "Commits").

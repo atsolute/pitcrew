@@ -25,7 +25,7 @@ Read what is there: the README, any existing agent documents, the build files
 (`package.json`, `Makefile`, `pyproject.toml`, `Cargo.toml`, …), CI workflows, branches,
 commits, remotes and neighbouring folders. **With no commit or no remote, do local setup
 only.** Defer host queries, creating or attaching a remote, remote branches, protection
-and pushes. Otherwise on GitHub check the default branch (`gh repo view --json defaultBranchRef`)
+and pushes. Otherwise on GitHub check the default branch (`gh repo view <owner>/<repo> --json defaultBranchRef`)
 and open issues. Before editing, select the working branch as in section 4 and re-read
 its instructions and build files. Before its first commit, check which identity
 git will use there ([`machine.md`](machine.md), step 2): with no remote, a rule that picks
@@ -174,7 +174,7 @@ settings"). The shared Claude settings cover attribution only.
     and section 5.
 - Once the working branch exists on GitHub, follow [`check.md`](check.md), "Settings
   and protection" for default branch exceptions. Ask before changing the default
-  (`gh repo edit --default-branch <working>`).
+  (`gh repo edit <owner>/<repo> --default-branch <working>`).
 - **Where the release branch is the default and the owner wants it**, the local working
   branch may track it, so `git status` and Orca show what waits for release, while pushes
   still go to the working branch: `git branch --set-upstream-to=origin/<release> <working>`,
