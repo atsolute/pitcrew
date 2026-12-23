@@ -63,7 +63,8 @@ the command whose answer it rests on.
   empty when nothing applies; classic branch protection separately), and check deletion,
   force-push and changes only by pull request, and that the release's merge method is still
   allowed (setup.md, section 5). A permission error is reported as "could
-  not read", not as "unprotected". On GitHub, the default branch is the working branch,
+  not read", not as "unprotected". A 403 asking to upgrade means the plan has no such rules:
+  report them as missing. On GitHub, the default branch is the working branch,
   except where installs or deploys take the default branch (a skill like this one, or a host
   that deploys it), or where `AGENTS.md` records the working branch tracking it
   ([`setup.md`](setup.md), section 4), where it is the release branch. Before proposing a change of default
@@ -71,8 +72,9 @@ the command whose answer it rests on.
   owner). On another host, these checks are "not applicable" unless
   "Project specifics" names an equivalent.
 - GitHub's security alerts are on, at least Dependabot alerts (free on private repositories;
-  `gh api repos/<o>/<r>/vulnerability-alerts` answers 204 when on). A bot or automation that
-  watches for alerts has nothing to watch otherwise. An absence of alerts proves little:
+  `gh api graphql -f query='{repository(owner:"<o>",name:"<r>"){hasVulnerabilityAlertsEnabled}}'`;
+  the REST address `vulnerability-alerts` can answer 404 without admin access even when they
+  are on). A bot or automation that watches for alerts has nothing to watch otherwise. An absence of alerts proves little:
   GitHub's GraphQL `dependenciesCount` can read 0 even for public repositories with full
   dependency graphs, so it is no evidence of an empty graph; the
   repository's own `npm audit` (or equivalent) is the check of known advisories. It does not
@@ -85,8 +87,9 @@ the command whose answer it rests on.
   (the move is a change of its own: [`toolbox.md`](toolbox.md), "Moving a project's skills
   to 1.12.1").
 - Where Orca is used, `orca repo show --environment local --repo path:<checkout>`: the worktree base
-  ref names the working branch and the setup script does not rewrite the lock file
-  ([`orca.md`](orca.md), "Starting, watching and recovering workers"); a scheduled clean-up,
+  ref names the working branch, and the setup script (read it, do not run it) names commands and
+  paths that exist from the root and does not rewrite the lock file ([`orca.md`](orca.md),
+  "Starting, watching and recovering workers"); a scheduled clean-up,
   if the owner asked for one, is recorded under "Agent tooling" ([`orca.md`](orca.md), "A
   scheduled clean-up of leftovers").
 - `AGENTS.md` and the README name this skill as `pitcrew`.

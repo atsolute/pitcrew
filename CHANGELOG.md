@@ -5,6 +5,14 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-23
+
+### Fixed
+
+- Check reads whether Dependabot alerts are on without admin access, reports branch rules the
+  GitHub plan does not include as missing, and flags an Orca setup script that cannot run by
+  reading it, not running it.
+
 ## [1.0.2] - 2026-12-22
 
 ### Changed
@@ -78,7 +86,8 @@ and use [Semantic Versioning](https://semver.org/).
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.2...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.3...dev
+[1.0.3]: https://github.com/atsolute/pitcrew/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/atsolute/pitcrew/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/atsolute/pitcrew/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/atsolute/pitcrew/releases/tag/v1.0.0
