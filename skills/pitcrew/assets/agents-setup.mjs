@@ -119,7 +119,12 @@ function restore(group) {
     }
     return true;
   } finally {
-    fs.rmSync(scratch, { recursive: true, force: true });
+    try {
+      fs.rmSync(scratch, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    } catch {
+      // On Windows a program the installer left running can hold the folder.
+      console.error(`Could not remove ${path.basename(scratch)}. Delete it once nothing uses it.`);
+    }
   }
 }
 

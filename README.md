@@ -48,7 +48,7 @@ and anything that cannot be undone.
 
 Asking for a job approves its named steps. End session, for example, deletes that session's
 recorded temporary files and may open or close GitHub issues. On a repository you neither own
-nor work in, it shows you the text first. You can require approval for any step. Read the [house defaults](skills/pitcrew/SKILL.md#house-defaults) before installing.
+nor work in, it shows you the text and waits for a yes. You can require approval for any step. Read the [house defaults](skills/pitcrew/SKILL.md#house-defaults) before installing.
 
 ## Install
 

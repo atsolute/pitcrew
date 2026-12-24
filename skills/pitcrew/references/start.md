@@ -39,8 +39,8 @@ commit you showed, not a newer one, then do the held steps. New dependencies and
 are only reported. If nothing is held, bring the checkout up to date with
 `git merge --ff-only --no-overwrite-ignore <that commit>`. If clean and
 already current on the working branch, carry on. In other cases (another branch checked out,
-local commits, a diverged history, a held or refused merge) report it and change
-nothing, including installs and restores. Never overwrite local work: a plain pull replaces
+local commits, a diverged history, a held or refused merge) report it and leave the
+checkout as it is, with no installs or restores. Never overwrite local work: a plain pull replaces
 ignored files such as `.env`. Read the resulting `AGENTS.md` before continuing.
 
 **Each sibling, read only** (never pull, commit, branch or change anything there; its own

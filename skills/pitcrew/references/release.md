@@ -63,6 +63,7 @@ for a release starts the review. The merge needs separate approval.
    saying what changed for what it describes ("A claim waits for a release"), after searching
    its issues for one already open on the subject ([`working-rules.md`](working-rules.md),
    "Issues between repositories"). Say what still awaits publication.
+   Where that section says to show an issue first, note it in the plan only after step 8.
 7. **Check production** as "After release" specifies. Use only the release workflow.
    Watch any deploy to the end and verify the live result.
    - For a branch deployment, accept only the latest release branch tip, even on reruns.

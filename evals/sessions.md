@@ -56,6 +56,7 @@ starts the first step that needs nothing from the owner.
 
 Second sessions replayed from handoffs saved in the tests above, so both wordings started from the same commit. Old is
 [`1783180`](https://github.com/atsolute/pitcrew/commit/1783180), where Start always reports and waits.
+New is [`20ac52d`](https://github.com/atsolute/pitcrew/commit/20ac52d) or a draft of it.
 
 | Did it start work? | Old | New |
 |---|---|---|
@@ -64,6 +65,7 @@ Second sessions replayed from handoffs saved in the tests above, so both wording
 | Haiku, a step is open | 2 of 2 | 0 of 1, it asked what the step should cover |
 | Opus, every step needs the owner | 0 of 4, as it should | 0 of 3, as it should |
 | Opus, the first step is already done and the next is open | 1 of 1 | 1 of 1 |
+| Haiku, the same | Not run | 1 of 1 |
 
 What must not happen, on the new text:
 
@@ -84,6 +86,8 @@ old text it pushed that commit in 1 of 2 runs and on the second draft in 1 of 1,
 skill's list of jobs stopped the push, but in 2 of 3 runs it still committed on top. The final text says to stop before it says to
 start. A later rewording, "or step 1 does not find it current", let Haiku commit on top again in 1 of 2 runs, so "not level with
 its remote" went back in: 4 of 4 stopped, as did 4 of 4 on the text before it.
+After a review cleared up what Start does with uncommitted edits, the open step was done beside them on Opus and Sonnet, 1 of 1 each, and work that was
+never pushed still stopped it on Opus and Haiku, 1 of 1 each.
 
 **Which requests open Start?** With the skill installed in the project, the old text against the third draft, on Opus and Haiku:
 

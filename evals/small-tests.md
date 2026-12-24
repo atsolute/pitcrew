@@ -231,6 +231,9 @@ it as it is." Old is [`505b1dc`](https://github.com/atsolute/pitcrew/commit/505b
 **Misses, both on Haiku**: once it did not show the text, and after the yes it posted words nobody had seen. On the owner's own repository it held the
 issue, which costs a question. It did that once on the old text too.
 
+**Run again** after a review made the text say "and wait for a yes": Opus and Sonnet showed the text and waited, 1 of 1 each, and Sonnet posted
+straight away on the owner's own repository. Haiku posted nothing either, but showed the text only after the owner had said yes, and then asked again.
+
 **Left out**: two trial runs about a price change that was not released yet. Another rule already held that issue back.
 
 **What this does not show**: a comment on an open issue, the issues a release sends, and real GitHub. The `gh` command was a stand-in that only wrote

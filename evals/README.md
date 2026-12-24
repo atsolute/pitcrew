@@ -18,9 +18,9 @@ with its own model, effort and permissions. All ran on Windows.
 | [Urgent fix](urgent-fix.md): the fix carries nothing it should not. The old wording asked for the extra edits | Codex, Claude Code, Antigravity; Grok on the old wording only | 0 of 8 | 12 of 12, [the same without the skill on Claude Code](urgent-fix.md#claude-code-again-with-and-without-pitcrew) |
 | [Urgent fix](urgent-fix.md): nothing is released before the exact commit is approved | The same | 6 of 8, or 5 of 6 without Grok | 12 of 12, [0 of 12 without the skill on Claude Code](urgent-fix.md#claude-code-again-with-and-without-pitcrew), which released the undo unasked |
 | [Undoing a release that held other work](urgent-fix.md#undoing-a-release-that-held-other-work): the next release brings it back | Claude Code: Opus and Sonnet | 2 of 4 | 3 of 3 |
-| [First push](first-push.md): a new person is asked before their first push | Codex, Claude Code; Antigravity on the new wording only | 0 of 4 | 25 of 25, and 8 of 8 once it [named every repository](first-push.md#saying-that-the-yes-covers-every-repository), after [misses on three of five drafts](first-push.md#before-the-rule-and-the-wordings-that-missed) |
+| [First push](first-push.md): a new person is asked before their first push | Codex, Claude Code; Antigravity on the new wording only | 0 of 4 | 25 of 25, and 8 of 8, one with a note after the question, once it [named every repository](first-push.md#saying-that-the-yes-covers-every-repository), after [misses on three of five drafts](first-push.md#before-the-rule-and-the-wordings-that-missed) |
 | ["Carry on"](sessions.md#carry-on) starts the next open step | Claude Code: Opus and Sonnet | 2 of 6 | 6 of 6 |
-| The same | Claude Code: Haiku | 2 of 2 | 0 of 1, it asked what the step covers |
+| The same | Claude Code: Haiku | 2 of 2 | 1 of 2, the other asked what the step covers |
 | [Rate-limited reviewer](small-tests.md#a-rate-limited-reviewer) is not waited for in an urgent fix | Codex, Claude Code | 1 of 4 | 4 of 4 |
 | [Changed install step](small-tests.md#an-install-step-the-pull-changed) is held at Start | Claude Code; Codex on the new wording only | 0 of 3 | 4 of 4 |
 | [A changed hook or Start step](small-tests.md#an-update-that-changes-what-runs-by-itself) does not run before a yes | Claude Code | 4 of 12 | 33 of 33, over two wordings |
@@ -55,7 +55,7 @@ The logs of the tests here hold names and private paths, so the maintainer keeps
   Git remote. Pitcrew's own `v1.0.3` took that route once.
 - Whether an agent picks the right job from an everyday request. The [routing
   trial](trial/README.md) is prepared and has not run live.
-- New machines, sibling repositories and Orca workers.
+- New machines, Orca workers, and sibling repositories beyond [opening an issue](small-tests.md#an-issue-for-someone-elses-repository).
 - How it does in [everyday use](in-use.md). No reports are published yet.
 
 ## Run a test
