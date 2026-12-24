@@ -24,6 +24,9 @@ for a release starts the review. The merge needs separate approval.
    Prepare any version and notes on the branch being released.
 2. **The checks run on the exact commit being released**, all of those in "Project
    specifics" the release calls for, not only the last change's.
+   For a package, list the files it would contain with the tool that builds it (for example
+   `npm pack --dry-run`, which also runs its pack scripts). Secrets, local settings and the repository's own
+   plan, memory, agent files and decision records stay out, unless the owner has said to ship those documents.
    If stored data changes (a schema or file format), run the previous version against
    a copy of the new data before merging to check that undo is safe (borrowed, not yet tried).
 3. **Push the checked head** to its own branch under [Commits](working-rules.md#commits),

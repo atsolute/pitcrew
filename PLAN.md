@@ -43,7 +43,6 @@ Written 2026-12-23.
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
 6. Rule changes for the maintainer to decide, one at a time. Each has been checked and has a draft:
-   - Keep the plan and memory out of published packages.
    - Ask before pushing unfinished work on its own branch as a backup.
    - Let the plan and memory update through while a check is red.
    - Whether a folder with only untracked files counts as clean at Start.

@@ -7,6 +7,7 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Before a package is published, the agent checks that no secrets, plan, memory or agent files are in it.
 - On a related repository you neither own nor work in, the agent shows you an issue or comment and
   posts it only after a yes.
 - A session opened with "carry on" does Start's checks, then begins the first planned step that needs
