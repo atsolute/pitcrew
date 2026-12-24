@@ -21,6 +21,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   The orange, white and black prompt helmet uses a terminal prompt (`>`) as its visor.
   It should read as a helmet even at 16 pixels. Make no timing promise.
 
+### What is worth adding
+
+- Add to the skill or its documents only if strong models fail without it, the harm cannot be undone
+  or the current text is wrong. Remove or merge something when you can. Each addition is easy to
+  defend alone, but together they have to be read and maintained.
+
 ### Using the skill
 
 - Keep one skill so agents load one description. Offer `/pitcrew <job>`

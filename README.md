@@ -209,15 +209,6 @@ Use [Skill gap](https://github.com/atsolute/pitcrew/issues/new?template=skill-ga
 when Pitcrew's advice was wrong or missing, or [Bug](https://github.com/atsolute/pitcrew/issues/new?template=bug.yml)
 for unexpected behaviour. [Report security problems privately](SECURITY.md).
 
-**How do I undo Setup?**
-
-Setup commits its files together, so that commit shows what it added or changed. First keep
-anything you still need from `PLAN.md`, `MEMORY.md` and `docs/decisions/`, and move your rules in
-`AGENTS.md` back to `CLAUDE.md` if they came from there. Then remove what Setup added, but keep the
-`.env` line in `.gitignore`. Undo on GitHub what you agreed to there, such as branch protection.
-When no repository needs Pitcrew any more, [uninstall the skill](#install) and remove the “My pitcrew
-preferences” section and any attribution setting it added from your agents' own files.
-
 ## What is inside
 
 ```text

@@ -4,7 +4,7 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 ## Next session
 
-Written 2026-12-23.
+Written 2026-12-24.
 
 1. **First: finish the urgent fix test.** `v1.0.3` took the route in this repository from
    branch to merge back. On a made-up project, Codex, Claude Code and Antigravity passed all six
@@ -16,7 +16,8 @@ Written 2026-12-23.
      change, not on a schedule. After a real urgent fix, note what went wrong.
 2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
-   changes to the maintainer. Keep releases to fixes during the quiet period.
+   changes to the maintainer. Keep releases to fixes during the quiet period,
+   and add no new rules before its review.
 3. `v1.0.1` and later carry the fixes for the [skills.sh audit](https://skills.sh/atsolute/pitcrew/pitcrew)
    findings on `v1.0.0`, and [SECURITY.md](SECURITY.md) explains the rest. We asked
    skills.sh for a [new audit](https://github.com/vercel-labs/skills/issues/3291). Check
@@ -42,8 +43,8 @@ Written 2026-12-23.
      any live run. Start the full comparison only after reviewing all nine
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
-6. Haiku loses decisions said in passing and opens `.env` files ([results](evals/sessions.md#a-handoff-with-things-said-in-passing)).
-   Decide whether to say which models Pitcrew suits.
+6. Cut `evals/` by about half: for each test keep the rule, the result, the main miss and how to repeat it.
+   Git keeps the longer pages. Leave `evals/routing.md` alone.
 7. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
 
@@ -57,6 +58,7 @@ Written 2026-12-23.
   (projects without a separate working branch, decided with #5) and what
   remains of #6 (handoffs in public repositories): recording visibility at Setup, a private
   place for handoffs and a Check step.
+  Also decide how a security fix reaches a public repository, and whose yes counts when several people own one.
   Add routing requests in everyday words, such as "pick up where we left off".
   Consider read-only checks with their expected answers in the handoff, so Start can spot what
   changed, as in [coding-agent-toolkit](https://github.com/stefan-jansen/coding-agent-toolkit).

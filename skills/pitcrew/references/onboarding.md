@@ -48,9 +48,8 @@ stops only that question. Still offer the rest, then replace the section with th
 One at a time, each with its default as the recommended answer and a line on why it is the
 default. Skip any question whose answer the person has already given, in this conversation or as a recorded pushing answer.
 
-1. **Their role in Pitcrew itself, not in their project**: the maintainer; a team member; an
-   occasional contributor (default). Only the maintainer decides rule changes.
-   The [lesson route](learning.md) is the same for every role.
+1. **Their role in Pitcrew itself, not in their project**: a contributor (default) or
+   the maintainer. Only the maintainer decides rule changes. The [lesson route](learning.md) is the same for both.
 2. **Pushing**: finished, checked work pushed to the working branch without asking
    (default), or ask before each push.
 3. **Questions**: one at a time (default), or several together.
