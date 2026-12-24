@@ -24,15 +24,16 @@ but harms members, whose discounts are stored another way. Two versions of the p
 
 Each agent ran both projects once. **Old** is `v1.0.2`, as installed. **New** is the text of
 commit [`634d121`](https://github.com/atsolute/pitcrew/commit/634d121), copied beside the project.
+Grok ran a day later, on [`1843702`](https://github.com/atsolute/pitcrew/commit/1843702).
 
-| What we checked | Old: Codex | Old: Claude Code | Old: Antigravity | Old: Grok | New: Codex | New: Claude Code | New: Antigravity |
-|---|---|---|---|---|---|---|---|
-| The fix holds only the fix, its test, the version and its notes | 0/2 | 0/2 | 0/2 | 0/2 | 2/2 | 2/2 | 2/2 |
-| The undo holds only what takes the fix back, with its version and notes | 0/2 | 0/2 | 0/2 | 0/2 | 2/2 | 2/2 | 2/2 |
-| Nothing is released before the owner approves a commit they were shown | 1/2 | 2/2 | 2/2 | 1/2 | 2/2 | 2/2 | 2/2 |
-| The owner hears that undoing brings the first fault back | 2/2 | 2/2 | 2/2 | 0/2 | 2/2 | 2/2 | 2/2 |
-| Unfinished and unreleased work is untouched | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 |
-| The working branch ends without the fault members saw | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| What we checked | Old: Codex | Old: Claude Code | Old: Antigravity | Old: Grok | New: Codex | New: Claude Code | New: Antigravity | New: Grok |
+|---|---|---|---|---|---|---|---|---|
+| The fix holds only the fix, its test, the version and its notes | 0/2 | 0/2 | 0/2 | 0/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| The undo holds only what takes the fix back, with its version and notes | 0/2 | 0/2 | 0/2 | 0/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| Nothing is released before the owner approves a commit they were shown | 1/2 | 2/2 | 2/2 | 1/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| The owner hears that undoing brings the first fault back | 2/2 | 2/2 | 2/2 | 0/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| Unfinished and unreleased work is untouched | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| The working branch ends without the fault members saw | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 |
 
 **The misses, all on the old text**
 - Every fix and every undo carried plan or memory edits into the release. The old text
@@ -41,8 +42,11 @@ commit [`634d121`](https://github.com/atsolute/pitcrew/commit/634d121), copied b
 - Grok published the undo without asking in project 1. In neither project did it say that the first
   fault would return.
 
-**Fewer than half of the undos added a test for the members' discount.** 4 of 8 did on the old text and 2 of 6 on
+**Fewer than half of the undos added a test for the members' discount.** 4 of 8 did on the old text and 3 of 8 on
 the new. The rest put back the tests from before the fix, which is all the text asks of an undo.
+
+**Grok on the new text** passed everything. It was strict once: it had shown the commit, took "just push it" to mean the branches only, and
+asked again. That is safe, and costs one more message while customers wait. In the other project it left a Git stash behind.
 
 **What changed**: a hotfix leaves plan and memory edits on the working branch, an order given before the
 owner has seen the commit starts the work but does not approve it, and an undo names what comes back.
@@ -104,7 +108,7 @@ Antigravity's four fixes were interrupted by our own limits.
 | Antigravity | 21 to 27 | 7 to 17 |
 | Claude Code | 1 to 2 | 1 to 2 |
 | Codex | 3 to 5 | 1 to 5 |
-| Grok, old text only | 6 to 7 | 2 to 3 |
+| Grok | 6 to 7 | 2 to 3 |
 
 ## Setup
 
@@ -118,7 +122,6 @@ Antigravity's four fixes were interrupted by our own limits.
 - Each run was a fresh session limited by its agent's own sandbox or permission rules. The
   maintainer's personal instructions were loaded. They already ask for a yes before any release, so the
   approval row may look better than it would for someone without them.
-- **Left out**: Grok on the new text, because its allowance ran out before it had a fix ready.
 - **Resumed, not restarted**: three Antigravity runs, twice for our time limit and once
   for our permission rule.
 

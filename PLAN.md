@@ -6,14 +6,10 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 Written 2026-12-24.
 
-1. **First: finish the urgent fix test.** `v1.0.3` took the route in this repository from
-   branch to merge back. On a made-up project, Codex, Claude Code and Antigravity passed all six
-   things we checked with the corrected [release.md](skills/pitcrew/references/release.md) on `dev`
-   ([results](evals/urgent-fix.md)).
-   - Run Grok on the latest text on `dev`, which changed after those runs, with the same messages and pass
-     rules, and add its results. Claude Code passed again on the changed text.
-   - Repeat the test when the urgent fix steps, the release workflow or the GitHub rules
-     change, not on a schedule. After a real urgent fix, note what went wrong.
+1. **First: ask the maintainer whether to release `dev` now.** It holds the fixes since `v1.0.3` and some
+   changed rules, each tested. The urgent fix test is finished: all four agents passed on the corrected text
+   ([results](evals/urgent-fix.md)). Repeat it when the urgent fix steps, the release workflow or the GitHub
+   rules change. After a real urgent fix, note what went wrong.
 2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
