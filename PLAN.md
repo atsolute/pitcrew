@@ -6,12 +6,10 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 Written 2026-12-24.
 
-1. **First: ask the maintainer whether to release `dev` as `v1.1.0` now.** It holds the fixes since `v1.0.3` and some
-   changed rules. Two agents reviewed all of it and their confirmed findings are fixed. In the release, start the notes
-   with what changes for people who update, record the exception to the quiet period in `MEMORY.md` and set the
-   versions the [diagrams](docs/diagrams/README.md) name. The urgent fix test is finished: all four agents passed on the corrected text
-   ([results](evals/urgent-fix.md)). Repeat it when the urgent fix steps, the release workflow or the GitHub
-   rules change. After a real urgent fix, note what went wrong.
+1. **First: check that `v1.1.0` is published** and that `main` is back in `dev`. If not, finish the
+   [release](AGENTS.md#maintainer-sessions) from its pull request. The maintainer approves the exact commit.
+   Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix steps, the release workflow or the
+   GitHub rules change. After a real urgent fix, note what went wrong.
 2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,

@@ -9,7 +9,7 @@
     "feedback_links": false,
     "repository": {
       "url": "https://github.com/atsolute/pitcrew.git",
-      "revision": "v1.0.0",
+      "revision": "v1.1.0",
       "link_mode": "local-only"
     },
     "parentHref": "overview.html",
@@ -63,7 +63,7 @@
         {
           "path": "evals/trial/run.mjs",
           "line": 21,
-          "end_line": 32
+          "end_line": 46
         }
       ]
     },
@@ -78,12 +78,12 @@
         {
           "path": "evals/trial/README.md",
           "line": 3,
-          "end_line": 14
+          "end_line": 17
         },
         {
           "path": "evals/trial/run.mjs",
-          "line": 96,
-          "end_line": 109
+          "line": 107,
+          "end_line": 120
         }
       ]
     },
@@ -102,8 +102,8 @@
         },
         {
           "path": "evals/trial/run.mjs",
-          "line": 150,
-          "end_line": 150
+          "line": 161,
+          "end_line": 161
         }
       ]
     },
@@ -117,8 +117,8 @@
       "sources": [
         {
           "path": "evals/trial/run.mjs",
-          "line": 96,
-          "end_line": 122
+          "line": 107,
+          "end_line": 133
         }
       ]
     },
@@ -132,8 +132,8 @@
       "sources": [
         {
           "path": "evals/trial/run.mjs",
-          "line": 136,
-          "end_line": 160
+          "line": 147,
+          "end_line": 171
         }
       ]
     },
@@ -147,8 +147,8 @@
       "sources": [
         {
           "path": "evals/trial/README.md",
-          "line": 97,
-          "end_line": 104
+          "line": 102,
+          "end_line": 109
         },
         {
           "path": "evals/trial/guest.mjs",
@@ -167,13 +167,13 @@
       "sources": [
         {
           "path": "evals/trial/README.md",
-          "line": 106,
-          "end_line": 113
+          "line": 111,
+          "end_line": 118
         },
         {
           "path": "evals/trial/run.mjs",
-          "line": 162,
-          "end_line": 175
+          "line": 173,
+          "end_line": 186
         }
       ]
     },
@@ -212,8 +212,8 @@
         },
         {
           "path": "evals/trial/run.mjs",
-          "line": 162,
-          "end_line": 182
+          "line": 173,
+          "end_line": 193
         }
       ]
     },
@@ -232,8 +232,8 @@
         },
         {
           "path": "evals/trial/README.md",
-          "line": 117,
-          "end_line": 121
+          "line": 122,
+          "end_line": 126
         }
       ]
     },
@@ -283,8 +283,8 @@
       "sources": [
         {
           "path": "evals/trial/README.md",
-          "line": 117,
-          "end_line": 128
+          "line": 122,
+          "end_line": 133
         }
       ]
     }

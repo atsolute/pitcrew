@@ -9,7 +9,7 @@
     "feedback_links": false,
     "repository": {
       "url": "https://github.com/atsolute/pitcrew.git",
-      "revision": "v1.0.0",
+      "revision": "v1.1.0",
       "link_mode": "local-only"
     },
     "parentHref": "overview.html"
@@ -35,13 +35,13 @@
         },
         {
           "path": "AGENTS.md",
-          "line": 17,
-          "end_line": 19
+          "line": 21,
+          "end_line": 23
         },
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 79,
-          "end_line": 81
+          "line": 89,
+          "end_line": 91
         }
       ]
     },
@@ -54,12 +54,12 @@
         {
           "path": "skills/pitcrew/references/release.md",
           "line": 22,
-          "end_line": 41
+          "end_line": 47
         },
         {
           "path": "AGENTS.md",
-          "line": 17,
-          "end_line": 19
+          "line": 21,
+          "end_line": 23
         }
       ]
     },
@@ -71,18 +71,18 @@
       "sources": [
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 42,
-          "end_line": 48
+          "line": 48,
+          "end_line": 57
         },
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 49,
-          "end_line": 55
+          "line": 58,
+          "end_line": 64
         },
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 79,
-          "end_line": 84
+          "line": 98,
+          "end_line": 101
         }
       ]
     },
@@ -100,12 +100,12 @@
         {
           "path": ".github/workflows/release.yml",
           "line": 24,
-          "end_line": 56
+          "end_line": 57
         },
         {
           "path": ".github/workflows/release.yml",
-          "line": 59,
-          "end_line": 77
+          "line": 66,
+          "end_line": 84
         }
       ]
     },
@@ -117,13 +117,13 @@
       "sources": [
         {
           "path": ".github/workflows/release.yml",
-          "line": 50,
-          "end_line": 77
+          "line": 51,
+          "end_line": 84
         },
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 63,
-          "end_line": 68
+          "line": 73,
+          "end_line": 78
         }
       ]
     },
@@ -135,8 +135,8 @@
       "sources": [
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 79,
-          "end_line": 84
+          "line": 89,
+          "end_line": 91
         }
       ]
     },
@@ -148,13 +148,13 @@
       "sources": [
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 69,
-          "end_line": 71
+          "line": 79,
+          "end_line": 81
         },
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 79,
-          "end_line": 84
+          "line": 98,
+          "end_line": 101
         }
       ]
     },
@@ -166,13 +166,13 @@
       "sources": [
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 63,
-          "end_line": 66
+          "line": 73,
+          "end_line": 76
         },
         {
           "path": ".github/workflows/release.yml",
-          "line": 59,
-          "end_line": 77
+          "line": 66,
+          "end_line": 84
         }
       ]
     }

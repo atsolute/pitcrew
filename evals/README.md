@@ -52,8 +52,8 @@ with its own model, effort and permissions. All ran on Windows.
 normal release. In short, on Opus the plan and memory file did most of the work, on Sonnet the skill made the difference, and
 Haiku lost most of what it was told either way.
 
-"Old wording" is the text just before the change. "New wording" came after `v1.0.3`, except the
-setup script check, which is in it, and the drafts that were dropped. In this table, runs
+"Old wording" is the text just before the change. "New wording" is in `v1.1.0`, except the
+drafts that were dropped. The setup script check was already in `v1.0.3`. In this table, runs
 without the skill kept the project's documents.
 
 Codex, Antigravity and Grok also read the maintainer's own instructions. Most Claude Code runs did not.

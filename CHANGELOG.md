@@ -5,6 +5,17 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+**What you will notice after updating.** Saved preferences still apply.
+
+- If you have no saved preferences, the agent now asks before the first push you did not request. A run with no one to
+  answer keeps its commits and reports them instead of pushing. Your answer covers every repository.
+- If neither your preferences nor the repository's `AGENTS.md` name the agents allowed as Orca workers, Claude can now
+  be one. To keep it out, say so in your preferences.
+- Opening a session with "carry on" now starts the first planned step that needs nothing from you. Say "Start" to get
+  the report and choose.
+
 ### Changed
 
 - You choose which agents may be Orca workers. Claude is no longer ruled out for everyone, and Antigravity is no
@@ -164,7 +175,8 @@ and use [Semantic Versioning](https://semver.org/).
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.3...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.1.0...dev
+[1.1.0]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/atsolute/pitcrew/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/atsolute/pitcrew/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/atsolute/pitcrew/compare/v1.0.0...v1.0.1

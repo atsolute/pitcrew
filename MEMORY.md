@@ -122,7 +122,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Work on `dev` so installs from the default branch `main` get released work.
   Optional tracking of `origin/main` makes pending releases visible in Git and Orca.
 - Use semantic versions. A rule or routine change requiring users to adapt is major,
-  a compatible addition is minor, and a fix or rewording is a patch.
+  a compatible addition is minor, and a fix or rewording is a patch. A changed default is minor when
+  saved preferences still decide. Name it at the top of the release notes.
 - Keep one source for release notes. Add each change under `[Unreleased]` in
   [the changelog](CHANGELOG.md). For release, move the entries into a dated version
   section below the empty `[Unreleased]` heading. Update the links and align the plugins
@@ -146,7 +147,9 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   soon, carrying what has gathered on `dev`. Otherwise let `dev` gather until the
   next review, so each release has a reason users can see.
 - After `v1.0.0`, release fixes only until the review on or after 15 January 2027
-  so installations can catch up. Keep routines short by merging or removing a
+  so installations can catch up. `v1.1.0` is a one-time exception the maintainer agreed to: `dev`
+  held corrections that protect local files and secrets, together with changed rules that were already
+  tested. The quiet period continues after it. Keep routines short by merging or removing a
   rule, step or practice for each one added.
 
 ### Test results
