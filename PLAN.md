@@ -47,7 +47,6 @@ Written 2026-12-23.
    - Ask before pushing unfinished work on its own branch as a backup.
    - Let the plan and memory update through while a check is red.
    - Whether a folder with only untracked files counts as clean at Start.
-   - Never hand a worker a step that was refused to the session.
    - Say how to undo Setup, and that the secrets rule in [SECURITY.md](SECURITY.md) is an instruction, not a barrier.
 7. Haiku loses decisions said in passing and opens `.env` files ([results](evals/sessions.md#a-handoff-with-things-said-in-passing)).
    Decide whether to say which models Pitcrew suits.
