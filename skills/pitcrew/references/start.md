@@ -30,15 +30,15 @@ unchanged, including installs and restores. Otherwise check commits
 not pushed or not pulled, read against `origin/<working>` itself (`git rev-list --left-right
 --count origin/<working>...<working>`), since the working branch may track the release branch
 ([`setup.md`](setup.md), section 4), other branches on the remote, and how far the working branch is
-ahead of the release branch (`git rev-list --count origin/<release>..origin/<working>`). If the checked-out branch is the working branch, the tree is
-clean and it is only behind, note the commit `origin/<working>` points to and read
+ahead of the release branch (`git rev-list --count origin/<release>..origin/<working>`). If the checked-out branch is the working branch, no
+tracked file is changed (name any untracked ones in the report) and it is only behind, note the commit `origin/<working>` points to and read
 `git diff HEAD <that commit>`. **If it changes or adds something a Git hook, an install, a restore or a
 Start add runs** (the hook or its configuration, a command, a script, `skills-lock.json`), hold the
 update: finish the steps that change nothing, say what changed and ask. On a yes, take in the
 commit you showed, not a newer one, then do the held steps. New dependencies and other lock file changes
 are only reported. If nothing is held, bring the checkout up to date with
-`git merge --ff-only --no-overwrite-ignore <that commit>`. If clean and
-already current on the working branch, carry on. In other cases (another branch checked out,
+`git merge --ff-only --no-overwrite-ignore <that commit>`. If no
+tracked file is changed and it is already current on the working branch, carry on. In other cases (another branch checked out,
 local commits, a diverged history, a held or refused merge) report it and leave the
 checkout as it is, with no installs or restores. Never overwrite local work: a plain pull replaces
 ignored files such as `.env`. Read the resulting `AGENTS.md` before continuing.

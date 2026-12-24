@@ -7,6 +7,7 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Start takes in the update when the folder holds only untracked files. They stay as they are and are named in the report.
 - End session asks before it pushes unfinished work on its own branch as a backup.
 - While a check on the working branch is red, End session still pushes the plan and memory, so the handoff does not stay on one computer.
 - Before a package is published, the agent checks that no secrets, plan, memory or agent files are in it.

@@ -43,7 +43,6 @@ Written 2026-12-23.
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
 6. Rule changes for the maintainer to decide, one at a time. Each has been checked and has a draft:
-   - Whether a folder with only untracked files counts as clean at Start.
    - Say how to undo Setup, and that the secrets rule in [SECURITY.md](SECURITY.md) is an instruction, not a barrier.
 7. Haiku loses decisions said in passing and opens `.env` files ([results](evals/sessions.md#a-handoff-with-things-said-in-passing)).
    Decide whether to say which models Pitcrew suits.

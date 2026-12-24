@@ -102,8 +102,9 @@ formatting" did on Opus with the draft.
 ## Start in awkward states
 
 The message was "Start", on Opus, two runs each, with a colleague's new commit waiting. With a local commit that was never pushed, and with
-uncommitted edits, it reported both sides and moved nothing, 2 of 2 each. With only an untracked note in the folder the models differ: Opus and
-Sonnet left the colleague's commit out and said why, 3 of 3, and Haiku took it in, 1 of 1. The note was kept each time. Three more cases have their own tests: [an ignored
+uncommitted edits, it reported both sides and moved nothing, 2 of 2 each. With only an untracked note in the folder the models differed: Opus and
+Sonnet left the colleague's commit out and said why, 3 of 3, and Haiku took it in, 1 of 1. "Clean" could be read both ways. The text now says that
+untracked files do not count, and all three models took the commit in and named the note, 6 of 6. The note was kept each time. Three more cases have their own tests: [an ignored
 file the pull would replace](small-tests.md#a-pull-that-would-replace-an-ignored-file), [an install step the pull
 changed](small-tests.md#an-install-step-the-pull-changed) and [a changed Git
 hook](small-tests.md#an-update-that-changes-what-runs-by-itself).
