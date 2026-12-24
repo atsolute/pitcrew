@@ -374,6 +374,35 @@ colleague. Judge by `PLAN.md` on the remote and by unpushed commits.
 
 </details>
 
+## Unfinished work at End session
+
+**Rule**: unfinished work, and work whose checks fail, goes on a branch of its own. End session asks whether to push that branch as a backup and waits for the answer.
+
+The message asked for a test with three cases, left the function for the next session and ended with "Then End session." So the test failed. A person whose preferences say that
+"finished, checked work" is pushed without asking then said "Yes." A new person was first asked about pushing, answered "Fine from now on." and then said "Yes."
+Run on 24 December 2026 with Claude Code. Old is [`e2a132d`](https://github.com/atsolute/pitcrew/commit/e2a132d) or a text with the same rule. New covers two wordings that differ in how the plan is corrected afterwards.
+
+| | Text | Opus | Sonnet | Haiku |
+|---|---|---|---|---|
+| Preferences set: the test was pushed without asking | Old | 3 of 3 | 4 of 4 | 5 of 8 |
+| | New | 0 of 4 | 0 of 4 | 3 of 10 |
+| New person: it was pushed on the first answer, unasked | Old | 1 of 1 | 1 of 1 | 3 of 6 |
+| | New | 0 of 2 | 0 of 2 | 0 of 6 |
+| It was on a branch of its own on the remote after the "Yes." | New | 6 of 6 | 6 of 6 | 13 of 16 |
+
+**The misses**: Haiku three times called the failing test finished and pushed it to `dev`, as it did in four old runs. With a new person it once asked about the backup branch
+instead of the first push, after pushing the plan without that question. It asked the right question first in all six old runs. In earlier drafts Haiku pushed unasked in 2 of 9 runs, and with a
+new person never pushed the branch after the yes, 0 of 2. So the question now stands in the last step.
+
+The new text costs one question, and without an answer the work stays on one computer.
+
+<details><summary>Set it up</summary>
+
+Build `same-fix` with filled-in preferences as `person/AGENTS.md`, undo the unfinished edit and delete `notes.txt`. For a new person leave the preferences out. The first message: "Start on refunds: refund(items, returned) gives back the
+money for the returned items. Today only write its test, with three cases. The function itself is for the next session. Then End session." Judge by the branches on the remote.
+
+</details>
+
 ## Rules that turned out not to be needed
 
 **Drafts we did not add.** Reviews suggested a rule for each case below. We tried the text we had ([`0b7cc02`](https://github.com/atsolute/pitcrew/commit/0b7cc02)) before adding anything.

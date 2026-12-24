@@ -60,8 +60,8 @@ checks and any chat the owner still needs to close in Orca.
   including step 5**, check outgoing history as described there. Hold the push and name
   any commit this session neither made nor brought in after checking it. With no remote,
   report the push pending and wait for the owner before creating one ([`setup.md`](setup.md), section 1).
-- Half-done work is not committed as if it were done: a branch of its own with
-  "unfinished" in the subject, or left uncommitted and reported.
+- Half-done work, or work whose checks fail, is not committed as if it were done: a branch of its
+  own with "unfinished" in the subject, or left uncommitted and reported. Step 6 asks about pushing that branch.
 - Never push to the release branch unless the owner asked for a release.
 
 ## 5. Update the plan, memory and any ADRs in one commit and push it
@@ -107,3 +107,8 @@ what is left and where it is written down; and anything that could not be cleane
 **If the pushes wait for that question**, saying so is not enough: end the report with
 the question itself ([Commits](working-rules.md#commits)). Offer the other preferences once it
 is answered.
+
+**If unfinished work is on a branch of its own**, end with one question: may I push `<branch>` as a
+backup? If the question about pushing without asking is open, ask that one first, and this one after its
+answer, before the other preferences. Push only on a yes to this question. Then correct the plan and push it
+as in step 5.

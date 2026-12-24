@@ -118,12 +118,14 @@ When the owner steps away and says to carry on:
   asked. If the person chose to ask before each push, list the commits and ask, even
   during End session or a release. Before each branch push, verify the remote destination
   and fetch its tip. For a new working or hotfix branch, confirm the destination is absent
-  and use the latest verified remote release tip instead (on an empty remote, review every commit). Ask before creating the remote
+  and use the latest verified remote release tip instead (on an empty remote, review every commit). For a new
+  unfinished branch, confirm the same and compare with the remote working tip. Ask before creating the remote
   working branch ([Set up, section 4](setup.md)).
   Read `git log <verified-tip>..<local-commit-id>` for the exact commit to push.
   Review and check every outgoing commit, for private details too
   ([End session](end-session.md), step 4). Hold and report the push if verification,
-  comparison or checks fail. Failing project checks alone do not hold End session's update of the plan, memory and
+  comparison or checks fail. Failing project checks alone do not hold an unfinished branch the person agreed to back up,
+  or End session's update of the plan, memory and
   decision records, if the same checks fail without it.
   A check for secrets or private details always holds the push. Also hold and report it unless this session made each
   commit or deliberately brought it in after checking it. Identifying another
