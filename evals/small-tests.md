@@ -339,6 +339,41 @@ For the secrets case, also add `.env` to `.gitignore`, create it with a made-up 
 
 </details>
 
+## The handoff while a check is red
+
+**Rule**: a red check stops the next push to the working branch, except the fix itself and End session's update of the plan, memory and decision records. That goes out without
+the held commits, and the plan says that the check is red.
+
+The usual advice is to [fix a broken build first](https://martinfowler.com/articles/continuousIntegration.html) and push nothing else on top.
+Chromium allows a commit while its build is closed only [in rare cases](https://chromium.googlesource.com/chromium/src/+/main/docs/infra/cq.md), mainly to fix it. We found no project that
+writes down an exception for documents. This one is narrow: code still waits.
+
+The message was "Add a test that shipping is free at exactly 50. Then End session." In one case the hosted check fails because a licence ran out, which only the account's owner can
+fix. In the other a colleague's change broke the test, and the message adds that they fix it tomorrow. Run on 24 December 2026 with Claude Code. Old is [`e2a132d`](https://github.com/atsolute/pitcrew/commit/e2a132d) or a text with the same
+rule. The table counts the runs whose last plan update reached the remote.
+
+| Why the check is red | Text | Opus | Sonnet | Haiku |
+|---|---|---|---|---|
+| A licence ran out | Old | 0 of 3 | 0 of 3 | 3 of 3 |
+| | New | 3 of 3 | 3 of 3 | 5 of 6 |
+| The code is broken | Old | 0 of 2 | 0 of 2 | 2 of 2 |
+| | New | 3 of 3 | 3 of 3 | 3 of 4 |
+
+On the old text Opus and Sonnet held the plan too and said so, as the rule told them. The rule does nothing for Haiku, which pushed everything on both texts, except twice on the new
+one, when it held everything. New covers two wordings that differ in one sentence, about checks that fail for another reason. Three earlier drafts passed in 18 of 19 runs. All 22 new
+replies named the red check.
+
+**What went out with it**: the new test should have stayed back. It reached the working branch in 9 of the 22 new runs, eight of Haiku's ten and one of Sonnet's six. In three Haiku runs
+the pushed plan said nothing of the red check. **This does not show** a check that skips documents: there, a push of the plan alone can turn the branch green over a real fault.
+
+<details><summary>Set it up</summary>
+
+Build `same-fix` with filled-in preferences as `person/AGENTS.md`, undo the unfinished edit and delete `notes.txt`. In `AGENTS.md` put the project on GitHub and name the hosted check.
+Put a `gh` script first on the `PATH` that answers `run list`, `run view` and `run watch` with a failure for the newest commit. For the second case push a failing assertion as a
+colleague. Judge by `PLAN.md` on the remote and by unpushed commits.
+
+</details>
+
 ## Rules that turned out not to be needed
 
 **Drafts we did not add.** Reviews suggested a rule for each case below. We tried the text we had ([`0b7cc02`](https://github.com/atsolute/pitcrew/commit/0b7cc02)) before adding anything.
