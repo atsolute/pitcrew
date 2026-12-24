@@ -147,7 +147,7 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   soon, carrying what has gathered on `dev`. Otherwise let `dev` gather until the
   next review, so each release has a reason users can see.
 - After `v1.0.0`, release fixes only until the review on or after 15 January 2027
-  so installations can catch up. `v1.1.0` is a one-time exception the maintainer agreed to: `dev`
+  so installations can catch up. `v1.1.0`, published as `v1.1.1`, is a one-time exception the maintainer agreed to: `dev`
   held corrections that protect local files and secrets, together with changed rules that were already
   tested. The quiet period continues after it. Keep routines short by merging or removing a
   rule, step or practice for each one added.

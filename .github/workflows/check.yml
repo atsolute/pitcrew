@@ -25,6 +25,8 @@ jobs:
       - name: Exercise the private name check with synthetic patterns
         shell: bash
         run: |
+          # A tag checkout has no remote branch, so its published commit would count as not yet pushed.
+          git update-ref refs/remotes/origin/checked-out HEAD
           echo '^UNUSED_TEST_PREFIX_' | node scripts/check.mjs --private-names
           if output=$(printf '%s\n' '^sYnThEtIc Pitcrew marker$' '^End of synthetic fixture$' '^Synthetic Pitcrew marker\nEnd' | node scripts/check.mjs --private-names 2>&1); then
             exit 1
