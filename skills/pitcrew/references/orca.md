@@ -41,30 +41,22 @@ coordinator.
 
 ## Choosing the agent and the model
 
-Workers are **Codex, Grok or Antigravity**, never Claude (a house default; the repository
-may set its own exceptions). Give each the agent and model that fit its part, passed with
-`--model` and `--effort`, and **name a fallback for each task**. Give the agent with the smallest
-quota its work first. For browser checks have the coordinator start any servers or use
-an agent known to start them on that machine.
-The rows are examples of good fits. Choose by the tools and model the work needs.
+Workers are **the agents the person allows** ([onboarding](onboarding.md), question 6). "Agent tooling"
+can narrow that, never widen it. If neither names any, use any agent Orca can start here. An agent that is not
+allowed stays out under another agent's name too: Antigravity also offers `claude-*` models.
 
-| Kind of work | Agent | Model tier |
-|---|---|---|
-| Audits, tracing, hard design, fixes that need a failing test first | Codex | its strongest model, high effort |
-| Routine edits, check runs | Codex | its general model, medium effort |
-| Trivial mechanical jobs | Codex | its smallest model |
-| Research with sources | Grok | its strongest model, high effort |
-| Quick lookups | Grok | its fast model |
-| Browser work | Antigravity | its configured model; never one of the `claude-*` models it also offers |
+**Choose by how hard the work is and the tools it needs**, not by habit, and share it among the
+agents allowed. Hard work and research get a strong model at high effort, simple jobs a small or fast
+one. Pass `--model` and `--effort`, and **name a fallback for each task**, also an allowed agent.
+Give the agent with the smallest quota its work first. For browser checks have the coordinator start
+any servers or use an agent known to start them on that machine.
 
 **Read the current model names; do not trust a list in a document.** They change with every
-update. `orca agent models --environment local --agent <codex|grok|antigravity>` lists the ids
+update. `orca agent models --environment local --agent <agent>` lists the ids
 to pass with `--model`, beside any display name. It reads this machine only: for a worker on
 another server, ask that one (`--environment <server>`).
 
-Antigravity's configured model is the `model` setting in
-`~/.gemini/antigravity-cli/settings.json`, a name or an id. An Antigravity id
-ending `-<level>` already names its effort: pass no different `--effort` with it.
+An Antigravity id ending `-<level>` already names its effort: pass no different `--effort` with it.
 Start Antigravity workers on this machine: Orca prepares their trust for a
 local child worktree, not over SSH. Codex's `ultra` effort starts sub-agents inside the worker;
 `max` is the highest without them.
@@ -125,7 +117,7 @@ Write the specification to a file (`--spec-file`), and in it:
 ## Starting, watching and recovering workers
 
 ```
-orca orchestration worker-start --environment local --spec-file <file> --agent <codex|grok|antigravity> --model <id> --effort <level> --worktree new-child --base-branch origin/<working> --name <short-name> --task-title '<title>' --setup skip
+orca orchestration worker-start --environment local --spec-file <file> --agent <agent> --model <id> --effort <level> --worktree new-child --base-branch origin/<working> --name <short-name> --task-title '<title>' --setup skip
 ```
 
 - With `--repo` for another repository, include it in the worker's name. Orca lists

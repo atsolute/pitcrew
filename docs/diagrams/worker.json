@@ -78,7 +78,7 @@
       "id": "worker",
       "type": "backend",
       "label": "Worker",
-      "sublabel": "Codex, Grok, Antigravity",
+      "sublabel": "any agent you allow",
       "sources": [
         {
           "path": "skills/pitcrew/references/orca.md",
@@ -331,7 +331,7 @@
       "items": [
         "Keys and secrets.",
         "Steps that need this machine or the owner.",
-        "Workers are never Claude, a house default."
+        "Agents the person has ruled out."
       ]
     },
     {

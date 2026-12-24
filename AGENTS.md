@@ -44,8 +44,7 @@ and the memory file, and send the change as a pull request into `dev`.
   spend money or expose data. Keep them offline until the [conditions](MEMORY.md#routing-trial) hold.
 - **Machines**: not recorded here. Each contributor uses their own.
 - **Sibling repositories**: none.
-- **Agent tooling**: Orca is optional. Workers may be Codex, Grok or Antigravity,
-  never Claude. For development worktrees use `--base-branch origin/dev` and
+- **Agent tooling**: Orca is optional. For development worktrees use `--base-branch origin/dev` and
   verify the expected commit before editing. No bot, automations or project skills to restore.
 - **Start adds**: where Orca is installed, compare `orca --version` with the version named in
   [orca.md](skills/pitcrew/references/orca.md). If it is newer, follow [Tool updates](MEMORY.md#tool-updates).

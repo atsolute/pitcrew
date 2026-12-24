@@ -135,6 +135,7 @@ owner picks it.
 - The issues this repository sent to each sibling that changed since the last session,
   reading the comments only on those:
   `gh issue list -R <sibling> --state all --limit 200 --search "<outgoing prefix> in:title updated:>=<date>"`.
+  Look up any issue the plan links by its number: it may have no prefix.
 - For each list that reaches 200, raise the limit and check again or report that
   coverage may be incomplete. A failed or partial search cannot establish absence.
 - Where publishing follows the merge as a separate step, compare each live version

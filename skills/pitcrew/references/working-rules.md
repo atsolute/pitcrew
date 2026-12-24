@@ -355,6 +355,9 @@ goes as a GitHub issue on it:
   open; if it needs the owner, say so in a comment and leave it open.
 - Issues are visible to everyone with access to the repository: no secrets, no customer
   data, no personal details in them, and on a public one no unannounced plans.
+  **A private repository is never named in a public one**, its plan included. An issue from a private to a
+  public one has a plain title without the prefix, and no link, path or commit of the sender, in comments
+  too. Keep its link in the private plan until it closes.
 - **A claim waits for a release.** When one repository describes another (a website
   describing a product), it describes only what is on the other's release branch.
   Where publishing is separate, wait for the change to go live.

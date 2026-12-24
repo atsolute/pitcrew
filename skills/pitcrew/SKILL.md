@@ -21,7 +21,7 @@ description: >-
 
 A method for working on a repository with AI coding agents, so that nothing exists only on
 one machine or in one session, the documents stay the truth about the project, and the
-owner decides what only the owner can decide. It is generic: everything particular to one
+owner's decisions stay the owner's. It is generic: everything particular to one
 repository lives in that repository's own `AGENTS.md`, which this skill reads.
 
 From any other repository, send a lesson about the method through the public "Skill gap"
@@ -91,6 +91,7 @@ down, wherever the session started. Defer GitHub-only steps for other hosts. Wha
 - **Sibling repositories**: path (not in a public repository), host and repository name, the issue-title prefixes both ways
   (`From <this repo>:` out, `From <sibling>:` in), and that they are read-only from here;
   "none" if there are none (a single project, or several projects kept in one repository).
+  A public repository never lists a private one, not even its prefix: that entry goes in the person's own instructions and counts there.
 - **Agent tooling**: whether Orca is used, which agents may be workers, the Orca bot's
   permanent address (`bot:<uuid>`) and name, its automation ids if any, and the command that restores
   the project's skills.
@@ -133,8 +134,8 @@ is a rule change ([`references/learning.md`](references/learning.md)).
    anything that spends money, contacts people, publishes, deletes or cannot be undone.
 7. **Heavy work goes to workers** where Orca is used, and **every claim a worker makes is
    checked** against the code or the source before it is recorded or acted on.
-8. **No Claude workers in Orca**: workers are Codex, Grok or Antigravity; the session the
-   person is talking to, whichever agent it is, coordinates and keeps small jobs.
+8. **The person chooses which agents may be workers** in Orca. The session they are talking to,
+   whichever agent it is, coordinates and keeps small jobs.
 9. **Routines stay lean**: no step that waits on an outside answer, repeats another step,
    or tells the owner what they already see. Watch checks in the background and wait for
    the last push's checks before calling the work done.

@@ -58,8 +58,8 @@ default. Skip any question whose answer the person has already given, in this co
 5. **Attribution lines** (such as `Co-Authored-By: Claude`) in commits and pull requests: off
    (default), or the agents' own.
    If off, offer to set it in their user-level settings too ("Settings", below).
-6. **Workers**: whether they use Orca (default: not used); if so, which agents may be workers (default: Codex,
-   Grok and Antigravity, not Claude), and whether heavy work goes to workers without asking
+6. **Workers**: whether they use Orca (default: not used); if so, which agents may be workers (default: any
+   they have), and whether heavy work goes to workers without asking
    (default) or only when they say.
 7. **What else needs approval?** Record only conditions the person gives, or
    "nothing more". Copying defaults here can turn authorised routine cleanup into an

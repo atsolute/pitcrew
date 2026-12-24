@@ -7,6 +7,12 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- You choose which agents may be Orca workers. Claude is no longer ruled out for everyone, and Antigravity is no
+  longer kept to browser work. Saved preferences still apply. To keep Claude out, say so in yours.
+- A public repository never records or names a private related one, and an issue from a private repository to a public one
+  does not name the sender.
+- The README credits the projects our ideas come from and says which setups are not covered yet. Release
+  notes link to the full changelog and the update steps.
 - The preferences ask only whether you maintain Pitcrew or contribute to it. No rule used the third role.
 - [SECURITY.md](SECURITY.md) says that the rule about secrets is an instruction, not a barrier, and shows how to block `.env`.
 - Start takes in the update when the folder holds only untracked files. They stay as they are and are named in the report.

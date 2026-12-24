@@ -171,8 +171,7 @@ The handoff travels with the code. In this repository, open [AGENTS.md](AGENTS.m
 
 Claude Code, Codex, Cursor, Gemini CLI, Antigravity and other agents that read Agent Skills.
 With [Orca](skills/pitcrew/references/orca.md), an optional app that runs several agents, your
-agent can hand work to Codex, Grok or Antigravity and check the result. By default Claude
-can coordinate but never runs as a worker.
+agent can hand work to the other agents you allow and check the result.
 
 ## Privacy
 
@@ -187,6 +186,9 @@ anonymised draft and the public address, and posts only after your approval.
 ## Status
 
 **[Latest release](https://github.com/atsolute/pitcrew/releases/latest)** · Used daily by its maintainer.
+
+Pitcrew suits one owner, on one or more computers, with a working branch beside the release branch.
+Teams, forks and projects without a separate working branch are not covered yet.
 
 [How Pitcrew is tested](evals/README.md) has the results so far, with the misses and what is still
 untested. The numbers are small.
@@ -242,4 +244,4 @@ and our [security policy](SECURITY.md).
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). Many ideas come from other projects, [credited here](skills/pitcrew/references/sources.md).

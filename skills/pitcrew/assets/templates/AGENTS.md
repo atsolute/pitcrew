@@ -31,7 +31,7 @@ What the pitcrew skill reads from this repository.
 - **Machines**: <"not recorded here" unless the repository is confirmed private; then names,
   how to tell them apart, what differs on each>.
 - **Sibling repositories**: <path (only in a private repository), host and repository name, `From <this repo>:` out / `From <sibling>:`
-  in; read only from here>. <None, if none.>
+  in; read only from here>. <None, if none. In a public repository, leave out a private one and its prefix.>
 - **Agent tooling**: <Orca used or not; worker agents allowed; the Orca bot's address `bot:<uuid>` and name, automation ids, or none>; skills
   restored with `<npm run agents:setup>`.
 - **Start adds**: <steps particular to this repository, or "nothing">.

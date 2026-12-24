@@ -198,7 +198,7 @@
       ],
       "type": "backend",
       "label": "Orca workers",
-      "sublabel": "Codex, Grok, Antigravity",
+      "sublabel": "any agent you allow",
       "tag": "where Orca is used",
       "drilldowns": [
         {

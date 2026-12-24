@@ -77,9 +77,9 @@ checks and any chat the owner still needs to close in Orca.
   copied: name where it is kept instead, if that is safe to say.
   - In a private repository (step 4), copy the owner's words exactly, but leave out a remark about a
     person that the instruction does not need.
-  - In a public one, use neutral words with the same scope and conditions. Leave out machine
-    names, private paths, unannounced plans, private reasons and candid remarks, in everything
-    this step writes. If the next session needs something that cannot be said safely, the plan
+  - In a public one, use neutral words with the same scope and conditions. Leave out private
+    repositories, machine names, private paths, unannounced plans, private reasons and candid remarks,
+    in everything this step writes. If the next session needs something that cannot be said safely, the plan
     puts the affected work on hold until the owner has been asked. Say what kind of thing was
     left out, and whether visibility was unclear, in the report, never in the repository.
 - **The memory file:** what a later session needs that no other document records (an
