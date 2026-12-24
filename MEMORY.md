@@ -137,6 +137,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   pull request title and description, so `main` names each release.
 - Keep releases immutable so a version always identifies the same contents.
   Retry a failed publication on the same tag. Correct released contents in a new patch.
+  A tag runs its own copy of the workflows, so a fault there needs a new version. If the workflows or
+  `scripts/check.mjs` changed, run their steps in a tag checkout before asking for the release.
 - Limit write access because it controls who can merge and tag. Revisit that
   safeguard before extending access. Agents never hold administrative privileges.
   Only the maintainer approves each release and makes administrative changes.
