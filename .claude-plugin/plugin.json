@@ -1,6 +1,6 @@
 {
   "name": "pitcrew",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Help coding agents pick up where the last session stopped, keep project documents current and check changes before release.",
   "author": {
     "name": "Atsolute"

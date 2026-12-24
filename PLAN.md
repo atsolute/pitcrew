@@ -6,8 +6,9 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 Written 2026-12-24.
 
-1. **First: check that `v1.1.0` is published** and that `main` is back in `dev`. If not, finish the
+1. **First: check that `v1.1.1` is published** and that `main` is back in `dev`. If not, finish the
    [release](AGENTS.md#maintainer-sessions) from its pull request. The maintainer approves the exact commit.
+   `v1.1.0` is a tag without a release, because its checks failed in a tag checkout. Leave it.
    Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix steps, the release workflow or the
    GitHub rules change. After a real urgent fix, note what went wrong.
 2. Check new issues and Discussions. Reproduce reported problems and sort
