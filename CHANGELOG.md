@@ -7,6 +7,7 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- On a related repository you neither own nor work in, the agent shows you an issue or comment and posts it only after a yes.
 - A session opened with "carry on" does Start's checks, then begins the first planned step that needs
   nothing from the owner. "Start" still reports and waits.
 - Before the first push a person did not ask for, the agent asks whether to push finished work

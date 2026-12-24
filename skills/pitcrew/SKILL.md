@@ -106,7 +106,8 @@ the skill's defaults apply where neither does. Steps a repository adds to Start 
 session run in addition to the skill's routine, in their place in it, not as a second routine.
 
 **Asking for a routine authorises its named steps**, including asking the bot, opening
-a sibling issue, closing settled issues and deleting this session's recorded scratch work.
+an issue on a sibling the owner owns or works in (elsewhere, show the text first), closing
+settled issues and deleting this session's recorded scratch work.
 A step the repository or the person says to ask about first is still asked, and so is
 whether to push without asking, until the person has answered. Any other
 action on the ask-first list is prepared and listed, not done.

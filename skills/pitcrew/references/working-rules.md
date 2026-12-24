@@ -335,6 +335,11 @@ goes as a GitHub issue on it:
 - **Before filing, search the sibling's issues** by subject, then add to an open one only if
   it tracks the same defect or the same request (two problems with one feature can need two
   issues); a closed issue for the same defect may mean it came back, so say so.
+- **On a repository the owner neither owns nor works in, show the address, title and full text,
+  and post only after a yes**, comments too. It counts as working there if
+  `gh repo view <sibling> --json viewerPermission` says `WRITE`, `MAINTAIN` or `ADMIN`. If you
+  cannot tell, show it. A routine does not wait: it notes in the plan that the issue is pending
+  and shows it in the report.
 - Write the body to a file: `gh issue create -R <sibling> --title '…' --body-file <file>`.
   Keep the title in single quotes, with no apostrophe in it: outside them a shell can run what stands in backticks.
 - **If `gh` reports an error, list the sibling's latest issues before retrying**: GitHub can
