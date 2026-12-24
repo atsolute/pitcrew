@@ -32,7 +32,8 @@ not pushed or not pulled, read against `origin/<working>` itself (`git rev-list 
 ([`setup.md`](setup.md), section 4), other branches on the remote, and how far the working branch is
 ahead of the release branch (`git rev-list --count origin/<release>..origin/<working>`). If the checked-out branch is the working branch, no
 tracked file is changed (name any untracked ones in the report) and it is only behind, note the commit `origin/<working>` points to and read
-`git diff HEAD <that commit>`. **If it changes or adds something a Git hook, an install, a restore or a
+`git diff HEAD <that commit>`, but list the files first (`--name-only`) and leave out the contents of any
+that may hold secrets, such as `.env`. **If it changes or adds something a Git hook, an install, a restore or a
 Start add runs** (the hook or its configuration, a command, a script, `skills-lock.json`), hold the
 update: finish the steps that change nothing, say what changed and ask. On a yes, take in the
 commit you showed, not a newer one, then do the held steps. New dependencies and other lock file changes

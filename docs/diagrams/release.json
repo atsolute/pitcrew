@@ -215,16 +215,10 @@
       "label": "fix only"
     },
     {
-      "id": "merged-sync",
-      "from": "merged",
-      "to": "sync",
-      "label": "hotfix"
-    },
-    {
       "id": "published-sync",
       "from": "published",
       "to": "sync",
-      "label": "regular"
+      "label": "merge back"
     },
     {
       "id": "verify-held",
@@ -262,7 +256,7 @@
       "title": "Urgent fixes",
       "items": [
         "Branch from main when dev is not ready. No database changes. Use the same checks and approval.",
-        "Merge main back into dev immediately after confirmation. Check and push before deleting the hotfix branch."
+        "Merge main back into dev as soon as the fix is published. Check and push before deleting the hotfix branch."
       ]
     }
   ]

@@ -38,8 +38,8 @@ on `dev`. Outside contributions target `dev` by pull request.
 ![The owner approves a checked pull request into main, then the workflow verifies the signed tag and publishes a GitHub Release from the changelog.](release.svg)
 
 Normally the pull request comes from `dev`. For an urgent fix, branch
-`hotfix/<name>` from `main` and bring the confirmed merge back into `dev`
-immediately. The workflow checks the signed `vX.Y.Z` tag, ancestry on `main`,
+`hotfix/<name>` from `main` and bring the merge back into `dev` as soon as it
+is published. The workflow checks the signed `vX.Y.Z` tag, ancestry on `main`,
 both plugin versions, the skill's version and the matching section of `CHANGELOG.md`.
 
 ## One Orca worker

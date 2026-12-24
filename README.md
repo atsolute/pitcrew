@@ -124,8 +124,8 @@ them with your existing instructions and asks before changing settings outside y
 
 Then run **`/pitcrew start`**, **`$pitcrew start`** in Codex, or just say **“Start”**.
 The agent comes in, the crew reads where things stand, and you choose the next task
-before it goes back out. Open with **“carry on”** instead and it goes straight on with the first
-planned step that needs nothing from you.
+before it goes back out. Open with **“carry on”** instead and, if your checkout is up to date
+on the working branch, it goes straight on with the first planned step that needs nothing from you.
 
 When you're done, say **“End session”**. The agent records what's finished, what's
 still open and where to begin next time. Try “Start” in a fresh chat.

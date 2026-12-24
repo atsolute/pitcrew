@@ -960,12 +960,10 @@ opened. The complete license is preserved in
           <path data-edge-from="hotfix" data-edge-to="checked" data-edge-label="fix only" data-edge-key="5" data-edge-id="hotfix-checked" data-composition-points="269.5,220;269.5,126;377.5,126;377.5,92" data-composition-crossover="halo" data-composition-independent="true" d="M 269.5 220 L 269.5 138 Q 269.5 126 281.5 126 L 365.5 126 Q 377.5 126 377.5 114 L 377.5 92" class="a-default" data-animate="edge" style="--step: 5;" stroke-width="1.2" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 637 92 L 637 114 Q 637 126 649 126 L 797.3 126 Q 809.3 126 809.3 138 L 809.3 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="merged" data-edge-to="sync" data-edge-label="hotfix" data-edge-key="6" data-edge-id="merged-sync" data-composition-points="637,92;637,126;809.3,126;809.3,220" data-composition-crossover="halo" data-composition-independent="true" d="M 637 92 L 637 114 Q 637 126 649 126 L 797.3 126 Q 809.3 126 809.3 138 L 809.3 220" class="a-default" data-animate="edge" style="--step: 6;" stroke-width="1.2" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
           <path data-graph-role="automatic-crossover-underlay" d="M 1164 92 L 1164 150 Q 1164 162 1152 162 L 847.3 162 Q 835.3 162 835.3 174 L 835.3 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="published" data-edge-to="sync" data-edge-label="regular" data-edge-key="7" data-edge-id="published-sync" data-composition-points="1164,92;1164,162;835.3,162;835.3,220" data-composition-crossover="halo" data-composition-independent="true" d="M 1164 92 L 1164 150 Q 1164 162 1152 162 L 847.3 162 Q 835.3 162 835.3 174 L 835.3 220" class="a-default" data-animate="edge" style="--step: 7;" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+          <path data-edge-from="published" data-edge-to="sync" data-edge-label="merge back" data-edge-key="7" data-edge-id="published-sync" data-composition-points="1164,92;1164,162;835.3,162;835.3,220" data-composition-crossover="halo" data-composition-independent="true" d="M 1164 92 L 1164 150 Q 1164 162 1152 162 L 847.3 162 Q 835.3 162 835.3 174 L 835.3 220" class="a-default" data-animate="edge" style="--step: 7;" stroke-width="1.2" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
           <path data-graph-role="automatic-crossover-underlay" d="M 909.5 92 L 909.5 132 Q 909.5 144 921.5 144 L 997.8 144 Q 1009.8 144 1009.8 156 L 1009.8 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -1089,13 +1087,9 @@ opened. The complete license is preserved in
           <rect x="275.5" y="165" width="60" height="16" rx="4" class="c-mask"/>
           <text x="305.5" y="176.5" class="t-muted" font-size="10" text-anchor="middle">fix only</text>
         </g>
-        <g data-edge-from="merged" data-edge-to="sync" data-edge-label="hotfix" data-edge-key="6" data-edge-id="merged-sync">
-          <rect x="755.3" y="165" width="48" height="16" rx="4" class="c-mask"/>
-          <text x="779.3" y="176.5" class="t-muted" font-size="10" text-anchor="middle">hotfix</text>
-        </g>
-        <g data-edge-from="published" data-edge-to="sync" data-edge-label="regular" data-edge-key="7" data-edge-id="published-sync">
-          <rect x="841.3" y="183" width="54" height="16" rx="4" class="c-mask"/>
-          <text x="868.3" y="194.5" class="t-muted" font-size="10" text-anchor="middle">regular</text>
+        <g data-edge-from="published" data-edge-to="sync" data-edge-label="merge back" data-edge-key="7" data-edge-id="published-sync">
+          <rect x="841.3" y="183" width="66" height="16" rx="4" class="c-mask"/>
+          <text x="874.3" y="194.5" class="t-muted" font-size="10" text-anchor="middle">merge back</text>
         </g>
         <g data-edge-from="verify" data-edge-to="held" data-edge-label="fail" data-edge-key="8" data-edge-id="verify-held">
           <rect x="967.8" y="174" width="36" height="16" rx="4" class="c-mask"/>

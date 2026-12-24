@@ -170,11 +170,13 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
 - **A worker's base**: without `--base-branch` Orca takes the project's saved base, else
   `origin/HEAD`, `origin/main` or `origin/master`, then a local `main` or `master`. That may be
   the release branch, and the parent workspace does not change it. So pass `--base-branch
-  origin/<working>`, name the expected commit in the task, and have the worker confirm it with
+  origin/<working>` (for an urgent fix's review, `origin/hotfix/<name>`), name the expected commit in the
+  task, and have the worker confirm it with
   `git log -1` before work: if Orca could not fetch, it starts from the copy fetched earlier.
   On a mismatch the worker stops and reports. Push first only commits that are checked and
   ready (never unchecked work just to start a worker, such as a review of it). Otherwise name
-  the commit in the task and have the worker fast-forward to it (`git merge --ff-only <sha>`)
+  the commit in the task and have the worker fast-forward to it
+  (`git merge --ff-only --no-overwrite-ignore <sha>`)
   and confirm with `git log -1`. An unpushed commit is reachable by its id only from a
   worktree of this same clone, so keep that worker on this machine. With **no remote**, pass
   the local working branch (`--base-branch <working>`). Where the remote is not named

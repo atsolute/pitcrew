@@ -50,10 +50,10 @@ and use [Semantic Versioning](https://semver.org/).
   release. The skill, the preferences template and the README now all say so. Preferences saved
   earlier work with it. Say "redo my pitcrew preferences" to refresh their opening lines.
 - Start and Setup no longer replace files Git ignores, such as `.env`, when they bring a checkout up to date.
-  They stop and report them. If your project's `AGENTS.md` names `git pull --ff-only`, point it
+  They stop and report them, and so does bringing a release back to the working branch. If your project's `AGENTS.md` names `git pull --ff-only`, point it
   to Start instead.
 - Start compares with `origin` even when the branch tracks another remote, and works in a project with
-  no remote. Setup works in a single-branch clone.
+  no remote. Setup works in a single-branch clone, with both branches fetched.
 - Undoing a release says how to bring its other work back before the next release, and an urgent fix is
   published before it is merged back.
 - The offer to keep all the defaults says that they include pushing, unless that is already settled.
@@ -74,7 +74,7 @@ and use [Semantic Versioning](https://semver.org/).
   are found in `$CLAUDE_CONFIG_DIR`, and a missing marker is confirmed in the file itself, because Claude Code hides it.
 - Start reads what a colleague pushed before it takes it in. If that changes or adds something a Git hook, an install,
   a restore or an added step runs, it says so and waits for a yes. Before, a changed hook ran
-  during the pull itself.
+  during the pull itself. It does not print what is in files that may hold secrets, such as a committed `.env`.
 - Urgent fixes: plan and memory updates stay on the working branch, an order such as "just push
   it" does not approve a commit the owner has not seen, and undoing a release says which earlier
   problem comes back. While users are affected, another agent reviews the fix at once instead of

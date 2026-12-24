@@ -77,7 +77,7 @@ for a release starts the review. The merge needs separate approval.
    - Flag unpublished changes in the merge summary or through a bot. If the project
      keeps an `[Unreleased]` section, reopen it on the working branch after step 8.
 8. **Bring the merge back**. Fetch first, then on the working branch run
-   `git merge --ff-only origin/<release>` and push under [Commits](working-rules.md#commits).
+   `git merge --ff-only --no-overwrite-ignore origin/<release>` and push under [Commits](working-rules.md#commits).
    Report a failed fast-forward instead of merging, except for the hotfix below.
    Where Orca is used, detach the merged pull request from the working branch's workspace:
    `orca reference list --worktree <selector>`, then `orca reference remove --worktree
@@ -96,8 +96,9 @@ Tell the owner which review is missing and ask for their approval. After the rel
 the fix reviewed again without the hurry.
 
 As soon as the merge is confirmed, publish as approved, then do step 8 with a merge of the
-fetched release branch into the working branch, even if it cannot fast-forward. Check and push the result, then
-delete the hotfix branch. Otherwise the next release can undo the fix.
+fetched release branch into the working branch, even if it cannot fast-forward. That merge
+replaces ignored files such as `.env`, even with `--no-overwrite-ignore` (Git 2.56.1): if it adds a path where one
+exists, stop and report. Check and push the result, then delete the hotfix branch. Otherwise the next release can undo the fix.
 
 ## When a release breaks something
 

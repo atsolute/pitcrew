@@ -164,7 +164,8 @@ settings"). The shared Claude settings cover attribution only.
   sections 4 and 5. With existing history, stop if the tree is dirty or a switch is unsafe.
   - With a remote, verify the working tip (`git ls-remote --heads origin refs/heads/<working>`)
     and fetch it if present (in a single-branch clone, first run
-    `git remote set-branches --add origin <working>`). Stop on a failed lookup or fetch. If the remote has no
+    `git remote set-branches origin '*'`, present or not, so that both branches can be compared).
+    Stop on a failed lookup or fetch. If the remote has no
     working branch, verify the remote release tip before using it as a base.
   - Pass `--no-overwrite-ignore` to each `git switch`. Switch to the local working branch if
     present. If only the remote has it, use `git switch -c <working> --track origin/<working>`. If neither

@@ -127,7 +127,7 @@ When the owner steps away and says to carry on:
   comparison or checks fail. Failing project checks alone do not hold an unfinished branch the person agreed to back up,
   or End session's update of the plan, memory and
   decision records, if the same checks fail without it.
-  A check for secrets or private details always holds the push. Also hold and report it unless this session made each
+  A failed check for secrets or private details always holds the push. Also hold and report it unless this session made each
   commit or deliberately brought it in after checking it. Identifying another
   session's commit is not enough.
   Push only the checked commit to the named branch
