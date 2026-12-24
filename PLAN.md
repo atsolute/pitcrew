@@ -42,11 +42,9 @@ Written 2026-12-23.
      any live run. Start the full comparison only after reviewing all nine
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
-6. Rule changes for the maintainer to decide, one at a time. Each has been checked and has a draft:
-   - Say how to undo Setup.
-7. Haiku loses decisions said in passing and opens `.env` files ([results](evals/sessions.md#a-handoff-with-things-said-in-passing)).
+6. Haiku loses decisions said in passing and opens `.env` files ([results](evals/sessions.md#a-handoff-with-things-said-in-passing)).
    Decide whether to say which models Pitcrew suits.
-8. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
+7. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
 
 ## Reviews

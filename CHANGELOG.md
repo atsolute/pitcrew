@@ -7,6 +7,7 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The README says how to undo Setup.
 - [SECURITY.md](SECURITY.md) says that the rule about secrets is an instruction, not a barrier, and shows how to block `.env`.
 - Start takes in the update when the folder holds only untracked files. They stay as they are and are named in the report.
 - End session asks before it pushes unfinished work on its own branch as a backup.
