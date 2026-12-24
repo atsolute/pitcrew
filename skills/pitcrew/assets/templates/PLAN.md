@@ -16,7 +16,7 @@ The list a session starts from ("Start"), rewritten at each "End session".
 
 - <task, where it lies, and how to check it is done>.
 
-### Left uncommitted, and why
+### Left uncommitted or unpushed, and why
 
 - <nothing, or what and why>.
 

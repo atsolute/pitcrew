@@ -1,6 +1,6 @@
 # Pitcrew diagrams
 
-The overview and session diagrams describe **v1.0.1**, the others **v1.0.0**. Each box cites the files behind it in the
+All diagrams describe **v1.1.0**. Each box cites the files behind it in the
 corresponding JSON source. If a file and a diagram disagree, follow the file.
 
 ## Overview
@@ -21,7 +21,7 @@ plugin and `gh skill`.
 
 Start never updates Pitcrew. When a newer release is out, it tells the owner to use the
 original installer.
-Project copies follow project restore. In product repositories, agents write
+Project `npx skills` copies in the lock file follow project restore. In product repositories, agents write
 Proposed ADRs in `docs/decisions/`. Only the owner can accept them, and only
 Accepted records bind.
 
@@ -38,8 +38,8 @@ on `dev`. Outside contributions target `dev` by pull request.
 ![The owner approves a checked pull request into main, then the workflow verifies the signed tag and publishes a GitHub Release from the changelog.](release.svg)
 
 Normally the pull request comes from `dev`. For an urgent fix, branch
-`hotfix/<name>` from `main` and bring the confirmed merge back into `dev`
-immediately. The workflow checks the signed `vX.Y.Z` tag, ancestry on `main`,
+`hotfix/<name>` from `main` and bring the merge back into `dev` as soon as it
+is published. The workflow checks the signed `vX.Y.Z` tag, ancestry on `main`,
 both plugin versions, the skill's version and the matching section of `CHANGELOG.md`.
 
 ## One Orca worker

@@ -55,6 +55,12 @@ jobs:
             END { if (count != 1) exit 1 }
           ' CHANGELOG.md > "$RUNNER_TEMP/notes"
           grep -q '[^[:space:]]' "$RUNNER_TEMP/notes"
+          home="https://github.com/$GITHUB_REPOSITORY"
+          printf '\n[How to update](%s)\n' "$home/blob/$TAG/README.md#install" >> "$RUNNER_TEMP/notes"
+          changes=$(awk -v label="[$version]:" '$1 == label { print $2; exit }' CHANGELOG.md)
+          if [[ "$changes" == "$home/compare/"*"...$TAG" ]]; then
+            printf '\n[Full changelog](%s)\n' "$changes" >> "$RUNNER_TEMP/notes"
+          fi
           echo "body=$(base64 -w0 "$RUNNER_TEMP/notes")" >> "$GITHUB_OUTPUT"
 
   publish:

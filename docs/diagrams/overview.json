@@ -9,7 +9,7 @@
     "feedback_links": false,
     "repository": {
       "url": "https://github.com/atsolute/pitcrew.git",
-      "revision": "v1.0.1",
+      "revision": "v1.1.0",
       "link_mode": "local-only"
     },
     "legend": {
@@ -50,18 +50,18 @@
       "sources": [
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 35,
-          "end_line": 52
+          "line": 37,
+          "end_line": 54
         },
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 72,
-          "end_line": 72
+          "line": 75,
+          "end_line": 75
         },
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 125,
-          "end_line": 126
+          "line": 133,
+          "end_line": 134
         }
       ],
       "tag": "or names a job"
@@ -90,18 +90,18 @@
       "sources": [
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 32,
-          "end_line": 52
+          "line": 34,
+          "end_line": 54
         },
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 125,
-          "end_line": 133
+          "line": 133,
+          "end_line": 141
         },
         {
           "path": "skills/pitcrew/references/learning.md",
-          "line": 115,
-          "end_line": 128
+          "line": 117,
+          "end_line": 130
         }
       ]
     },
@@ -122,18 +122,18 @@
       "sources": [
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 73,
-          "end_line": 76
+          "line": 76,
+          "end_line": 79
         },
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 97,
-          "end_line": 102
+          "line": 102,
+          "end_line": 107
         },
         {
           "path": "skills/pitcrew/references/start.md",
-          "line": 73,
-          "end_line": 80
+          "line": 91,
+          "end_line": 98
         }
       ]
     },
@@ -154,8 +154,8 @@
       "sources": [
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 97,
-          "end_line": 102
+          "line": 102,
+          "end_line": 107
         }
       ]
     },
@@ -177,12 +177,12 @@
         {
           "path": "skills/pitcrew/references/toolbox.md",
           "line": 8,
-          "end_line": 12
+          "end_line": 15
         },
         {
           "path": "skills/pitcrew/references/start.md",
-          "line": 93,
-          "end_line": 101
+          "line": 112,
+          "end_line": 123
         }
       ]
     },
@@ -198,7 +198,7 @@
       ],
       "type": "backend",
       "label": "Orca workers",
-      "sublabel": "Codex, Grok, Antigravity",
+      "sublabel": "any agent you allow",
       "tag": "where Orca is used",
       "drilldowns": [
         {
@@ -210,13 +210,13 @@
       "sources": [
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 127,
-          "end_line": 130
+          "line": 135,
+          "end_line": 138
         },
         {
           "path": "skills/pitcrew/references/orca.md",
-          "line": 208,
-          "end_line": 213
+          "line": 190,
+          "end_line": 195
         }
       ]
     },
@@ -236,8 +236,8 @@
       "sources": [
         {
           "path": "skills/pitcrew/SKILL.md",
-          "line": 134,
-          "end_line": 136
+          "line": 142,
+          "end_line": 144
         }
       ]
     },
@@ -264,13 +264,13 @@
       "sources": [
         {
           "path": "skills/pitcrew/references/learning.md",
-          "line": 130,
-          "end_line": 142
+          "line": 132,
+          "end_line": 144
         },
         {
           "path": "AGENTS.md",
-          "line": 17,
-          "end_line": 19
+          "line": 21,
+          "end_line": 23
         }
       ],
       "tag": "outside PRs target dev"
@@ -304,13 +304,13 @@
         },
         {
           "path": ".github/workflows/release.yml",
-          "line": 59,
-          "end_line": 77
+          "line": 66,
+          "end_line": 84
         },
         {
           "path": "skills/pitcrew/references/release.md",
-          "line": 63,
-          "end_line": 66
+          "line": 73,
+          "end_line": 76
         }
       ]
     },
@@ -339,12 +339,12 @@
         {
           "path": ".github/workflows/check.yml",
           "line": 24,
-          "end_line": 33
+          "end_line": 71
         },
         {
           "path": "AGENTS.md",
-          "line": 91,
-          "end_line": 92
+          "line": 111,
+          "end_line": 113
         }
       ]
     }
@@ -439,7 +439,7 @@
       "dot": "cyan",
       "title": "Which rule wins",
       "items": [
-        "Inside a repository its AGENTS.md wins.",
+        "Inside a repository its AGENTS.md wins. Personal approval requirements still apply.",
         "Next, personal instructions, where it says nothing.",
         "Last, the skill's house defaults, where neither does."
       ]
@@ -456,8 +456,8 @@
       "dot": "amber",
       "title": "Updates",
       "items": [
-        "Start never updates Pitcrew. Project copies follow project restore.",
-        "Start reminds the owner to update through the original installer."
+        "Start never updates Pitcrew. Project restore covers locked npx skills copies.",
+        "If the release is newer or either version is unknown, Start gives the original installer's update command."
       ]
     }
   ]

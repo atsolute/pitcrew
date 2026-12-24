@@ -25,7 +25,9 @@ Install or update a skill only when the owner asks for that skill. For a global 
 this installer use Node 22.20 or newer and `npx skills@1.12.1 update <skill> -g`. For any
 other copy use its original installer and scope. First show the owner the skill's audits at
 `https://skills.sh/<owner>/<repo>/<skill>`: updates with medium or high findings still
-install. No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, audits are off in
+install. A clean audit is not proof: malicious skills that copy popular names have been rated
+safe. Confirm the owner and repository, and read the skill and its scripts before installing.
+No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set, audits are off in
 the skills config, or no audit exists for the source: say so. Read the output. Never use
 `--bypass-audit` or `-y` for updates. `-y` accepts even critical findings. On a block,
 leave the copy alone and tell the owner. Report stale audits too. A block stops the rest
@@ -35,12 +37,13 @@ skills.sh audits it again. Without a terminal a critical finding refuses the ins
 
 | Skill | For | Install |
 |---|---|---|
-| `pitcrew` | This method | `npx skills@1.12.1 add atsolute/pitcrew --skill pitcrew -g -a '*'` |
+| `pitcrew` | This method | `npx skills@1.12.1 add atsolute/pitcrew --skill pitcrew -g -a <each agent without a copy>` |
 | `archify` (optional, third party) | Architecture, workflow and sequence diagrams as standalone HTML. Build at most three at once: each opens a browser, and too many can stall. Install only at the owner's request, after they have read its source and audits | `npx skills@1.12.1 add tt-a1i/archify --skill archify -g -a claude-code -a codex -a antigravity` |
 
 Without a terminal, as agents run, npx downloads the CLI without asking, so no flag is
-needed. If an agent cannot tell which agents the person uses, it hands the command to
-the person to run.
+needed. When it does not recognise the agent running it (seen in Grok), the CLI stops at a question and exits 0 with
+nothing installed: check that `npx skills@1.12.1 list -g --json` shows it for each agent wanted. If not, or if an
+agent cannot tell which agents the person uses, it hands the command to the person to run.
 
 Installing or updating a **private** skill clones it over HTTPS. On Windows, Git Credential
 Manager asks in a popup which GitHub account to use when it holds more than one, and the
@@ -57,6 +60,8 @@ edits before running it directly. It can replace modified copies.
 
 The script restores git sources for Codex in a scratch folder. It copies in only
 missing skills and manages Claude Code links in the project.
+It keeps a copy whose pin has moved (`npx skills@1.12.1 list -p` marks it `modified`), and reports,
+without removing, a linked skill the lock no longer names.
 It reports missing skills from local paths or packages and folders without `SKILL.md`.
 It leaves a version 1 lock alone until the move below. It refuses linked
 destination folders and leaves conflicting Claude links in place for review

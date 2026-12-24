@@ -10,7 +10,7 @@ used.
 matches the installed version. This file adds the method's own rules, what that guide leaves
 out and [known Orca problems](#known-orca-problems).
 
-**Checked through Orca 1.4.318** (guide, help, docs and source). If `orca --version` differs,
+**Checked through Orca 1.4.321** (guide, help, docs and source). If `orca --version` differs,
 details here may not fit. Where the two differ on how a command behaves, the installed guide
 and help win. Our rules on worker agents, owner decisions, checking claims and cleanup hold
 on every version.
@@ -41,30 +41,22 @@ coordinator.
 
 ## Choosing the agent and the model
 
-Workers are **Codex, Grok or Antigravity**, never Claude (a house default; the repository
-may set its own exceptions). Give each the agent and model that fit its part, passed with
-`--model` and `--effort`, and **name a fallback for each task**. Give the agent with the smallest
-quota its work first. For browser checks have the coordinator start any servers or use
-an agent known to start them on that machine.
-The rows are examples of good fits. Choose by the tools and model the work needs.
+Workers are **the agents the person allows** ([onboarding](onboarding.md), question 6). "Agent tooling"
+can narrow that, never widen it. If neither names any, use any agent Orca can start here. An agent that is not
+allowed stays out under another agent's name too: Antigravity also offers `claude-*` models.
 
-| Kind of work | Agent | Model tier |
-|---|---|---|
-| Audits, tracing, hard design, fixes that need a failing test first | Codex | its strongest model, high effort |
-| Routine edits, check runs | Codex | its general model, medium effort |
-| Trivial mechanical jobs | Codex | its smallest model |
-| Research with sources | Grok | its strongest model, high effort |
-| Quick lookups | Grok | its fast model |
-| Browser work | Antigravity | its configured model; never one of the `claude-*` models it also offers |
+**Choose by how hard the work is and the tools it needs**, not by habit, and share it among the
+agents allowed. Hard work and research get a strong model at high effort, simple jobs a small or fast
+one. Pass `--model` and `--effort`, and **name a fallback for each task**, also an allowed agent.
+Give the agent with the smallest quota its work first. For browser checks have the coordinator start
+any servers or use an agent known to start them on that machine.
 
 **Read the current model names; do not trust a list in a document.** They change with every
-update. `orca agent models --environment local --agent <codex|grok|antigravity>` lists the ids
+update. `orca agent models --environment local --agent <agent>` lists the ids
 to pass with `--model`, beside any display name. It reads this machine only: for a worker on
 another server, ask that one (`--environment <server>`).
 
-Antigravity's configured model is the `model` setting in
-`~/.gemini/antigravity-cli/settings.json`, a name or an id. An Antigravity id
-ending `-<level>` already names its effort: pass no different `--effort` with it.
+An Antigravity id ending `-<level>` already names its effort: pass no different `--effort` with it.
 Start Antigravity workers on this machine: Orca prepares their trust for a
 local child worktree, not over SSH. Codex's `ultra` effort starts sub-agents inside the worker;
 `max` is the highest without them.
@@ -125,7 +117,7 @@ Write the specification to a file (`--spec-file`), and in it:
 ## Starting, watching and recovering workers
 
 ```
-orca orchestration worker-start --environment local --spec-file <file> --agent <codex|grok|antigravity> --model <id> --effort <level> --worktree new-child --base-branch origin/<working> --name <short-name> --task-title "<title>" --setup skip
+orca orchestration worker-start --environment local --spec-file <file> --agent <agent> --model <id> --effort <level> --worktree new-child --base-branch origin/<working> --name <short-name> --task-title '<title>' --setup skip
 ```
 
 - With `--repo` for another repository, include it in the worker's name. Orca lists
@@ -178,11 +170,13 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
 - **A worker's base**: without `--base-branch` Orca takes the project's saved base, else
   `origin/HEAD`, `origin/main` or `origin/master`, then a local `main` or `master`. That may be
   the release branch, and the parent workspace does not change it. So pass `--base-branch
-  origin/<working>`, name the expected commit in the task, and have the worker confirm it with
+  origin/<working>` (for an urgent fix's review, `origin/hotfix/<name>`), name the expected commit in the
+  task, and have the worker confirm it with
   `git log -1` before work: if Orca could not fetch, it starts from the copy fetched earlier.
   On a mismatch the worker stops and reports. Push first only commits that are checked and
   ready (never unchecked work just to start a worker, such as a review of it). Otherwise name
-  the commit in the task and have the worker fast-forward to it (`git merge --ff-only <sha>`)
+  the commit in the task and have the worker fast-forward to it
+  (`git merge --ff-only --no-overwrite-ignore <sha>`)
   and confirm with `git log -1`. An unpushed commit is reachable by its id only from a
   worktree of this same clone, so keep that worker on this machine. With **no remote**, pass
   the local working branch (`--base-branch <working>`). Where the remote is not named
@@ -249,21 +243,25 @@ ends miss.
   review. After rebase or cherry-pick, try `git cherry <working> <branch>`. Every
   patch should show `-` for an equivalent upstream patch. Keep the branch if a patch
   shows `+` (no match), a merge is unchecked or anything is uncertain.
-  Files there that were never committed, ignored ones included, are kept unless the
-  owner says otherwise; with no answer, keep them and name them in the report.
+  Files there that were never committed, ignored ones included, and commits on no branch
+  (the worktree's `HEAD` is not its branch tip) are kept unless the owner says otherwise; with no
+  answer, keep them and name them in the report.
 - Remove its worktree (`git worktree remove`) and branch once its work is in. On Windows,
   remove leftover junctions in its `node_modules` as links, never through them.
 - Finish or release child workers, and bring in their work, before removing a parent
   workspace: deleting the parent in Orca's app can delete its children too.
 - An abandoned worker's chat may not close from the command line: name it for the owner.
-- **`retained`** (exit 0, like `released`) has several reasons, and calling
-  `worker-release` again closes none of them:
+- **`retained`** (exit 0, like `released`) has several reasons. Calling
+  `worker-release` again clears only the two kept-open ones:
   - `ownership_transferred`: a later dispatch to the same worker took over its terminal.
     Release that later dispatch once it has finished; if the first still shows `retained`
     and its terminal and worktree are gone (check both), there is nothing more to close.
+  - `user_requested` (kept open with `worker-keep-open` or `--keep-open`): release it once no
+    one will use its chat.
+  - `user_kept` (a person chose Keep open in the app): leave it. Once its worktree is deleted and
+    its process has exited, `worker-release` clears it (Orca 1.4.320 or newer).
   - Any other reason, such as `external_terminal` (started on a terminal Orca did not
-    create), `user_takeover`, `user_requested` or `user_kept` (a person took it over or
-    chose to keep it), `identity_unproven` (Orca cannot prove whose process it is) or `no_owned_resource` (made
+    create), `user_takeover` (a person took it over), `identity_unproven` (Orca cannot prove whose process it is) or `no_owned_resource` (made
     with `orchestration dispatch`): leave it, check whether anything still runs in its
     worktree, and name it with its reason.
 
@@ -300,8 +298,8 @@ caught by a scheduled Orca automation in the repository's checkout, set up when 
 - **Report only**: anything those checks cannot settle, including settings backups and
   unknown untracked or ignored files. Never print secret values or delete tracked files
   from a checkout that will stay in place.
-- **Never touch**: the live settings file, local databases, installed skills and the
-  repository's own list in "Project specifics".
+- **Never touch**: the live settings file, local databases, installed skills and whatever the
+  owner names.
 - **Schedule it to the repository**: weekly for an active one, monthly for a quiet one; just
   after the repository's other weekly job, so the owner reads the reports together; at a time
   the machine is usually awake, with a missed-run grace window (three days) so a sleeping
@@ -310,10 +308,10 @@ caught by a scheduled Orca automation in the repository's checkout, set up when 
   --provider <agent> --workspace path:<checkout> --trigger "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=30"
   --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
   `--model` and `--effort` directly. For a plain automation with fresh runs pass
-  them through `--extra-agent-args`, in the agent's own flags: `"--model <id> --effort <level>"`
-  for Grok and Antigravity, `"--model <id> -c model_reasoning_effort=<level>"` for Codex.
-- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
-  what it reports. Start's look at skipped scheduled runs covers it.
+  them through, in the agent's own flags: `--extra-agent-args="--model <id> --effort <level>"`
+  for Grok and Antigravity, `--extra-agent-args="--model <id> -c model_reasoning_effort=<level>"` for Codex.
+- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes,
+  what it reports and what it must never touch. Start's look at skipped scheduled runs covers it.
 
 ## The Orca bot
 
@@ -328,7 +326,7 @@ one machine (it does not travel with git). If "Project specifics" names one:
 - **Nothing wakes the coordinator when it posts** a review on a pull request (it is not a
   worker of this session). Watch the pull request in the background until the bot's finished
   review appears, as a review or as a comment with its findings
-  (`gh pr view <n> --json reviews,comments`, once a minute, with an upper limit), rather than
+  (`gh pr view <n> -R <owner>/<repo> --json reviews,comments`, once a minute, with an upper limit), rather than
   polling by hand. A status comment is not it: the bot may post "Working…" first.
 - Keep `AGENTS.md` current if a review should check something: the bot reviews against it.
 - **Reach it by its permanent id** in documents and routines (`orca bot list` shows it, as
@@ -364,7 +362,9 @@ and the fix is checked, remove its row and any step above that repeats the worka
 |---|---|---|
 | Antigravity stops for approval on a multi-line `worker_done` or one with `--body-file` | One-line `--body`, with `--report-path` for a longer report | stablyai/orca#76383, stablyai/orca#73516 |
 | Antigravity, or Codex in a terminal, is reported as stopped while its own script runs | Have it wait for the script before ending its turn | stablyai/orca#52826 |
+| A worker waiting on its own question can be reported as stopped, and `reply` may not wake it | Look for its open question first. Answer with `reply`, then `send` if it stays idle | stablyai/orca#77325 |
 | `--effort xhigh` is refused for Antigravity | Use `high` or lower, and no model id ending in a different level | stablyai/orca#45701 |
+| Codex 0.180.0 calls `-c` deprecated, but automations accept no other effort form for it | Keep `-c model_reasoning_effort=<level>` in `--extra-agent-args` | Orca 1.4.321 source |
 | Codex's automatic review can refuse to start a server | The coordinator starts it | Seen on 1.4.316 |
 | A message to a busy worker can become a second dispatch and report | Put the work in the first task where you can; for a worker on this machine `--delivery immediate` refuses instead. Release both | stablyai/orca#54979, reported on 1.4.286 |
 | The start receipt does not name the base, and only a remote named `origin` is probed for one | Always pass `--base-branch` and confirm with `git log -1` | stablyai/orca#21316, stablyai/orca#65789 |

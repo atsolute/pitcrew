@@ -25,7 +25,7 @@ Read what is there: the README, any existing agent documents, the build files
 (`package.json`, `Makefile`, `pyproject.toml`, `Cargo.toml`, …), CI workflows, branches,
 commits, remotes and neighbouring folders. **With no commit or no remote, do local setup
 only.** Defer host queries, creating or attaching a remote, remote branches, protection
-and pushes. Otherwise on GitHub check the default branch (`gh repo view --json defaultBranchRef`)
+and pushes. Otherwise on GitHub check the default branch (`gh repo view <owner>/<repo> --json defaultBranchRef`)
 and open issues. Before editing, select the working branch as in section 4 and re-read
 its instructions and build files. Before its first commit, check which identity
 git will use there ([`machine.md`](machine.md), step 2): with no remote, a rule that picks
@@ -163,24 +163,26 @@ settings"). The shared Claude settings cover attribution only.
   With no commits, use that branch for the first local commit and skip the rest of
   sections 4 and 5. With existing history, stop if the tree is dirty or a switch is unsafe.
   - With a remote, verify the working tip (`git ls-remote --heads origin refs/heads/<working>`)
-    and fetch it if present. Stop on a failed lookup or fetch. If the remote has no
+    and fetch it if present (in a single-branch clone, first run
+    `git remote set-branches origin '*'`, present or not, so that both branches can be compared).
+    Stop on a failed lookup or fetch. If the remote has no
     working branch, verify the remote release tip before using it as a base.
-  - Switch to the local working branch if present. If only the remote has it,
-    use `git switch -c <working> --track origin/<working>`. If neither has it, create
-    the local branch from the verified release tip (local without a remote).
+  - Pass `--no-overwrite-ignore` to each `git switch`. Switch to the local working branch if
+    present. If only the remote has it, use `git switch -c <working> --track origin/<working>`. If neither
+    has it, create the local branch from the verified release tip (local without a remote).
   - If both working refs exist, apply the fast-forward checks in [Start, step 1](start.md).
   - Verify the branch and base. Without a remote, skip the remaining branch settings
     and section 5.
 - Once the working branch exists on GitHub, follow [`check.md`](check.md), "Settings
   and protection" for default branch exceptions. Ask before changing the default
-  (`gh repo edit --default-branch <working>`).
+  (`gh repo edit <owner>/<repo> --default-branch <working>`).
 - **Where the release branch is the default and the owner wants it**, the local working
   branch may track it, so `git status` and Orca show what waits for release, while pushes
   still go to the working branch: `git branch --set-upstream-to=origin/<release> <working>`,
   `git config push.default current`, `git config branch.<working>.pushRemote origin`; check
   with `git push --dry-run` and `git rev-parse --abbrev-ref '@{push}'`. Record it under
   "Branches" in `AGENTS.md`. A plain `git pull` then brings in the release branch: take
-  another machine's work with `git pull --ff-only origin <working>`. Orca's base ref must
+  another machine's work as in [Start, step 1](start.md). Orca's base ref must
   name the working branch ([`orca.md`](orca.md), "Starting, watching and recovering
   workers").
 

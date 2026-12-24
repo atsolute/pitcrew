@@ -1,8 +1,8 @@
 diff --git a/skills/pitcrew/SKILL.md b/skills/pitcrew/SKILL.md
-index f953a4d..5943826 100644
+index 229d56b..1349343 100644
 --- a/skills/pitcrew/SKILL.md
 +++ b/skills/pitcrew/SKILL.md
-@@ -143,4 +143,6 @@ not a rule. Other untried ones wait as candidates in `sources.md`, read only whe
+@@ -147,4 +147,6 @@ not a rule. Other untried ones wait as candidates in `sources.md`, read only whe
  itself is changed.
 
 +Only when directed: [Orca bots](references/bot.md), [Scheduled cleanup](references/scheduled-cleanup.md), [Joining repositories](references/join.md), [Approved history rewrites](references/rewrite.md), [Trial isolation](references/isolation.md).
@@ -11,7 +11,7 @@ index f953a4d..5943826 100644
 
 diff --git a/skills/pitcrew/references/bot.md b/skills/pitcrew/references/bot.md
 new file mode 100644
-index 0000000..e01b0d8
+index 0000000..0d88a82
 --- /dev/null
 +++ b/skills/pitcrew/references/bot.md
 @@ -0,0 +1,39 @@
@@ -28,7 +28,7 @@ index 0000000..e01b0d8
 +- **Nothing wakes the coordinator when it posts** a review on a pull request (it is not a
 +  worker of this session). Watch the pull request in the background until the bot's finished
 +  review appears, as a review or as a comment with its findings
-+  (`gh pr view <n> --json reviews,comments`, once a minute, with an upper limit), rather than
++  (`gh pr view <n> -R <owner>/<repo> --json reviews,comments`, once a minute, with an upper limit), rather than
 +  polling by hand. A status comment is not it: the bot may post "Working…" first.
 +- Keep `AGENTS.md` current if a review should check something: the bot reviews against it.
 +- **Reach it by its permanent id** in documents and routines (`orca bot list` shows it, as
@@ -144,10 +144,10 @@ index 0000000..7331be8
 +   - point the bots and automations at the one repository;
 +   - move each machine's checkout and the agents' local memory.
 diff --git a/skills/pitcrew/references/learning.md b/skills/pitcrew/references/learning.md
-index 6818d2a..ae0240e 100644
+index 2de377f..f4fe531 100644
 --- a/skills/pitcrew/references/learning.md
 +++ b/skills/pitcrew/references/learning.md
-@@ -74,34 +74,5 @@ need.
+@@ -75,34 +75,5 @@ need.
  - **If the work looks shallow, try a higher effort before adding an instruction**
    ([`orca.md`](orca.md), "Choosing the agent and the model").
 -- **A trial on a scratch repository inherits the person's own instructions and connected
@@ -184,10 +184,10 @@ index 6818d2a..ae0240e 100644
  - **A practice taken from another project starts as a candidate** in
    [`sources.md`](sources.md), "Candidates", not in the files the jobs load: there it costs
 diff --git a/skills/pitcrew/references/orca.md b/skills/pitcrew/references/orca.md
-index c285e08..2d8b0cc 100644
+index 597c02a..4e6bb1b 100644
 --- a/skills/pitcrew/references/orca.md
 +++ b/skills/pitcrew/references/orca.md
-@@ -284,75 +284,7 @@ Use this split only when each area is large enough to repay handing it over.
+@@ -288,75 +288,7 @@ Use this split only when each area is large enough to repay handing it over.
     For review rounds see [`release.md`](release.md), "The release", step 4.
 
 -## A scheduled clean-up of leftovers
@@ -207,8 +207,8 @@ index c285e08..2d8b0cc 100644
 -- **Report only**: anything those checks cannot settle, including settings backups and
 -  unknown untracked or ignored files. Never print secret values or delete tracked files
 -  from a checkout that will stay in place.
--- **Never touch**: the live settings file, local databases, installed skills and the
--  repository's own list in "Project specifics".
+-- **Never touch**: the live settings file, local databases, installed skills and whatever the
+-  owner names.
 -- **Schedule it to the repository**: weekly for an active one, monthly for a quiet one; just
 -  after the repository's other weekly job, so the owner reads the reports together; at a time
 -  the machine is usually awake, with a missed-run grace window (three days) so a sleeping
@@ -217,10 +217,10 @@ index c285e08..2d8b0cc 100644
 -  --provider <agent> --workspace path:<checkout> --trigger "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=30"
 -  --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
 -  `--model` and `--effort` directly. For a plain automation with fresh runs pass
--  them through `--extra-agent-args`, in the agent's own flags: `"--model <id> --effort <level>"`
--  for Grok and Antigravity, `"--model <id> -c model_reasoning_effort=<level>"` for Codex.
--- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
--  what it reports. Start's look at skipped scheduled runs covers it.
+-  them through, in the agent's own flags: `--extra-agent-args="--model <id> --effort <level>"`
+-  for Grok and Antigravity, `--extra-agent-args="--model <id> -c model_reasoning_effort=<level>"` for Codex.
+-- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes,
+-  what it reports and what it must never touch. Start's look at skipped scheduled runs covers it.
 -
 -## The Orca bot
 -
@@ -235,7 +235,7 @@ index c285e08..2d8b0cc 100644
 -- **Nothing wakes the coordinator when it posts** a review on a pull request (it is not a
 -  worker of this session). Watch the pull request in the background until the bot's finished
 -  review appears, as a review or as a comment with its findings
--  (`gh pr view <n> --json reviews,comments`, once a minute, with an upper limit), rather than
+-  (`gh pr view <n> -R <owner>/<repo> --json reviews,comments`, once a minute, with an upper limit), rather than
 -  polling by hand. A status comment is not it: the bot may post "Working…" first.
 -- Keep `AGENTS.md` current if a review should check something: the bot reviews against it.
 -- **Reach it by its permanent id** in documents and routines (`orca bot list` shows it, as
@@ -308,7 +308,7 @@ index 0000000..396f3c6
 +       in one.
 diff --git a/skills/pitcrew/references/scheduled-cleanup.md b/skills/pitcrew/references/scheduled-cleanup.md
 new file mode 100644
-index 0000000..31d4f92
+index 0000000..b51e8c4
 --- /dev/null
 +++ b/skills/pitcrew/references/scheduled-cleanup.md
 @@ -0,0 +1,31 @@
@@ -329,8 +329,8 @@ index 0000000..31d4f92
 +- **Report only**: anything those checks cannot settle, including settings backups and
 +  unknown untracked or ignored files. Never print secret values or delete tracked files
 +  from a checkout that will stay in place.
-+- **Never touch**: the live settings file, local databases, installed skills and the
-+  repository's own list in "Project specifics".
++- **Never touch**: the live settings file, local databases, installed skills and whatever the
++  owner names.
 +- **Schedule it to the repository**: weekly for an active one, monthly for a quiet one; just
 +  after the repository's other weekly job, so the owner reads the reports together; at a time
 +  the machine is usually awake, with a missed-run grace window (three days) so a sleeping
@@ -339,15 +339,15 @@ index 0000000..31d4f92
 +  --provider <agent> --workspace path:<checkout> --trigger "FREQ=WEEKLY;BYDAY=MO;BYHOUR=10;BYMINUTE=30"
 +  --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
 +  `--model` and `--effort` directly. For a plain automation with fresh runs pass
-+  them through `--extra-agent-args`, in the agent's own flags: `"--model <id> --effort <level>"`
-+  for Grok and Antigravity, `"--model <id> -c model_reasoning_effort=<level>"` for Codex.
-+- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes and
-+  what it reports. Start's look at skipped scheduled runs covers it.
++  them through, in the agent's own flags: `--extra-agent-args="--model <id> --effort <level>"`
++  for Grok and Antigravity, `--extra-agent-args="--model <id> -c model_reasoning_effort=<level>"` for Codex.
++- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes,
++  what it reports and what it must never touch. Start's look at skipped scheduled runs covers it.
 diff --git a/skills/pitcrew/references/setup.md b/skills/pitcrew/references/setup.md
-index 12037a4..56446c0 100644
+index aa3d139..2adfdff 100644
 --- a/skills/pitcrew/references/setup.md
 +++ b/skills/pitcrew/references/setup.md
-@@ -288,51 +288,5 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
+@@ -290,51 +290,5 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
    example) need it at the root once sessions start there.
 
 -### Joining two repositories into one
@@ -401,10 +401,10 @@ index 12037a4..56446c0 100644
 
  ## 8. Commit, and report
 diff --git a/skills/pitcrew/references/working-rules.md b/skills/pitcrew/references/working-rules.md
-index 5376a22..c2cbe5d 100644
+index 2fe93d0..629bd44 100644
 --- a/skills/pitcrew/references/working-rules.md
 +++ b/skills/pitcrew/references/working-rules.md
-@@ -151,38 +151,5 @@ When the owner steps away and says to carry on:
+@@ -170,38 +170,5 @@ When the owner steps away and says to carry on:
      and only its support can remove them, if it agrees); every other clone that holds the
      old history must be brought over by hand.
 -    After approval, consider this procedure.

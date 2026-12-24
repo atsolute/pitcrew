@@ -21,6 +21,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   The orange, white and black prompt helmet uses a terminal prompt (`>`) as its visor.
   It should read as a helmet even at 16 pixels. Make no timing promise.
 
+### What is worth adding
+
+- Add to the skill or its documents only if strong models fail without it, the harm cannot be undone
+  or the current text is wrong. Remove or merge something when you can. Each addition is easy to
+  defend alone, but together they have to be read and maintained.
+
 ### Using the skill
 
 - Keep one skill so agents load one description. Offer `/pitcrew <job>`
@@ -31,7 +37,28 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - [Start](skills/pitcrew/references/start.md) never updates a skill, so nothing
   new runs on a machine without the owner's yes. It restores only the skills a
   project pins in its lock file and reminds the user to update Pitcrew through the
-  original installer. Switching routes could install a second copy.
+  original installer. Switching routes could install a second copy. For the same reason it
+  reads incoming commits before taking them in, and waits for a yes if they change a Git hook, the pinned skills or
+  something Start itself would run. Holding only the step came too late: a `post-merge` hook
+  [runs during the pull](https://git-scm.com/docs/githooks#_post_merge), and a new session no longer saw that anything had changed. The idea is that of
+  [direnv](https://direnv.net/man/direnv.1.html), which loads no new file until someone allows it, and of
+  [mise's paranoid mode](https://mise.jdx.dev/paranoid.html), which asks again after any edit.
+  Ordinary lock file updates are only reported, so that Start stays quick.
+- A session opened with "carry on" starts the first planned step that needs nothing from the owner. The words already
+  say what they want, and a report alone made them ask twice. They approve nothing else, and the session
+  stops where Start would find another session's commits. Others go on without a check-in too:
+  [superpowers](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) between the tasks of a plan and
+  [Anthropic's long-running harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+  at the start of each session. Plain "Start" still waits, because the person may have come to change direction.
+- Ask a person before the first push they did not ask for, and leave the other preferences until after the
+  report. Others can copy what is pushed to a public repository, and until then the person has had no
+  chance to say no. More questions there would hold up the routine.
+- A repository's `AGENTS.md` wins over a person's preferences, except for what the person wants to be
+  asked about first. The exception can only add a question, never a permission, so it costs a
+  repository little. Other tools protect a person's safeguards too. In
+  [Claude Code](https://code.claude.com/docs/en/permissions#settings-precedence) a project cannot allow
+  what a person's settings deny, and [Git](https://git-scm.com/docs/git-config#_protected_configuration) ignores a
+  repository's own value for settings such as `safe.directory`.
 - Agents install or update a skill only when the owner asks for that skill. A
   third-party skill such as `archify` stays optional.
 
@@ -95,7 +122,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Work on `dev` so installs from the default branch `main` get released work.
   Optional tracking of `origin/main` makes pending releases visible in Git and Orca.
 - Use semantic versions. A rule or routine change requiring users to adapt is major,
-  a compatible addition is minor, and a fix or rewording is a patch.
+  a compatible addition is minor, and a fix or rewording is a patch. A changed default is minor when
+  saved preferences still decide. Name it at the top of the release notes.
 - Keep one source for release notes. Add each change under `[Unreleased]` in
   [the changelog](CHANGELOG.md). For release, move the entries into a dated version
   section below the empty `[Unreleased]` heading. Update the links and align the plugins
@@ -119,8 +147,20 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   soon, carrying what has gathered on `dev`. Otherwise let `dev` gather until the
   next review, so each release has a reason users can see.
 - After `v1.0.0`, release fixes only until the review on or after 15 January 2027
-  so installations can catch up. Keep routines short by merging or removing a
+  so installations can catch up. `v1.1.0` is a one-time exception the maintainer agreed to: `dev`
+  held corrections that protect local files and secrets, together with changed rules that were already
+  tested. The quiet period continues after it. Keep routines short by merging or removing a
   rule, step or practice for each one added.
+
+### Test results
+
+- Publish [behaviour tests](evals/README.md) with small counts, every miss and what was left
+  out, so readers can judge a rule. They compare versions of the skill, not agents.
+- They may run in the tester's own agent setup on a made-up project, which keeps them cheap
+  enough to repeat. The routing trial's ban on personal accounts covers that trial only.
+- Accept results from contributors, marked as theirs until rerun here. Never require one,
+  because running agents costs money.
+- A report from a private project needs its owner's yes on the exact text.
 
 ### Routing trial
 

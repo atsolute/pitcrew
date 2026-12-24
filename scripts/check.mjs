@@ -9,7 +9,9 @@
 // link or junction (a tracked path reached through one is reported), so an ignored or
 // untracked file, such as `.env` or a scratch note, is never read. It prints file names and
 // line numbers, never content; it names untracked Markdown files it skipped (never ignored
-// ones), as a note. With --private-names, supply local patterns on standard input.
+// ones), as a note. With --private-names, supply local patterns on standard input. That also
+// reads commits on no remote yet and staged text that differs from the working files, and
+// prints [private] in place of a match in a file name.
 //
 // It reads Markdown with regular expressions, not a full parser: a convenience, not proof.
 // It covers the forms this repository uses (inline links, reference definitions, ATX
@@ -45,10 +47,11 @@ const readable = (f) => {
 };
 const present = tracked.filter(readable);
 const lineOf = (text, index) => text.slice(0, index).split("\n").length;
+const patterns = [];
+const committed = new Set();
 if (process.argv.includes("--private-names")) {
   const lines = readFileSync(0, "utf8").split(/\r?\n/).map(s => s.trim());
   if (!lines.some(Boolean)) problems.push("Empty private name list");
-  const patterns = [];
   for (const [i, line] of lines.entries()) {
     if (!line) continue;
     try {
@@ -59,15 +62,56 @@ if (process.argv.includes("--private-names")) {
       problems.push(`Invalid private name pattern on line ${i + 1}`);
     }
   }
-  for (const f of present) {
-    if (patterns.some(p => f.search(p) !== -1)) problems.push(`${f}: private name`);
-    const text = readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+  const scan = (label, raw) => {
+    const text = raw.replace(/\r\n/g, "\n");
     const hits = new Set();
     for (const pattern of patterns)
       for (const match of text.matchAll(pattern)) hits.add(lineOf(text, match.index));
-    for (const line of [...hits].sort((a, b) => a - b)) problems.push(`${f}:${line}: private name`);
+    for (const line of [...hits].sort((a, b) => a - b)) problems.push(`${label}:${line}: private name`);
+  };
+  const scanPath = (label, f) => {
+    if (patterns.some(p => f.search(p) !== -1)) problems.push(`${label}: private name`);
+  };
+  // An uncaught error from execFileSync would print the output it had read, private names included.
+  const git = (...args) => {
+    try {
+      return execFileSync("git", args, { encoding: "utf8", maxBuffer: 2 ** 28, stdio: ["ignore", "pipe", "pipe"] });
+    } catch (error) {
+      throw new Error(`git ${args[0]} failed (${error.code ?? `exit ${error.status}`}); its output is not shown`);
+    }
+  };
+  const list = (...args) => git(...args).split("\0").filter(Boolean);
+  for (const f of present) {
+    scanPath(f, f);
+    scan(f, readFileSync(f, "utf8"));
+  }
+  for (const f of list("diff", "--name-only", "--diff-filter=du", "--ignore-submodules", "-z"))
+    scan(`staged ${f}`, git("cat-file", "blob", `:0:${f}`));
+  // A name added in one commit and removed in the next still reaches the remote.
+  const seen = new Set();
+  for (const id of git("rev-list", "--branches", "HEAD", "--not", "--remotes").split("\n").filter(Boolean)) {
+    const commit = `commit ${id.slice(0, 9)}`;
+    scan(`${commit} details`, git("show", "-s", "--format=%an <%ae>%n%cn <%ce>", id));
+    scan(`${commit} message`, git("show", "-s", "--format=%B", id));
+    const changes = list("diff-tree", "--root", "-r", "-z", "--no-commit-id", "--no-renames",
+      "--diff-merges=first-parent", "--diff-filter=d", id);
+    for (let i = 0; i < changes.length; i += 2) {
+      const [, mode, , blob] = changes[i].split(" ");
+      const f = changes[i + 1];
+      committed.add(f);
+      scanPath(`${commit} ${f}`, f);
+      if (mode === "160000" || seen.has(blob)) continue;
+      seen.add(blob);
+      scan(`${commit} ${f}`, git("cat-file", "blob", blob));
+    }
   }
 }
+// Paths are masked whole first, since an anchored pattern no longer matches inside a message.
+const masked = (text, paths) => {
+  const hide = (s) => patterns.reduce((t, p) => t.replace(p, "[private]"), s);
+  for (const f of paths) if (hide(f) !== f) text = text.replaceAll(f, () => hide(f));
+  return hide(text);
+};
 const files = new Set(present.map((f) => normalize(f)));
 const folders = new Set(["."]);
 for (const f of files) for (let d = dirname(f); d !== "." && !folders.has(d); d = dirname(d)) folders.add(d);
@@ -275,6 +319,8 @@ for (const skill of present.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f)))
     if (!description.trim()) problems.push(`${skill}: frontmatter description missing`);
     else if (description.length > 1024) problems.push(`${skill}: frontmatter description longer than 1024 characters (${description.length})`);
   }
+  if (folder === "pitcrew" && !readFileSync(skill, "utf8").split(/\r?\n/).includes(`  version: "${version}"`))
+    problems.push(`${skill}: expected the same metadata version as the plugins`);
   // Every reference file is reachable from SKILL.md, so no job loses its route.
   const linkedFrom = new Set(
     [...withoutCode(readFileSync(skill, "utf8")).matchAll(/\]\(\s*<?(references\/[^\s)#>]+)/g)].map((m) => m[1]),
@@ -328,10 +374,10 @@ if (tracks.has("README.md")) {
 const untracked = execFileSync("git", ["ls-files", "-z", "--others", "--exclude-standard"], { encoding: "utf8" })
   .split("\0")
   .filter((f) => f.endsWith(".md"));
-for (const f of untracked) console.log(`note: ${f} is not tracked, so it was not checked`);
+for (const f of untracked) console.log(masked(`note: ${f} is not tracked, so it was not checked`, [f]));
 
 if (problems.length) {
-  console.error(problems.join("\n"));
+  console.error(masked(problems.join("\n"), [...tracked, ...committed]));
   process.exit(1);
 }
 console.log(`check: ${tracked.length} tracked files, no problems`);

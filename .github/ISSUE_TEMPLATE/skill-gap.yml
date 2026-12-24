@@ -1,5 +1,5 @@
 name: Skill gap
-description: Share a lesson about the method.
+description: Pitcrew's advice was wrong or missing.
 title: "[Skill gap]: "
 labels: [enhancement]
 body:
@@ -20,11 +20,13 @@ body:
   - type: textarea
     attributes:
       label: Where in the skill
+      description: File and section, or "not sure".
     validations:
       required: true
   - type: textarea
     attributes:
       label: What was seen
+      description: What happened, when and on which versions.
     validations:
       required: true
   - type: textarea
@@ -35,5 +37,6 @@ body:
   - type: textarea
     attributes:
       label: Tried
+      description: How often you tried your change, or "not yet".
     validations:
       required: true

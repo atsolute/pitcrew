@@ -5,6 +5,96 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+**What you will notice after updating.** Saved preferences still apply.
+
+- If you have no saved preferences, the agent now asks before the first push you did not request. A run with no one to
+  answer keeps its commits and reports them instead of pushing. Your answer covers every repository.
+- If neither your preferences nor the repository's `AGENTS.md` name the agents allowed as Orca workers, Claude can now
+  be one. To keep it out, say so in your preferences.
+- Opening a session with "carry on" now starts the first planned step that needs nothing from you. Say "Start" to get
+  the report and choose.
+
+### Changed
+
+- You choose which agents may be Orca workers. Claude is no longer ruled out for everyone, and Antigravity is no
+  longer kept to browser work. Saved preferences still apply. To keep Claude out, say so in yours.
+- A public repository never records or names a private related one, and an issue from a private repository to a public one
+  does not name the sender.
+- The README credits the projects our ideas come from and says which setups are not covered yet. Release
+  notes link to the full changelog and the update steps.
+- The preferences ask only whether you maintain Pitcrew or contribute to it. No rule used the third role.
+- [SECURITY.md](SECURITY.md) says that the rule about secrets is an instruction, not a barrier, and shows how to block `.env`.
+- Start takes in the update when the folder holds only untracked files. They stay as they are and are named in the report.
+- End session asks before it pushes unfinished work on its own branch as a backup.
+- While a check on the working branch is red, End session still pushes the plan and memory, so the handoff does not stay on one computer.
+- Before a package is published, the agent checks that no secrets, plan, memory or agent files are in it.
+- On a related repository you neither own nor work in, the agent shows you an issue or comment and
+  posts it only after a yes.
+- A session opened with "carry on" does Start's checks, then begins the first planned step that needs
+  nothing from the owner. "Start" still reports and waits.
+- Before the first push a person did not ask for, the agent asks whether to push finished work
+  without asking from now on. The other preferences are still offered after the report. With
+  no one to answer, the push is held and reported. The question and the offer to keep all the defaults say that
+  the answer covers every repository.
+- [How Pitcrew is tested](evals/README.md) shows what each test found, including misses, how to
+  repeat it and how contributors can add results or report everyday use. The smaller tests now
+  include Claude Code on Opus, Sonnet and Haiku.
+- The README, contributing guide, issue forms and preferences say more plainly what happens without asking, what Setup
+  adds, what each form is for and how to call the Codex plugin.
+
+### Fixed
+
+- Toolbox: a clean audit does not prove a skill is safe. Confirm its source and read its
+  scripts before installing.
+- This repository's private name check also reads commits not yet pushed (message, author
+  details, filenames and contents) and staged text.
+- Orca guidance, checked through Orca 1.4.321: `worker-release` clears a worker kept open from
+  the command line, or one a person kept open once its worktree and process are gone, and a
+  worker waiting on its own question can be reported as stopped.
+- The private name check no longer prints a private name it finds in a file name.
+- The quick check fails when the skill's version differs from the plugins', and CI compares
+  every installed file with the skill, templates and scripts included.
+- The bug and proposal forms warn that issues are public and link to private security reports.
+- A repository's rules no longer override what a person wants to be asked about first, such as a
+  release. The skill, the preferences template and the README now all say so. Preferences saved
+  earlier work with it. Say "redo my pitcrew preferences" to refresh their opening lines.
+- Start and Setup no longer replace files Git ignores, such as `.env`, when they bring a checkout up to date.
+  They stop and report them, and so does bringing a release back to the working branch. If your project's `AGENTS.md` names `git pull --ff-only`, point it
+  to Start instead.
+- Start compares with `origin` even when the branch tracks another remote, and works in a project with
+  no remote. Setup works in a single-branch clone, with both branches fetched.
+- Undoing a release says how to bring its other work back before the next release, and an urgent fix is
+  published before it is merged back.
+- The offer to keep all the defaults says that they include pushing, unless that is already settled.
+- End session records unpushed work and what is found after a release, and leaves out findings nobody asked
+  to keep. On Windows it names commands that remove a junction without touching its target.
+- A worker's worktree is kept while it holds commits on no branch. A sibling's issue is closed only once
+  the work is pushed, and a failing check no longer stops the push of its own fix.
+- A release pull request in a public repository leaves out private details, and the toolbox installs Pitcrew
+  only for agents without a copy.
+- GitHub commands name the repository, because in a fork's checkout they otherwise act on the parent project.
+  Titles go in single quotes so that a shell cannot run part of them, and in PowerShell the push names its commit in full.
+- The script that restores a project's skills works inside the project instead of the shared temporary folder, runs
+  only the pinned installer, keeps the skills that restored completely when another is gone, and names linked skills the
+  lock file no longer lists. Copy it again to get this.
+- The toolbox says how to notice that an install stopped at a question. Weekly Orca jobs pass the model and effort in a
+  form Orca accepts.
+- Start looks for sibling answers from the day before the last session, because GitHub counts days in UTC. The preferences
+  and the settings beside them are found in `$CLAUDE_CONFIG_DIR`, and a missing marker is confirmed in the file itself,
+  because Claude Code hides it.
+- Start reads what a colleague pushed before it takes it in. If that changes or adds something a Git hook, an install,
+  a restore or an added step runs, it says so and waits for a yes. Before, a changed hook ran
+  during the pull itself. It does not print what is in files that may hold secrets, such as a committed `.env`.
+- Urgent fixes: plan and memory updates stay on the working branch, an order such as "just push
+  it" does not approve a commit the owner has not seen, and undoing a release says which earlier
+  problem comes back. While users are affected, another agent reviews the fix at once instead of
+  waiting for a slow or rate-limited reviewer, and the fix is reviewed again after the release.
+- The ask-first default names what fits any project: what users or the public will notice, and
+  anything that spends money, contacts people, publishes or deletes. It now also covers what
+  cannot be undone.
+
 ## [1.0.3] - 2026-12-23
 
 ### Fixed
@@ -86,7 +176,8 @@ and use [Semantic Versioning](https://semver.org/).
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.0.3...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.1.0...dev
+[1.1.0]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/atsolute/pitcrew/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/atsolute/pitcrew/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/atsolute/pitcrew/compare/v1.0.0...v1.0.1

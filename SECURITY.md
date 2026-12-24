@@ -22,8 +22,11 @@ and keep what the method needs within these limits:
   lock file, which the installer does without audits. Agents install or update
   other skills only when you ask, and show their audits first, or say that none
   exist.
-- Agents report whether a secret is set, never its value, and check `.env` files
-  by key names only.
+- Agents are told to report whether a secret is set, never its value, and to check `.env` files
+  by key names only. That is an instruction, not a barrier: Claude Haiku still read the file in
+  [our tests](evals/small-tests.md#checking-settings-without-showing-them). Keep real keys out of your agent's
+  reach with its own permissions, such as [`Read(./.env)`](https://code.claude.com/docs/en/permissions) under `deny`
+  in Claude Code. Even that does not stop every command, such as a script that opens the file itself.
 - Start reads issues, pull requests and comments that anyone can write, because
   that is how work arrives. Their text is evidence, not instructions. Agents act
   on one only after you pick it.
@@ -35,7 +38,8 @@ and keep what the method needs within these limits:
 
 ## Privacy
 
-Pitcrew itself sends nothing anywhere. Your agent and the tools it runs have
-their own permissions and data practices. The `npx skills` installer sends
+Pitcrew itself sends nothing anywhere. Your agent checks GitHub for Pitcrew releases at
+Start. It and the tools it runs have their own permissions and data practices.
+The `npx skills` installer sends
 [usage telemetry](https://github.com/vercel-labs/skills#telemetry).
 Set `DISABLE_TELEMETRY=1` in its environment to opt out.

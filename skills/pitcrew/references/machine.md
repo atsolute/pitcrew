@@ -28,7 +28,7 @@ Ask which repositories to clone. Never search the machine for them.
    before the next commit.
    Where a repository must take one identity only, set it in the repository itself
    (`git config --local user.name` and `user.email`), so no rule decides it, and, if the
-   person wants a guard, a `.git/hooks/pre-commit` that refuses the identity that must not
+   person wants a guard, a `pre-commit` hook (in the folder `git rev-parse --git-path hooks` names) that refuses the identity that must not
    commit there.
 3. **GitHub**: `gh auth status`; if not signed in, the person runs `gh auth login`. SSH keys:
    the person makes a new key on this machine and adds it to their GitHub account; if their

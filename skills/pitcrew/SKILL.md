@@ -2,7 +2,7 @@
 name: pitcrew
 license: MIT
 metadata:
-  version: "1.0.3"
+  version: "1.1.0"
 description: >-
   Pick up repository work where the last agent left it and hand it on to the next.
   Use /pitcrew start or $pitcrew start. Jobs are start, end, setup, check, release,
@@ -21,7 +21,7 @@ description: >-
 
 A method for working on a repository with AI coding agents, so that nothing exists only on
 one machine or in one session, the documents stay the truth about the project, and the
-owner decides what only the owner can decide. It is generic: everything particular to one
+owner's decisions stay the owner's. It is generic: everything particular to one
 repository lives in that repository's own `AGENTS.md`, which this skill reads.
 
 From any other repository, send a lesson about the method through the public "Skill gap"
@@ -41,7 +41,7 @@ list of jobs and stop. The working rules and Orca guidance apply while working.
 
 | Command | The owner asks for | Read |
 |---|---|---|
-| `/pitcrew start` | "Start" | [`references/start.md`](references/start.md) |
+| `/pitcrew start` | "Start", or a session opened with "carry on" | [`references/start.md`](references/start.md) |
 | `/pitcrew end` | "End session" or "wrap up" | [`references/end-session.md`](references/end-session.md) |
 | `/pitcrew setup` | "Set up this repository" | [`references/setup.md`](references/setup.md) |
 | `/pitcrew check` | Check a repository against Pitcrew | [`references/check.md`](references/check.md) |
@@ -54,10 +54,11 @@ list of jobs and stop. The working rules and Orca guidance apply while working.
 | `/pitcrew toolbox` | Which skills, tools and settings to have on every machine | [`references/toolbox.md`](references/toolbox.md) |
 
 **First use.** Skip onboarding for dispatched workers. An explicit preferences request
-always shows the current answers and asks what to change. For other jobs, check the person's user-level instructions for the
-marker `<!-- pitcrew preferences: v1, … -->`. If it is missing, offer the onboarding
-in [`references/onboarding.md`](references/onboarding.md): after the report for Start, End
-session and Check, before the work for anything else.
+always shows the current answers and asks what to change. For other jobs, open the person's user-level instructions file and look for the
+marker `<!-- pitcrew preferences: v1, … -->` (Claude Code leaves comments out of the copy it loads). If it is missing, offer the onboarding
+in [`references/onboarding.md`](references/onboarding.md): before the first change for
+setup or a request about the method, and after the work or report for anything else. The one
+question that comes earlier is whether to push without asking ([`working-rules.md`](references/working-rules.md), "Commits").
 
 ## What the skill reads from a repository
 
@@ -84,12 +85,13 @@ down, wherever the session started. Defer GitHub-only steps for other hosts. Wha
   of several projects: [`references/setup.md`](references/setup.md), "Several projects in
   one repository").
 - **Hazards**: anything a command can destroy or spend: a test suite that wipes a database,
-  a script that places real calls, sends email, publishes or costs money.
+  a script that spends money, contacts people or publishes.
 - **Machines**: the owner's machines, how to tell which one this is, and what differs. In a
   public repository "not recorded here" ([End session](references/end-session.md), step 5).
 - **Sibling repositories**: path (not in a public repository), host and repository name, the issue-title prefixes both ways
   (`From <this repo>:` out, `From <sibling>:` in), and that they are read-only from here;
   "none" if there are none (a single project, or several projects kept in one repository).
+  A public repository never lists a private one, not even its prefix: that entry goes in the person's own instructions and counts there.
 - **Agent tooling**: whether Orca is used, which agents may be workers, the Orca bot's
   permanent address (`bot:<uuid>`) and name, its automation ids if any, and the command that restores
   the project's skills.
@@ -99,14 +101,16 @@ down, wherever the session started. Defer GitHub-only steps for other hosts. Wha
 
 **Precedence.** Three layers: this skill (the shared method), a person's own user-level
 instructions (their habits, in every repository), and the repository's `AGENTS.md` (its
-facts and exceptions). Inside a repository its `AGENTS.md` wins; a person's instructions
-apply where it says nothing; the skill's defaults apply where neither does. Steps a
-repository adds to Start or End session run in addition to the skill's routine, in their
-place in it, not as a second routine.
+facts and exceptions). Inside a repository its `AGENTS.md` wins, but whatever the person wants
+to be asked about first is still asked; a person's instructions apply where it says nothing;
+the skill's defaults apply where neither does. Steps a repository adds to Start or End
+session run in addition to the skill's routine, in their place in it, not as a second routine.
 
 **Asking for a routine authorises its named steps**, including asking the bot, opening
-a sibling issue, closing settled issues and deleting this session's recorded scratch work.
-A step the repository or the person says to ask about first is still asked. Any other
+an issue on a sibling the owner owns or works in (elsewhere, show the text and wait for a yes),
+closing settled issues and deleting this session's recorded scratch work.
+A step the repository or the person says to ask about first is still asked, and so is
+whether to push without asking, until the person has answered. Any other
 action on the ask-first list is prepared and listed, not done.
 
 ## House defaults
@@ -116,8 +120,9 @@ say otherwise. These are the maintainer's choices for the shared method. Changin
 is a rule change ([`references/learning.md`](references/learning.md)).
 
 1. **Finished, checked work is committed and pushed to the working branch without being
-   asked**, so nothing exists only on one machine. Half-done work goes on a branch named
-   for it with "unfinished" in the commit subject, or stays uncommitted and is reported.
+   asked**, so nothing exists only on one machine. Only the push waits until the person has
+   agreed to pushing. Half-done work goes on a branch named for it with "unfinished" in the
+   commit subject, or stays uncommitted and is reported. That branch is pushed only after a yes.
 2. **The release branch changes only when the owner asks**, through the release process in
    "Project specifics".
 3. **Documents are the source of truth.** A change and every document it makes false are
@@ -125,12 +130,12 @@ is a rule change ([`references/learning.md`](references/learning.md)).
 4. **No attribution lines in commits or pull requests.** Set it in each agent's settings
    where it has one, and in words for those that do not (`setup.md`, "Agent settings").
 5. **Questions one at a time**, in plain terms, and only what the repository cannot answer.
-6. **What a customer, caller or the public will notice goes to the owner first**, and so
-   does anything that costs money, places a call, sends a message, publishes or deletes.
+6. **What users or the public will notice goes to the owner first**, and so does
+   anything that spends money, contacts people, publishes, deletes or cannot be undone.
 7. **Heavy work goes to workers** where Orca is used, and **every claim a worker makes is
    checked** against the code or the source before it is recorded or acted on.
-8. **No Claude workers in Orca**: workers are Codex, Grok or Antigravity; the session the
-   person is talking to, whichever agent it is, coordinates and keeps small jobs.
+8. **The person chooses which agents may be workers** in Orca. The session they are talking to,
+   whichever agent it is, coordinates and keeps small jobs.
 9. **Routines stay lean**: no step that waits on an outside answer, repeats another step,
    or tells the owner what they already see. Watch checks in the background and wait for
    the last push's checks before calling the work done.

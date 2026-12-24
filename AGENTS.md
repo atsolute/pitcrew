@@ -30,10 +30,12 @@ and the memory file, and send the change as a pull request into `dev`.
 - **Checks, cheapest first**:
   1. `node scripts/check.mjs` checks tracked files. Stage new files first.
   2. Run `node scripts/check.mjs --private-names < <your list>` locally, replacing
-     `<your list>` with the path to a private pattern file outside the repository.
+     `<your list>` with your own pattern file, which is never committed. Contributors without one skip this.
      See [Private names](CONTRIBUTING.md#private-names) for the format and PowerShell.
   3. Run `node evals/trial/verify.mjs` offline.
-  4. Try a changed routine on a scratch repository.
+  4. Try a changed rule or routine with an agent on a made-up project, old wording against new,
+     and add the result to [evals](evals/README.md#add-a-result), misses included. If you could not
+     run one, say so in the pull request or the plan.
   5. For a description or job table change, use the [routing set](evals/routing.md).
 
   The required CI check for merging into `main` is [offline](.github/workflows/check.yml).
@@ -42,8 +44,7 @@ and the memory file, and send the change as a pull request into `dev`.
   spend money or expose data. Keep them offline until the [conditions](MEMORY.md#routing-trial) hold.
 - **Machines**: not recorded here. Each contributor uses their own.
 - **Sibling repositories**: none.
-- **Agent tooling**: Orca is optional. Workers may be Codex, Grok or Antigravity,
-  never Claude. For development worktrees use `--base-branch origin/dev` and
+- **Agent tooling**: Orca is optional. For development worktrees use `--base-branch origin/dev` and
   verify the expected commit before editing. No bot, automations or project skills to restore.
 - **Start adds**: where Orca is installed, compare `orca --version` with the version named in
   [orca.md](skills/pitcrew/references/orca.md). If it is newer, follow [Tool updates](MEMORY.md#tool-updates).
@@ -66,9 +67,11 @@ Write access does not replace the maintainer's yes where a rule asks for it.
   ancestry on `main`, both plugin versions and the skill's version, then publishes a GitHub Release
   from the matching section of [CHANGELOG.md](CHANGELOG.md).
 - **Urgent fix**: when `dev` is not ready for one, branch `hotfix/<name>` from
-  the latest `main`. Include only the fix, with no database changes. Use a
+  the latest `main`. Include only the fix, its test, the version files and the release
+  notes, with no database changes. Keep plan and memory updates on `dev`. Use a
   separate pull request into `main` with the same checks, review, approval,
-  merge and tag process. Immediately merge the updated `main` back into `dev`,
+  merge and tag process. While users are affected, another agent reviews the exact commit
+  if CodeRabbit is slow or rate-limited. Once it is published, immediately merge `main` back into `dev`,
   check and push the result, then remove the hotfix branch.
 - **Outside pull requests**: squash-merge them into `dev`, keeping the contributor as author.
   Only sessions here commit [lessons](skills/pitcrew/references/learning.md).
@@ -84,7 +87,8 @@ Write access does not replace the maintainer's yes where a rule asks for it.
   git push --dry-run
   ```
 
-  On `dev` use `git pull --ff-only origin dev`. A plain pull takes `main` with this setup.
+  On `dev` take new work as in [Start, step 1](skills/pitcrew/references/start.md). A plain pull
+  takes `main` with this setup.
 
 ## Commands
 
@@ -104,7 +108,8 @@ If a task seems to require breaking a rule, stop and ask the maintainer.
 
 ## How the code is laid out
 
-- `evals/` holds the routing set, trial runner and fixtures. `scripts/` holds the
+- `evals/` holds the test results, the made-up project's builder, the routing set, trial runner
+  and fixtures. `scripts/` holds the
   repository checker. Neither folder ships in the skill.
 - `skills/pitcrew/` holds the installed skill. `SKILL.md` routes jobs to `references/`.
   `assets/` holds templates, settings and setup tools.
@@ -125,6 +130,7 @@ The [offline probes](evals/trial/README.md) cannot establish that a live agent i
 |---|---|
 | Any change | Add its line under `[Unreleased]` in `CHANGELOG.md` |
 | Behaviour, commands, installation, release process or file list | `README.md` |
+| A rule that was tested, or a new release | `evals/README.md` and the test's page |
 | A shared rule or routine | `skills/pitcrew/SKILL.md` or the relevant reference and templates |
 | A repository rule or contribution step | `AGENTS.md`, `CONTRIBUTING.md` and the relevant GitHub templates |
 | Open work or the next session | `PLAN.md` |

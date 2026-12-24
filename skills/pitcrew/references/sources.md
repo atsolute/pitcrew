@@ -72,8 +72,7 @@ this skill's own words.
 
 - Merging, releasing, posting or deleting on the agent's own judgement, squash merges and
   forced rebases: releases and deletions are the owner's.
-- Claude workers, fixed panels of reviewers, fixed model lists: workers are Codex, Grok or
-  Antigravity, chosen per task, with models read live.
+- Fixed panels of reviewers and fixed model lists: workers are chosen per task, with models read live.
 - Several questions at once, compulsory restatements, recited principles: questions one at
   a time, routines lean.
 - Mining personal chat history, and a local log as the record of a hand-over: the shared

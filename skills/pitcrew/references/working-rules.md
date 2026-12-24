@@ -24,9 +24,9 @@ turn off a house default ("Project specifics").
   name, a price, a retention period, a legal term: if the owner has not supplied it, it
   stays a placeholder that fails visibly (an `.example` address, `[[OWNER TO PROVIDE: …]]`),
   never a plausible guess. A guess that reads as true survives for weeks.
-- **What the owner must decide goes to the owner first:** anything a customer, a caller or
-  the public will notice; anything that costs money, places a call, sends a message,
-  publishes or deletes; prices and limits. Prepare it fully, then ask.
+- **What the owner must decide goes to the owner first:** anything users or
+  the public will notice; anything that spends money, contacts people, publishes,
+  deletes or cannot be undone; prices and limits. Prepare it fully, then ask.
 - **An approval covers what it named, and is finished only when its effect is seen.** Carry
   it through a hand-over, a summary or a new session in the owner's words (a secret or
   personal detail in them excepted: name where it is kept), or in neutral words in a public
@@ -58,9 +58,10 @@ When the owner steps away and says to carry on:
 - **Go ahead** with what the plan lists as work an agent can do without the owner, with
   checked fixes, tests, documents, research and reviews, and with anything they asked for
   before leaving. Commit and push it as usual.
-- **Stop at** anything that needs their word: what a customer or the public will notice,
-  spending beyond what they agreed, a real call or message, publishing, deleting, a
-  release, a rule change. Prepare it fully and leave it ready for their return.
+- **Stop at** anything that needs their word: what users or the public will notice,
+  spending beyond what they agreed, contacting people, publishing, deleting,
+  anything that cannot be undone, a release, a rule change.
+  Prepare it fully and leave it ready for their return.
 - **Keep a short running note** by requested area, including shared work. Mark what was
   checked, blocked or untouched. Preserve earlier pending decisions, changes of direction,
   reasons and exclusions. Summarise on return.
@@ -99,7 +100,8 @@ When the owner steps away and says to carry on:
 - **The subject says what the project now does**, in the imperative ("Keep calendar cards
   inside their day"), not "fix bug" or "updates". The body says why, when that is not
   obvious, and what was checked.
-- **Write the message to a file and commit with `git commit -F <file>`**, with a blank line
+- **Write the message to a file and commit with `git commit -F <file>`**, in UTF-8 without a
+  byte-order mark (Windows PowerShell 5.1's `-Encoding utf8` adds one), with a blank line
   after the subject; check `git log -1 --format=%s` before pushing. Inline multi-line
   messages break across shells.
 - **Attribution lines in commits and pull requests** follow the repository's choice,
@@ -116,28 +118,48 @@ When the owner steps away and says to carry on:
   asked. If the person chose to ask before each push, list the commits and ask, even
   during End session or a release. Before each branch push, verify the remote destination
   and fetch its tip. For a new working or hotfix branch, confirm the destination is absent
-  and use the latest verified remote release tip instead. Ask before creating the remote
+  and use the latest verified remote release tip instead (on an empty remote, review every commit). For a new
+  unfinished branch, confirm the same and compare with the remote working tip. Ask before creating the remote
   working branch ([Set up, section 4](setup.md)).
   Read `git log <verified-tip>..<local-commit-id>` for the exact commit to push.
   Review and check every outgoing commit, for private details too
   ([End session](end-session.md), step 4). Hold and report the push if verification,
-  comparison or checks fail. Also hold and report it unless this session made each
+  comparison or checks fail. Failing project checks alone do not hold an unfinished branch the person agreed to back up,
+  or End session's update of the plan, memory and
+  decision records, if the same checks fail without it.
+  A failed check for secrets or private details always holds the push. Also hold and report it unless this session made each
   commit or deliberately brought it in after checking it. Identifying another
   session's commit is not enough.
   Push only the checked commit to the named branch
-  (`git push origin <sha>:refs/heads/<destination>`). Verify its full id on the remote.
+  (`git push origin <sha>:refs/heads/<destination>`). Verify its full id on the remote. In
+  PowerShell write the id out: an unquoted `$sha:dev` turns into nothing, and Git pushes the whole branch.
+- **Push without being told only for a person who has agreed to it.** Until their user-level
+  instructions hold a pitcrew preferences marker or a pushing answer, hold the push of any
+  branch and ask, even if they told you to push before. Saying that the push is pending is not
+  enough. End the message with this question, and no other: "Pitcrew pushes finished, checked
+  work to `<branch>` without asking, here and in your other repositories. Is that fine from now on, or
+  should I ask each time?"
+  Then wait, record the answer ([`onboarding.md`](onboarding.md), "The first push") and push or
+  ask as it says. If they answer only for this push, do that and record nothing.
+  - Being told to push, release or fix production covers the pushes that takes, without the
+    question. Being asked for another routine does not.
+  - At End session, finish everything except the pushes first and ask in the report.
+  - With no one to answer, keep the commits, hold the push and report it.
+  - Settle the question before a worker's brief lets it push. Workers follow their brief.
 - **To push checked commits while others still wait for a check**, start from a clean working
   tree (a backup branch saves commits, not uncommitted edits), save the branch under a backup
   name, put the checked commits first (reset and cherry-pick), and confirm that the reordered
   branch has no diff against the backup. Then run the checks on the last checked commit
   itself, checked out on its own: a checked commit can depend on an unchecked one that came
   before it, and equal tips do not show that. Push only that commit
-  (`git push origin <sha>:<working>`), and only if its checks pass. Only unpushed commits are
+  (`git push origin <sha>:refs/heads/<working>`), and only if its checks pass. Only unpushed commits are
   reordered.
 - **After a push, watch its checks on the host in the background** and carry on with
   work that does not depend on them. Report the result when it arrives. A red check
-  on the working branch is the next thing to fix and stops the next push. Share one
-  wait only when the workflow rules show that all earlier pushes skip their substantive
+  on the working branch is the next thing to fix and stops the next push there, except the fix itself
+  and End session's update of the plan, memory and decision records. Push that one without the held
+  commits, and say in the plan that the check is red.
+  Share one wait only when the workflow rules show that all earlier pushes skip their substantive
   checks on the actual comparison base, which may be the release branch. Otherwise
   watch each push. Report skipped checks and any still running. Wait for the last
   push's checks before calling the work done.
@@ -315,18 +337,27 @@ Each repository is changed only by its own sessions. What a sibling needs to kno
 goes as a GitHub issue on it:
 
 - Titled with this repository's outgoing prefix (`From <this repo>: …`): what changed or is
-  needed, where (commit, file), and what the sibling may have to do.
+  needed, where (pushed commit, file), and what the sibling may have to do.
 - **Before filing, search the sibling's issues** by subject, then add to an open one only if
   it tracks the same defect or the same request (two problems with one feature can need two
   issues); a closed issue for the same defect may mean it came back, so say so.
-- Write the body to a file: `gh issue create -R <sibling> --title "…" --body-file <file>`.
+- **On a repository the owner neither owns nor works in, show the address, title and full text,
+  and post only after a yes**, comments too. It counts as working there if
+  `gh repo view <sibling> --json viewerPermission` says `WRITE`, `MAINTAIN` or `ADMIN`. If you
+  cannot tell, show it. A routine does not wait: it notes in the plan that the issue is pending
+  and shows it in the report.
+- Write the body to a file: `gh issue create -R <sibling> --title '…' --body-file <file>`.
+  Keep the title in single quotes, with no apostrophe in it: outside them a shell can run what stands in backticks.
 - **If `gh` reports an error, list the sibling's latest issues before retrying**: GitHub can
   answer an error and still create the issue.
-- Incoming issues (`From <sibling>: …`): when what it asks is settled in full, comment with
-  the commit and close it; if only part is done, say what remains in a comment and leave it
+- Incoming issues (`From <sibling>: …`): when what it asks is settled in full and pushed, comment
+  with the commit and close it; if only part is done, say what remains in a comment and leave it
   open; if it needs the owner, say so in a comment and leave it open.
 - Issues are visible to everyone with access to the repository: no secrets, no customer
   data, no personal details in them, and on a public one no unannounced plans.
+  **A private repository is never named in a public one**, its plan included. An issue from a private to a
+  public one has a plain title without the prefix, and no link, path or commit of the sender, in comments
+  too. Keep its link in the private plan until it closes.
 - **A claim waits for a release.** When one repository describes another (a website
   describing a product), it describes only what is on the other's release branch.
   Where publishing is separate, wait for the change to go live.
@@ -336,7 +367,7 @@ goes as a GitHub issue on it:
 - Never print, log or commit a secret. When checking one, report whether it is set, never
   its value. Check a `.env` file by its key names only, never by reading its values.
 - Keys are entered by the owner into a file or the app, never pasted into a chat.
-- Customers' conversations, phone numbers and other personal data are not logged, put in
+- Users' conversations, contact details and other personal data are not logged, put in
   issues, or sent to a service the owner did not choose.
 
 ## Pitfalls already paid for
