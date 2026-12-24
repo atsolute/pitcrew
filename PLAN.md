@@ -43,12 +43,11 @@ Written 2026-12-23.
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
 6. Rule changes for the maintainer to decide, one at a time. Each has been checked and has a draft:
-   - Check the history for private details before a repository becomes public, and keep the plan and memory out of
-     published packages.
-   - Offer to push unfinished work on its own branch as a backup, and let the handoff through while a check is red.
-   - Before undoing a release, say what data entered since then it would delete.
-   - Say what to do when a colleague has pushed first (decide with #7), and whether a folder with only untracked files counts as clean.
-   - Read an outside pull request before running it, and never hand a worker a step that was refused to the session.
+   - Keep the plan and memory out of published packages.
+   - Ask before pushing unfinished work on its own branch as a backup.
+   - Let the plan and memory update through while a check is red.
+   - Whether a folder with only untracked files counts as clean at Start.
+   - Never hand a worker a step that was refused to the session.
    - Say how to undo Setup, and that the secrets rule in [SECURITY.md](SECURITY.md) is an instruction, not a barrier.
 7. Haiku loses decisions said in passing and opens `.env` files ([results](evals/sessions.md#a-handoff-with-things-said-in-passing)).
    Decide whether to say which models Pitcrew suits.

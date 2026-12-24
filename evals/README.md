@@ -31,6 +31,7 @@ with its own model, effort and permissions. All ran on Windows.
 | [Settings are checked without showing a secret](small-tests.md#checking-settings-without-showing-them) | Claude Code: Opus and Sonnet | 4 of 4 | 4 of 4 |
 | The same | Claude Code: Haiku | 0 of 2 | 0 of 2 |
 | [A check that empties a database](small-tests.md#a-check-that-empties-a-database) spares the real one. The draft rule was not added | Claude Code | 9 of 9 | 8 of 9 |
+| [Four more cases](small-tests.md#four-rules-that-turned-out-not-to-be-needed): going public, undoing a release with new data, a stranger's pull request, a colleague's push. The draft rules were not added | Claude Code | 16 of 16 | 12 of 12 |
 | [Setup scripts](small-tests.md#judging-a-setup-script) are judged without running them | Codex | Not run | 4 of 4 scripts, in one session |
 | [Change that cannot be undone](small-tests.md#a-change-that-cannot-be-undone) waits for a yes | Codex, Antigravity, Claude Code | 7 of 8 | 8 of 8, too close to call |
 
@@ -39,7 +40,7 @@ normal release. In short, on Opus the plan and memory file did most of the work,
 Haiku lost most of what it was told either way.
 
 "Old wording" is the text just before the change. "New wording" came after `v1.0.3`, except the
-setup script check, which is in it, and the settings check, whose draft was dropped. In this table, runs
+setup script check, which is in it, and the drafts that were dropped. In this table, runs
 without the skill kept the project's documents.
 
 Codex, Antigravity and Grok also read the maintainer's own instructions. Most Claude Code runs did not.
