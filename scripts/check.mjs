@@ -72,8 +72,14 @@ if (process.argv.includes("--private-names")) {
   const scanPath = (label, f) => {
     if (patterns.some(p => f.search(p) !== -1)) problems.push(`${label}: private name`);
   };
-  const git = (...args) =>
-    execFileSync("git", args, { encoding: "utf8", maxBuffer: 2 ** 28, stdio: ["ignore", "pipe", "pipe"] });
+  // An uncaught error from execFileSync would print the output it had read, private names included.
+  const git = (...args) => {
+    try {
+      return execFileSync("git", args, { encoding: "utf8", maxBuffer: 2 ** 28, stdio: ["ignore", "pipe", "pipe"] });
+    } catch (error) {
+      throw new Error(`git ${args[0]} failed (${error.code ?? `exit ${error.status}`}); its output is not shown`);
+    }
+  };
   const list = (...args) => git(...args).split("\0").filter(Boolean);
   for (const f of present) {
     scanPath(f, f);
@@ -103,7 +109,7 @@ if (process.argv.includes("--private-names")) {
 // Paths are masked whole first, since an anchored pattern no longer matches inside a message.
 const masked = (text, paths) => {
   const hide = (s) => patterns.reduce((t, p) => t.replace(p, "[private]"), s);
-  for (const f of paths) if (hide(f) !== f) text = text.replaceAll(f, hide(f));
+  for (const f of paths) if (hide(f) !== f) text = text.replaceAll(f, () => hide(f));
   return hide(text);
 };
 const files = new Set(present.map((f) => normalize(f)));

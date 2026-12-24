@@ -121,8 +121,8 @@ Even with write access, never change Pitcrew or push to it from another reposito
 1. Start the title with `[Skill gap]: ` and state the gap plainly. Give **Kind** (above),
    **Where in the skill** (file and section), **What was seen** (what happened, when
    and on which versions), **Suggested change**, and **Tried** (how often, or not yet).
-2. Check the title and body. Never name the source repository, project, client, machine
-   or person. Include no private paths, links, excerpts, attachments or secrets.
+2. Check the title and body. Never name the source repository, project, client, machine or person. Include no private
+   paths, links, excerpts, attachments or secrets. Leave apostrophes out of the title: one breaks the command below.
 3. **Show the owner the full title, body and public address. Wait for a yes.** With no
    answer leave it unposted. If the text changes, show it again for approval.
 4. Post the approved issue. If the form is unavailable, use the same fields in a file

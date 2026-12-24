@@ -63,6 +63,11 @@ jobs:
           grep -Eq '^commit [0-9a-f]{9} note\.txt:1: private name$' <<< "$output"
           grep -Eq '^commit [0-9a-f]{9} message:1: private name$' <<< "$output"
           grep -Eq '^staged LICENSE:[0-9]+: private name$' <<< "$output"
+          # A name matched only at the start of a file name that holds a replacement token.
+          echo Token > "$planted-\$&.md"
+          git add "$planted-\$&.md"
+          if output=$(echo "^$planted-" | node scripts/check.mjs --private-names 2>&1); then exit 1; fi
+          if grep -qi "$planted-" <<< "$output"; then exit 1; fi
       - run: node evals/trial/verify.mjs
       - name: Select GitHub CLI with skill validation
         shell: bash

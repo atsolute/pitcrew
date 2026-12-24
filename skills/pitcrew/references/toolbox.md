@@ -41,8 +41,8 @@ skills.sh audits it again. Without a terminal a critical finding refuses the ins
 | `archify` (optional, third party) | Architecture, workflow and sequence diagrams as standalone HTML. Build at most three at once: each opens a browser, and too many can stall. Install only at the owner's request, after they have read its source and audits | `npx skills@1.12.1 add tt-a1i/archify --skill archify -g -a claude-code -a codex -a antigravity` |
 
 Without a terminal, as agents run, npx downloads the CLI without asking, so no flag is
-needed. For an agent it does not recognise (Grok), the CLI stops at a question and exits 0 with
-nothing installed: check that `npx skills@1.12.1 list -g` shows it for each agent wanted. If not, or if an
+needed. When it does not recognise the agent running it (seen in Grok), the CLI stops at a question and exits 0 with
+nothing installed: check that `npx skills@1.12.1 list -g --json` shows it for each agent wanted. If not, or if an
 agent cannot tell which agents the person uses, it hands the command to the person to run.
 
 Installing or updating a **private** skill clones it over HTTPS. On Windows, Git Credential
@@ -60,7 +60,7 @@ edits before running it directly. It can replace modified copies.
 
 The script restores git sources for Codex in a scratch folder. It copies in only
 missing skills and manages Claude Code links in the project.
-It keeps a copy whose pin has moved (`npx skills@1.12.1 list` marks it `modified`), and reports,
+It keeps a copy whose pin has moved (`npx skills@1.12.1 list -p` marks it `modified`), and reports,
 without removing, a linked skill the lock no longer names.
 It reports missing skills from local paths or packages and folders without `SKILL.md`.
 It leaves a version 1 lock alone until the move below. It refuses linked

@@ -339,7 +339,7 @@
         {
           "path": ".github/workflows/check.yml",
           "line": 24,
-          "end_line": 66
+          "end_line": 71
         },
         {
           "path": "AGENTS.md",

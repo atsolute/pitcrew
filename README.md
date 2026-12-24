@@ -75,7 +75,7 @@ Start never updates Pitcrew. When a newer release is out, it tells you how to up
 through the installer you used.
 Updates with medium or high audit findings can still install, so read the
 [audits](https://skills.sh/atsolute/pitcrew/pitcrew) first.
-A project copy that is missing is restored at the commit in `skills-lock.json`. One already there is left as it is.
+The restore script `agents-setup.mjs` brings back a missing project copy at the commit in `skills-lock.json` and leaves one already there as it is.
 
 ### Claude Code plugin
 

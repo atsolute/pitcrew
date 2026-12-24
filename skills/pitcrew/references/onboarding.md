@@ -74,7 +74,7 @@ uses on this machine (create the file if it is missing). From each vendor's docu
 
 | Agent | User-level instructions | Notes |
 |---|---|---|
-| Claude Code | `~/.claude/CLAUDE.md` (in `$CLAUDE_CONFIG_DIR` if set) | Settings in `~/.claude/settings.json` |
+| Claude Code | `~/.claude/CLAUDE.md` (in `$CLAUDE_CONFIG_DIR` if set) | Settings in `settings.json` in the same folder |
 | Codex | `~/.codex/AGENTS.md` (`$CODEX_HOME` if set) | Settings in `~/.codex/config.toml`; no include syntax. An `AGENTS.override.md` that is not empty in the same folder is read instead: if one is there, ask where the section should go |
 | Gemini CLI and Antigravity | `~/.gemini/GEMINI.md` | Both read it; Antigravity also reads `~/.gemini/AGENTS.md`, so write only one of the two |
 | Grok | Nothing extra by default | Grok also reads `~/.claude/CLAUDE.md` and `~/.claude/rules/` while its Claude compatibility is on (the default). Only if that is off, write `~/.grok/AGENTS.md` (`$GROK_HOME` if set). With it on and no Claude Code, write `~/.claude/CLAUDE.md` all the same |
@@ -98,7 +98,7 @@ shared skill ([`learning.md`](learning.md), "Sort the lesson first").
 If the person wants attribution lines off, offer to set it where the tools read it for every
 repository (ask first; these are their own settings files):
 
-- Claude Code: in `~/.claude/settings.json`,
+- Claude Code: in the `settings.json` beside its instructions file,
   `"attribution": {"commit": "", "pr": "", "sessionUrl": false}`.
 - Codex: no setting (it ignores `commit_attribution`); put the rule in words in its
   user-level instructions file (the table above).
