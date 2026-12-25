@@ -104,13 +104,15 @@ To update, run `codex plugin marketplace upgrade pitcrew` and then
 `codex plugin add pitcrew@pitcrew` again.
 To uninstall, run `codex plugin remove pitcrew@pitcrew`.
 
-### GitHub CLI · 2.96+ (preview)
+### GitHub CLI · 2.106+ (preview)
 
 ```sh
 gh skill install atsolute/pitcrew
 ```
 
 Choose `pitcrew` and your agent at the prompts. Update with `gh skill update pitcrew`.
+Older versions of GitHub CLI can [update a skill from the wrong repository](https://github.com/cli/cli/security/advisories/GHSA-q2rq-2r2v-2jm5).
+If one of them installed your copy, update GitHub CLI and run the install once more with `--force`.
 To uninstall, run `gh skill list --json skillName,sourceURL,scope,path` and remove
 only the `pitcrew` directory for that install. Several agents can share it.
 

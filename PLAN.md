@@ -43,9 +43,7 @@ Written 2026-12-25.
      any live run. Start the full comparison only after reviewing all nine
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
-6. Consider asking for GitHub CLI 2.106 or newer where the README and toolbox offer `gh skill`: its notes fix an
-   update that could install a skill from another repository reusing the name.
-7. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
+6. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
 
 ## Reviews
