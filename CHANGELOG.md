@@ -18,6 +18,7 @@ and use [Semantic Versioning](https://semver.org/).
 
 - The README and toolbox ask for GitHub CLI 2.106 or newer for `gh skill`. Older versions can update a skill from another
   repository that took over its name, and copies they installed need installing once more.
+- After a release, bringing the merge back now reports a failed fetch. Git would otherwise answer "Already up to date".
 - The evals pages say which drafts of the urgent fix steps were tried, and that the last two additions were not.
 
 ## [1.1.2] - 2026-12-25

@@ -79,7 +79,7 @@ for a release starts the review. The merge needs separate approval.
      keeps an `[Unreleased]` section, reopen it on the working branch after step 8.
 8. **Bring the merge back**. Fetch first, then on the working branch run
    `git merge --ff-only --no-overwrite-ignore origin/<release>` and push under [Commits](working-rules.md#commits).
-   Report a failed fast-forward instead of merging, except for the hotfix below.
+   Report a failed fetch or fast-forward instead of merging, except for the hotfix below.
    Where Orca is used, detach the merged pull request from the working branch's workspace:
    `orca reference list --worktree <selector>`, then `orca reference remove --worktree
    <selector> <pull request URL>` for each merged one. `orca worktree set --pr null` clears
