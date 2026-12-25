@@ -105,15 +105,16 @@ next release can undo the fix. A real merge replaces ignored files such as `.env
    `git merge --ff-only --no-overwrite-ignore origin/<working>`.
 2. Run `git worktree add --detach <path> <working>`, where `<path>` does not exist yet and is outside
    every checkout. If it fails, stop: the merge would run in whatever is already there. Then run
-   `git -C <path> merge --ff origin/<release>`. Resolve any conflict in `<path>`, keeping the
-   released fix, and commit with `git -C <path> commit -F <file>`.
+   `git -C <path> merge --ff --no-edit origin/<release>`. Resolve any conflict in `<path>`, keeping
+   the released fix, and commit with `git -C <path> commit -F <file>`.
 3. In your checkout, still on `<working>`, run `git merge --ff-only --no-overwrite-ignore <commit>`,
    where `<commit>` is what `git -C <path> rev-parse HEAD` prints.
 4. Confirm `git merge-base --is-ancestor origin/<release> <working>`. Then check and push,
    remove the temporary worktree and delete the hotfix branch.
 
-If Git refuses to switch or fast-forward, or step 4's confirmation fails, stop and report. Keep
-any temporary worktree and name its path, so the merge is not lost.
+If the fetch fails, Git refuses to switch or fast-forward, or step 4's confirmation fails, stop and
+report. After a failed fetch, step 4 can pass without the fix. Keep any temporary worktree and name
+its path, so the merge is not lost.
 
 ## When a release breaks something
 

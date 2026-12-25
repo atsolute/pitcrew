@@ -102,7 +102,8 @@ worktree, and the folder only fast-forwards to it, so that an ignored file canno
 [`846d2ea`](https://github.com/atsolute/pitcrew/commit/846d2ea), copied beside the project. Grok 1.0.116
 (grok-4.7-build-fast, high effort) and Antigravity 1.6.4 (Gemini 4 Carbon, high) each ran both projects once.
 These runs are not part of the counts above. `v1.1.2` adds that the worktree's path must be new, tried in two
-shorter runs on the page linked above.
+shorter runs on the page linked above. It also adds `--no-edit` and stopping when the fetch fails. We checked
+both with Git commands in a throwaway repository, not with an agent.
 
 | What we checked | Grok | Antigravity |
 |---|---|---|
