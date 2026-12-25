@@ -62,6 +62,13 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Agents install or update a skill only when the owner asks for that skill. A
   third-party skill such as `archify` stays optional.
 
+### Urgent fixes
+
+- An urgent fix comes back to the working branch through a merge made in a temporary worktree
+  and then fast-forwarded to. `--no-overwrite-ignore` protects only a fast-forward: a real merge
+  replaces ignored files. Checking the added paths beforehand misses an ignored file where the
+  release adds a folder.
+
 ### Tool updates
 
 - Orca changes almost daily and users update Pitcrew by hand, so no release can keep every

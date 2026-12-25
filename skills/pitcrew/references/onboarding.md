@@ -82,8 +82,8 @@ uses on this machine (create the file if it is missing). From each vendor's docu
 
 Writing the same section to two files one agent reads gives it twice: check each agent's
 compatibility settings before adding a file. These paths change between versions; if an
-agent's documentation now says otherwise, follow it and correct this table
-([`learning.md`](learning.md)).
+agent's documentation now says otherwise, follow it and report the difference as a
+lesson about this table ([`learning.md`](learning.md)).
 
 Use the template in `assets/templates/PERSONAL.md`. Keep anything else already in the file;
 replace only the section between the marker and its closing line. On Windows, `~` is the

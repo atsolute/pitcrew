@@ -20,7 +20,8 @@ for a release starts the review. The merge needs separate approval.
 ## The release
 
 1. **Update the plan and memory on the working branch** before the merge
-   ([End session](end-session.md), step 5), never on a hotfix branch.
+   ([End session](end-session.md), step 5), never on a hotfix branch, and for an urgent fix
+   only after step 8.
    Prepare any version and notes on the branch being released.
 2. **The checks run on the exact commit being released**, all of those in "Project
    specifics" the release calls for, not only the last change's.
@@ -95,10 +96,15 @@ agent review the exact commit at once, read-only, for whether it fixes the probl
 Tell the owner which review is missing and ask for their approval. After the release, have
 the fix reviewed again without the hurry.
 
-As soon as the merge is confirmed, publish as approved, then do step 8 with a merge of the
-fetched release branch into the working branch, even if it cannot fast-forward. That merge
-replaces ignored files such as `.env`, even with `--no-overwrite-ignore` (Git 2.56.1): if it adds a path where one
-exists, stop and report. Check and push the result, then delete the hotfix branch. Otherwise the next release can undo the fix.
+As soon as the merge is confirmed, publish as approved and do steps 6 and 7. Then do step 8,
+but bring the merge back this way, even where the working branch cannot fast-forward, or the
+next release can undo the fix. A real merge replaces ignored files such as `.env`, even with
+`--no-overwrite-ignore` (Git 2.56.1), so do not make it in your checkout. Add a temporary
+worktree outside the checkout (`git worktree add --detach <path> <working>`), merge
+`origin/<release>` there and resolve any conflict. Then, on the working branch, run
+`git merge --ff-only --no-overwrite-ignore <that merge commit>`: Git refuses instead of
+replacing a file. If it refuses, stop and report. Otherwise check and push the result.
+Remove the temporary worktree either way, and delete the hotfix branch once pushed.
 
 ## When a release breaks something
 

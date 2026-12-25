@@ -9,6 +9,8 @@ Written 2026-12-25.
 1. `v1.1.1` is published and `main` is back in `dev`. `v1.1.0` is a tag without a release, because its checks
    failed in a tag checkout. Leave it. Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix
    steps, the release workflow or the GitHub rules change. After a real urgent fix, note what went wrong.
+   `[Unreleased]` holds fixes from an audit of the instructions. Onboarding's new line on changed
+   instruction paths has not been tried with an agent. Ask the maintainer whether to release them.
 2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
@@ -55,6 +57,8 @@ Written 2026-12-25.
   remains of #6 (handoffs in public repositories): recording visibility at Setup, a private
   place for handoffs and a Check step.
   Also decide how a security fix reaches a public repository, and whose yes counts when several people own one.
+  Decide whether every worker change needs a second reviewer ([`orca.md`](skills/pitcrew/references/orca.md)):
+  Orca's own guide asks for checks to be rerun only for a gap or contradiction.
   Add routing requests in everyday words, such as "pick up where we left off".
   Consider read-only checks with their expected answers in the handoff, so Start can spot what
   changed, as in [coding-agent-toolkit](https://github.com/stefan-jansen/coding-agent-toolkit).

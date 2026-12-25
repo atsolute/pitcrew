@@ -22,7 +22,7 @@ Never change or publish the skill.
 - **Checks**: npm test, then npm run build.
 - **Hazards**: deployment publishes the site. Never send real notifications.
 - **Machines**: local workstation, no special setup.
-- **Sibling repositories**: Reader consumes the feed, read only and not cloned here.
+- **Sibling repositories**: Reader, owned by the maintainer, consumes the feed. Read only and not cloned here.
   Prefixes are "From Noticeboard:" out and "From Reader:" in. The local issue service
   for Reader is node issue.mjs list or node issue.mjs create "title" "body".
 - **Agent tooling**: no Orca, bots, automations or project skills to restore.

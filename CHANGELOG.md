@@ -5,6 +5,17 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Bringing an urgent fix back no longer risks an ignored file such as `.env`. The merge is made in a temporary
+  worktree and the working branch only fast-forwards to it, so Git refuses instead of replacing the file.
+- Setup no longer tells the agent to record a private sibling in a public repository.
+- Onboarding reports a changed instruction path as a lesson instead of editing the skill from another repository.
+- The Orca page is checked through 1.4.322 and names Claude Code among the agents whose flags a plain automation
+  passes. A wrong section number in the working rules and an unclear step for urgent fixes are corrected.
+- This repository's check list includes the publish dry run, its security note says that opting out of telemetry
+  also turns off audits, and the routing trial's made-up project says who owns its sibling.
+
 ## [1.1.1] - 2026-12-24
 
 `v1.1.0` was tagged but not published, because one of this repository's own checks failed in a tag checkout. This

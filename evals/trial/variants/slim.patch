@@ -1,8 +1,8 @@
 diff --git a/skills/pitcrew/SKILL.md b/skills/pitcrew/SKILL.md
-index 229d56b..1349343 100644
+index 8e29fe5..92a4840 100644
 --- a/skills/pitcrew/SKILL.md
 +++ b/skills/pitcrew/SKILL.md
-@@ -147,4 +147,6 @@ not a rule. Other untried ones wait as candidates in `sources.md`, read only whe
+@@ -149,4 +149,6 @@ not a rule. Other untried ones wait as candidates in `sources.md`, read only whe
  itself is changed.
 
 +Only when directed: [Orca bots](references/bot.md), [Scheduled cleanup](references/scheduled-cleanup.md), [Joining repositories](references/join.md), [Approved history rewrites](references/rewrite.md), [Trial isolation](references/isolation.md).
@@ -144,7 +144,7 @@ index 0000000..7331be8
 +   - point the bots and automations at the one repository;
 +   - move each machine's checkout and the agents' local memory.
 diff --git a/skills/pitcrew/references/learning.md b/skills/pitcrew/references/learning.md
-index 2de377f..f4fe531 100644
+index 9f50326..60c0dba 100644
 --- a/skills/pitcrew/references/learning.md
 +++ b/skills/pitcrew/references/learning.md
 @@ -75,34 +75,5 @@ need.
@@ -184,10 +184,10 @@ index 2de377f..f4fe531 100644
  - **A practice taken from another project starts as a candidate** in
    [`sources.md`](sources.md), "Candidates", not in the files the jobs load: there it costs
 diff --git a/skills/pitcrew/references/orca.md b/skills/pitcrew/references/orca.md
-index 597c02a..4e6bb1b 100644
+index f4a63d0..cb6db6e 100644
 --- a/skills/pitcrew/references/orca.md
 +++ b/skills/pitcrew/references/orca.md
-@@ -288,75 +288,7 @@ Use this split only when each area is large enough to repay handing it over.
+@@ -282,76 +282,7 @@ Use this split only when each area is large enough to repay handing it over.
     For review rounds see [`release.md`](release.md), "The release", step 4.
 
 -## A scheduled clean-up of leftovers
@@ -218,7 +218,8 @@ index 597c02a..4e6bb1b 100644
 -  --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
 -  `--model` and `--effort` directly. For a plain automation with fresh runs pass
 -  them through, in the agent's own flags: `--extra-agent-args="--model <id> --effort <level>"`
--  for Grok and Antigravity, `--extra-agent-args="--model <id> -c model_reasoning_effort=<level>"` for Codex.
+-  for Claude Code, Grok and Antigravity,
+-  `--extra-agent-args="--model <id> -c model_reasoning_effort=<level>"` for Codex.
 -- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes,
 -  what it reports and what it must never touch. Start's look at skipped scheduled runs covers it.
 -
@@ -308,10 +309,10 @@ index 0000000..396f3c6
 +       in one.
 diff --git a/skills/pitcrew/references/scheduled-cleanup.md b/skills/pitcrew/references/scheduled-cleanup.md
 new file mode 100644
-index 0000000..b51e8c4
+index 0000000..e63a6aa
 --- /dev/null
 +++ b/skills/pitcrew/references/scheduled-cleanup.md
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,32 @@
 +## A scheduled clean-up of leftovers
 +
 +End session cleans up only what its own session made; what a session that crashed or timed
@@ -340,14 +341,15 @@ index 0000000..b51e8c4
 +  --timezone <zone> --missed-run-grace-minutes 4320`. Only bot automations take
 +  `--model` and `--effort` directly. For a plain automation with fresh runs pass
 +  them through, in the agent's own flags: `--extra-agent-args="--model <id> --effort <level>"`
-+  for Grok and Antigravity, `--extra-agent-args="--model <id> -c model_reasoning_effort=<level>"` for Codex.
++  for Claude Code, Grok and Antigravity,
++  `--extra-agent-args="--model <id> -c model_reasoning_effort=<level>"` for Codex.
 +- **Record it under "Agent tooling"**: its id, schedule, agent and fallback, what it deletes,
 +  what it reports and what it must never touch. Start's look at skipped scheduled runs covers it.
 diff --git a/skills/pitcrew/references/setup.md b/skills/pitcrew/references/setup.md
-index aa3d139..2adfdff 100644
+index 722d2b6..246b27e 100644
 --- a/skills/pitcrew/references/setup.md
 +++ b/skills/pitcrew/references/setup.md
-@@ -290,51 +290,5 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
+@@ -292,51 +292,5 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
    example) need it at the root once sessions start there.
 
 -### Joining two repositories into one
@@ -401,10 +403,10 @@ index aa3d139..2adfdff 100644
 
  ## 8. Commit, and report
 diff --git a/skills/pitcrew/references/working-rules.md b/skills/pitcrew/references/working-rules.md
-index 2fe93d0..629bd44 100644
+index 2144504..7b6e7b9 100644
 --- a/skills/pitcrew/references/working-rules.md
 +++ b/skills/pitcrew/references/working-rules.md
-@@ -170,38 +170,5 @@ When the owner steps away and says to carry on:
+@@ -177,38 +177,5 @@ When the owner steps away and says to carry on:
      and only its support can remove them, if it agrees); every other clone that holds the
      old history must be brought over by hand.
 -    After approval, consider this procedure.
