@@ -13,9 +13,7 @@ Written 2026-12-25.
    `v1.1.2` holds fixes from an audit of the instructions. A draft of its urgent fix steps was
    [tried on Grok and Antigravity](evals/urgent-fix.md#repeated-after-an-audit-of-the-instructions),
    a later one on Grok only, and the last two small additions were checked with Git commands, not an agent.
-   Setup's new sentence was finished on Antigravity only, and onboarding's new line on changed
-   instruction paths has not been tried with an agent.
-   **Next: close both gaps**, as the maintainer chose to do after the release.
+   Its Setup and onboarding sentences have been [tried](evals/README.md#results) and showed no difference.
 2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
@@ -45,11 +43,9 @@ Written 2026-12-25.
      any live run. Start the full comparison only after reviewing all nine
      attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
      Report counts and exclusions by version.
-6. Cut `evals/` by about half: for each test keep the rule, the result, the main miss and how to repeat it.
-   Git keeps the longer pages. Leave `evals/routing.md` alone.
-7. Consider asking for GitHub CLI 2.106 or newer where the README and toolbox offer `gh skill`: its notes fix an
+6. Consider asking for GitHub CLI 2.106 or newer where the README and toolbox offer `gh skill`: its notes fix an
    update that could install a skill from another repository reusing the name.
-8. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
+7. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
 
 ## Reviews

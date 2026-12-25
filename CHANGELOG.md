@@ -5,6 +5,14 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Results for Setup's private sibling sentence on Grok and for onboarding's line on a wrong path. Neither showed a difference.
+
+### Changed
+
+- The evals pages are shorter: each test keeps its rule, result, main miss and how to repeat it. They link to the longer pages in `v1.1.2`.
+
 ### Fixed
 
 - The evals pages say which drafts of the urgent fix steps were tried, and that the last two additions were not.
