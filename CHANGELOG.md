@@ -5,6 +5,11 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-25
+
+Fixes only. Update if you use Pitcrew for urgent fixes: the old steps could replace a file Git ignores, such as
+`.env`, while bringing the fix back. Saved preferences still apply and nothing else changes in daily use.
+
 ### Added
 
 - The evals pages report new runs of the urgent fix, the ignored file and Setup on the fixes below.
@@ -211,7 +216,8 @@ release brings the same skill. The [changelog](https://github.com/atsolute/pitcr
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.1.1...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.1.2...dev
+[1.1.2]: https://github.com/atsolute/pitcrew/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.1
 [1.1.0]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/atsolute/pitcrew/compare/v1.0.2...v1.0.3

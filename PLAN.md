@@ -6,13 +6,14 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 Written 2026-12-25.
 
-1. `v1.1.1` is published and `main` is back in `dev`. `v1.1.0` is a tag without a release, because its checks
-   failed in a tag checkout. Leave it. Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix
+1. **First: check that `v1.1.2` is published** and that `main` is back in `dev`. If not, finish the
+   [release](AGENTS.md#maintainer-sessions) from its pull request. The maintainer approves the exact commit.
+   `v1.1.0` is a tag without a release, because its checks failed in a tag checkout. Leave it. Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix
    steps, the release workflow or the GitHub rules change. After a real urgent fix, note what went wrong.
-   `[Unreleased]` holds fixes from an audit of the instructions. Its urgent fix steps were
+   `v1.1.2` holds fixes from an audit of the instructions. Its urgent fix steps were
    [tried on Grok and Antigravity](evals/urgent-fix.md#repeated-after-an-audit-of-the-instructions).
    Setup's new sentence was finished on Antigravity only, and onboarding's new line on changed
-   instruction paths has not been tried with an agent. Ask the maintainer whether to release them.
+   instruction paths has not been tried with an agent. The maintainer chose to close both gaps after the release.
 2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,

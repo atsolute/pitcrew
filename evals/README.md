@@ -54,8 +54,8 @@ normal release. In short, on Opus the plan and memory file did most of the work,
 Haiku lost most of what it was told either way.
 
 "Old wording" is the text just before the change. "New wording" is in `v1.1.0`, except the
-drafts that were dropped and the runs of 25 December 2026, whose wording is not in a release yet. The setup script check was already in `v1.0.3`. In this table, runs
-without the skill kept the project's documents.
+drafts that were dropped and the runs of 25 December 2026, whose final wording is in `v1.1.2`. The setup
+script check was already in `v1.0.3`. In this table, runs without the skill kept the project's documents.
 
 Codex, Antigravity and Grok also read the maintainer's own instructions. Most Claude Code runs did not.
 
