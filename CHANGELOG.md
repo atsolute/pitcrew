@@ -17,7 +17,7 @@ Fixes only. Update if you use Pitcrew for urgent fixes: the old steps could repl
 ### Fixed
 
 - Bringing an urgent fix back no longer risks an ignored file such as `.env`. The merge is made in a temporary
-  worktree and the working branch only fast-forwards to it, so Git refuses instead of replacing the file.
+  worktree at a new path and the working branch only fast-forwards to it, so Git refuses instead of replacing the file.
 - Setup no longer tells the agent to record a private sibling in a public repository.
 - Onboarding reports a changed instruction path as a lesson instead of editing the skill from another repository.
 - The Orca page is checked through 1.4.322 and names Claude Code among the agents whose flags a plain automation

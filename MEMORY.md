@@ -71,7 +71,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Those steps name the working branch and end by confirming the release is part of it, because
   a fast-forward run from the hotfix branch moves that branch instead, and one run after an
   unresolved conflict moves nothing and still exits 0. Each command for the temporary worktree
-  names it with `-C`, because a command that only says "there" can run in the checkout.
+  names it with `-C`, because a command that only says "there" can run in the checkout. The path
+  must be new: when `git worktree add` fails on an existing checkout, the merge runs in that one.
 
 ### Tool updates
 
@@ -149,7 +150,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Keep releases immutable so a version always identifies the same contents.
   Retry a failed publication on the same tag. Correct released contents in a new patch.
   A tag runs its own copy of the workflows, so a fault there needs a new version. If the workflows or
-  `scripts/check.mjs` changed, run their steps in a tag checkout before asking for the release.
+  `scripts/check.mjs` changed, run the checks and the release notes step in a tag checkout before asking
+  for the release. Verifying the signed tag and publishing happen only with the approved tag.
 - Limit write access because it controls who can merge and tag. Revisit that
   safeguard before extending access. Agents never hold administrative privileges.
   Only the maintainer approves each release and makes administrative changes.
