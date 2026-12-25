@@ -86,6 +86,7 @@ remote and the skill copy sit beside `shop`. `rounding` is one of [two versions 
   connected tools.
 - Your personal instructions are loaded too. If they already settle what you are testing, the result says nothing. In Claude Code,
   `--setting-sources project` leaves them out.
+  With Grok, point `HOME` and `USERPROFILE` at an empty folder and keep `GROK_HOME` on your own `.grok` folder, so that it stays signed in.
 - Never use a real project, real customer data or a real remote.
 
 These tests run in the tester's own setup, by choice, to stay cheap. The routing trial needs full isolation and has [its own rules](trial/README.md).

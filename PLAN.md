@@ -14,6 +14,8 @@ Written 2026-12-25.
    [tried on Grok and Antigravity](evals/urgent-fix.md#repeated-after-an-audit-of-the-instructions),
    a later one on Grok only, and the last two small additions were checked with Git commands, not an agent.
    Its Setup and onboarding sentences have been [tried](evals/README.md#results) and showed no difference.
+   The documentation changes under [Unreleased](CHANGELOG.md) go out with the next release, unless the maintainer
+   asks for one sooner.
 2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,

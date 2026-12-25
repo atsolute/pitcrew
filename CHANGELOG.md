@@ -12,6 +12,7 @@ and use [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - The evals pages are shorter: each test keeps its rule, result, main miss and how to repeat it. They link to the longer pages in `v1.1.2`.
+- The testing guide says how to keep your own instructions out of a Grok test.
 
 ### Fixed
 
