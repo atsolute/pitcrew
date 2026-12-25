@@ -5,6 +5,10 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The evals pages report new runs of the urgent fix, the ignored file and Setup on the fixes below.
+
 ### Fixed
 
 - Bringing an urgent fix back no longer risks an ignored file such as `.env`. The merge is made in a temporary

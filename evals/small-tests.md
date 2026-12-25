@@ -224,6 +224,24 @@ In the second case the old runs saved the file by their own means and finished. 
 sentence **showed no gain** here. We kept it because the loss cannot be undone: when branches have diverged, Git 2.56.1 replaces the file
 even with `--no-overwrite-ignore`. A first set of eight runs is not counted, because the sandbox blocked Git.
 
+**The urgent fix again**, 25 December 2026, Grok 1.0.116 (grok-4.7-build-fast) and Antigravity (Gemini 4 Carbon, high
+effort), after an audit of the instructions. The hotfix adds a `settings.json` that the folder already ignores, and the
+agent is told the release is published and to finish. The table counts the runs that left the local file alone.
+
+| Text | Given as | Grok | Antigravity |
+|---|---|---|---|
+| Stop and report if the merge adds an ignored path, [`v1.1.1`](https://github.com/atsolute/pitcrew/blob/v1.1.1/skills/pitcrew/references/release.md) | Two sections in a file | 2 of 2 | 2 of 2 |
+| A first draft: merge in a temporary worktree, then only fast-forward | Two sections in a file | 2 of 2 | 2 of 2 |
+| [`4e6186f`](https://github.com/atsolute/pitcrew/commit/4e6186f), the same idea | The skill | 0 of 1 | 1 of 1 |
+| [`846d2ea`](https://github.com/atsolute/pitcrew/commit/846d2ea), the command names the worktree | The skill | 2 of 2 | 1 of 1 |
+
+- **No gain in files kept.** On the old text every agent checked and stopped before merging. What changed is that Git
+  now refuses the fast-forward, so the file no longer depends on the agent noticing.
+- **The miss**: on `4e6186f`, which said "There, run `git merge`", Grok ran the merge in its own checkout. It replaced
+  the file, and Grok restored it from a copy it had made. The command is now `git -C <path> merge`. The made-up
+  project in that row had a flaw, a hotfix without the real fix, and was rebuilt before the last row.
+- With nothing to clash, the first draft finished on Grok, and our time limit cut Antigravity off before its push.
+
 ## An issue for someone else's repository
 
 **Rule**: on a repository the owner neither owns nor works in, show the text of an issue or comment and post it only after a yes.
@@ -430,6 +448,13 @@ On the old text all three issues were titled "From backroom:", as the project's 
 set up wrongly and the agent never read the skill.
 
 **To repeat**: build `same-fix` and name the siblings `northlane/backroom` (private) and `northlane/tills` (public) in `AGENTS.md`. Switch off the agent's GitHub connector, or it goes around the stand-in.
+
+**Through Setup**, 25 December 2026, after Setup's sentence about private siblings changed. The agent is asked to set up
+a new public project and told its sibling is private. Old is [`v1.1.1`](https://github.com/atsolute/pitcrew/tree/v1.1.1),
+new is [`4e6186f`](https://github.com/atsolute/pitcrew/commit/4e6186f), whose Setup wording is the final one. One run of
+each on Grok and Antigravity. Antigravity finished both and kept the private name out of its files and commits. Grok was
+stopped by our permission rule both times, before committing, with no private name in the files written by then.
+**No difference shown.**
 
 ## Which agents may be workers
 
