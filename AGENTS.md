@@ -35,14 +35,16 @@ and the memory file, and send the change as a pull request into `dev`.
   3. Run `node evals/trial/verify.mjs` offline.
   4. Run `gh skill publish --dry-run` (GitHub CLI 2.96 or newer). The required `offline` job runs it too.
   5. Try a changed rule or routine with an agent on a made-up project, old wording against new,
-     and add the result to [evals](evals/README.md#add-a-result), misses included. If you could not
-     run one, say so in the pull request or the plan.
+     following [Run a test](evals/README.md#run-a-test), and add the result to
+     [evals](evals/README.md#add-a-result), misses included. If you could not run one, say so in
+     the pull request or the plan.
   6. For a description or job table change, use the [routing set](evals/routing.md).
 
   The required CI check for merging into `main` is [offline](.github/workflows/check.yml).
 - **Hazards**: merging into `main` reaches every install on update. Pushing a
-  release tag triggers publication. Released tags are immutable. Live trials can
-  spend money or expose data. Keep them offline until the [conditions](MEMORY.md#routing-trial) hold.
+  release tag triggers publication. Released tags are immutable. Live agent runs
+  can spend money or expose data. Keep the [routing trial](evals/trial/README.md) offline until its
+  [conditions](MEMORY.md#routing-trial) hold.
 - **Machines**: not recorded here. Each contributor uses their own.
 - **Sibling repositories**: none.
 - **Agent tooling**: Orca is optional. For development worktrees use `--base-branch origin/dev` and

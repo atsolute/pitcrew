@@ -17,6 +17,8 @@ and use [Semantic Versioning](https://semver.org/).
 - Onboarding reports a changed instruction path as a lesson instead of editing the skill from another repository.
 - The Orca page is checked through 1.4.322 and names Claude Code among the agents whose flags a plain automation
   passes. A wrong section number in the working rules and an unclear step for urgent fixes are corrected.
+- This repository's warning about live agent runs no longer reads as a ban on trying a changed rule. The ban
+  covers the routing trial only, and the check that needs an agent links to its safety rules.
 - This repository's check list includes the publish dry run, its security note says that opting out of telemetry
   also turns off audits, and the routing trial's made-up project says who owns its sibling.
 

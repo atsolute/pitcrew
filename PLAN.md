@@ -44,7 +44,9 @@ Written 2026-12-25.
      Report counts and exclusions by version.
 6. Cut `evals/` by about half: for each test keep the rule, the result, the main miss and how to repeat it.
    Git keeps the longer pages. Leave `evals/routing.md` alone.
-7. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
+7. Consider asking for GitHub CLI 2.106 or newer where the README and toolbox offer `gh skill`: its notes fix an
+   update that could install a skill from another repository reusing the name.
+8. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
 
 ## Reviews
