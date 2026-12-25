@@ -68,6 +68,9 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   and then fast-forwarded to. `--no-overwrite-ignore` protects only a fast-forward: a real merge
   replaces ignored files. Checking the added paths beforehand misses an ignored file where the
   release adds a folder.
+- Those steps name the working branch and end by confirming the release is part of it, because
+  a fast-forward run from the hotfix branch moves that branch instead, and one run after an
+  unresolved conflict moves nothing and still exits 0.
 
 ### Tool updates
 

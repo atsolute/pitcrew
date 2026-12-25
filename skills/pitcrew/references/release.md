@@ -97,14 +97,21 @@ Tell the owner which review is missing and ask for their approval. After the rel
 the fix reviewed again without the hurry.
 
 As soon as the merge is confirmed, publish as approved and do steps 6 and 7. Then do step 8,
-but bring the merge back this way, even where the working branch cannot fast-forward, or the
+but bring the merge back as below, even where the working branch cannot fast-forward, or the
 next release can undo the fix. A real merge replaces ignored files such as `.env`, even with
-`--no-overwrite-ignore` (Git 2.56.1), so do not make it in your checkout. Add a temporary
-worktree outside the checkout (`git worktree add --detach <path> <working>`), merge
-`origin/<release>` there and resolve any conflict. Then, on the working branch, run
-`git merge --ff-only --no-overwrite-ignore <that merge commit>`: Git refuses instead of
-replacing a file. If it refuses, stop and report. Otherwise check and push the result.
-Remove the temporary worktree either way, and delete the hotfix branch once pushed.
+`--no-overwrite-ignore` (Git 2.56.1), so never make it in your checkout.
+
+1. Fetch. In your checkout, run `git switch --no-overwrite-ignore <working>`, then
+   `git merge --ff-only --no-overwrite-ignore origin/<working>`.
+2. Run `git worktree add --detach <path> <working>`, with `<path>` outside the checkout. There,
+   run `git merge --ff origin/<release>`. Resolve any conflict and commit the merge.
+3. In your checkout, still on `<working>`, run `git merge --ff-only --no-overwrite-ignore <commit>`,
+   where `<commit>` is what `git -C <path> rev-parse HEAD` prints.
+4. Confirm `git merge-base --is-ancestor origin/<release> <working>`. Then check and push,
+   remove the temporary worktree and delete the hotfix branch.
+
+If Git refuses to switch or fast-forward, or step 4's confirmation fails, stop and report. Keep
+any temporary worktree and name its path, so the merge is not lost.
 
 ## When a release breaks something
 
