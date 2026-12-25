@@ -46,7 +46,8 @@ owner in one plain question ("Is `../site` a separate project that this one talk
 they live in one repository?") before anything else.
 
 Ask once whether a related repository lives elsewhere. Record the host and repository
-name for each remote and sibling.
+name for each remote and sibling. Unless this repository is confirmed private, leave a private
+sibling and its prefix out of `AGENTS.md`; that entry goes in the person's own instructions.
 
 From these, fill in as much of "Project specifics" as possible. Then ask the owner only for what is left, one question at a time (typically: who
 may ask for a release, the hazards, the machines in a private repository, the siblings and their issue prefixes,

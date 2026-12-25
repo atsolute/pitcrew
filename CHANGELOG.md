@@ -5,6 +5,29 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-25
+
+Fixes only. Update if you use Pitcrew for urgent fixes: the old steps could replace a file Git ignores, such as
+`.env`, while bringing the fix back. Saved preferences still apply and nothing else changes in daily use.
+
+### Added
+
+- The evals pages report new runs of the urgent fix, the ignored file and Setup on the fixes below.
+
+### Fixed
+
+- Bringing an urgent fix back no longer risks an ignored file such as `.env`. The merge is made in a temporary
+  worktree at a new path and the working branch only fast-forwards to it, so Git refuses instead of replacing the file.
+  The steps also stop when the fetch fails and never wait for a text editor.
+- Setup no longer tells the agent to record a private sibling in a public repository.
+- Onboarding reports a changed instruction path as a lesson instead of editing the skill from another repository.
+- The Orca page is checked through 1.4.322 and names Claude Code among the agents whose flags a plain automation
+  passes. A wrong section number in the working rules and an unclear step for urgent fixes are corrected.
+- This repository's warning about live agent runs no longer reads as a ban on trying a changed rule. The ban
+  covers the routing trial only, and the check that needs an agent links to its safety rules.
+- This repository's check list includes the publish dry run, its security note says that opting out of telemetry
+  also turns off audits, and the routing trial's made-up project says who owns its sibling.
+
 ## [1.1.1] - 2026-12-24
 
 `v1.1.0` was tagged but not published, because one of this repository's own checks failed in a tag checkout. This
@@ -194,7 +217,8 @@ release brings the same skill. The [changelog](https://github.com/atsolute/pitcr
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.1.1...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.1.2...dev
+[1.1.2]: https://github.com/atsolute/pitcrew/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.1
 [1.1.0]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/atsolute/pitcrew/compare/v1.0.2...v1.0.3

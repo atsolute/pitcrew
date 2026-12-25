@@ -33,15 +33,18 @@ and the memory file, and send the change as a pull request into `dev`.
      `<your list>` with your own pattern file, which is never committed. Contributors without one skip this.
      See [Private names](CONTRIBUTING.md#private-names) for the format and PowerShell.
   3. Run `node evals/trial/verify.mjs` offline.
-  4. Try a changed rule or routine with an agent on a made-up project, old wording against new,
-     and add the result to [evals](evals/README.md#add-a-result), misses included. If you could not
-     run one, say so in the pull request or the plan.
-  5. For a description or job table change, use the [routing set](evals/routing.md).
+  4. Run `gh skill publish --dry-run` (GitHub CLI 2.96 or newer). The required `offline` job runs it too.
+  5. Try a changed rule or routine with an agent on a made-up project, old wording against new,
+     following [Run a test](evals/README.md#run-a-test), and add the result to
+     [evals](evals/README.md#add-a-result), misses included. If you could not run one, say so in
+     the pull request or the plan.
+  6. For a description or job table change, use the [routing set](evals/routing.md).
 
   The required CI check for merging into `main` is [offline](.github/workflows/check.yml).
 - **Hazards**: merging into `main` reaches every install on update. Pushing a
-  release tag triggers publication. Released tags are immutable. Live trials can
-  spend money or expose data. Keep them offline until the [conditions](MEMORY.md#routing-trial) hold.
+  release tag triggers publication. Released tags are immutable. Live agent runs
+  can spend money or expose data. Keep the [routing trial](evals/trial/README.md) offline until its
+  [conditions](MEMORY.md#routing-trial) hold.
 - **Machines**: not recorded here. Each contributor uses their own.
 - **Sibling repositories**: none.
 - **Agent tooling**: Orca is optional. For development worktrees use `--base-branch origin/dev` and
@@ -71,7 +74,8 @@ Write access does not replace the maintainer's yes where a rule asks for it.
   notes, with no database changes. Keep plan and memory updates on `dev`. Use a
   separate pull request into `main` with the same checks, review, approval,
   merge and tag process. While users are affected, another agent reviews the exact commit
-  if CodeRabbit is slow or rate-limited. Once it is published, immediately merge `main` back into `dev`,
+  if CodeRabbit is slow or rate-limited. Once it is published, immediately bring `main` back into `dev`
+  as [the urgent fix steps](skills/pitcrew/references/release.md#an-urgent-fix-to-production) say,
   check and push the result, then remove the hotfix branch.
 - **Outside pull requests**: squash-merge them into `dev`, keeping the contributor as author.
   Only sessions here commit [lessons](skills/pitcrew/references/learning.md).

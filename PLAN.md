@@ -4,13 +4,18 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 ## Next session
 
-Written 2026-12-24.
+Written 2026-12-25.
 
-1. **First: check that `v1.1.1` is published** and that `main` is back in `dev`. If not, finish the
+1. **First: check that `v1.1.2` is published** and that `main` is back in `dev`. If not, finish the
    [release](AGENTS.md#maintainer-sessions) from its pull request. The maintainer approves the exact commit.
    `v1.1.0` is a tag without a release, because its checks failed in a tag checkout. Leave it.
    Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix steps, the release workflow or the
    GitHub rules change. After a real urgent fix, note what went wrong.
+   `v1.1.2` holds fixes from an audit of the instructions. A draft of its urgent fix steps was
+   [tried on Grok and Antigravity](evals/urgent-fix.md#repeated-after-an-audit-of-the-instructions),
+   a later one on Grok only, and the last two small additions were checked with Git commands, not an agent.
+   Setup's new sentence was finished on Antigravity only, and onboarding's new line on changed
+   instruction paths has not been tried with an agent. The maintainer chose to close both gaps after the release.
 2. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
@@ -42,7 +47,9 @@ Written 2026-12-24.
      Report counts and exclusions by version.
 6. Cut `evals/` by about half: for each test keep the rule, the result, the main miss and how to repeat it.
    Git keeps the longer pages. Leave `evals/routing.md` alone.
-7. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
+7. Consider asking for GitHub CLI 2.106 or newer where the README and toolbox offer `gh skill`: its notes fix an
+   update that could install a skill from another repository reusing the name.
+8. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
 
 ## Reviews
@@ -57,6 +64,11 @@ Written 2026-12-24.
   remains of #6 (handoffs in public repositories): recording visibility at Setup, a private
   place for handoffs and a Check step.
   Also decide how a security fix reaches a public repository, and whose yes counts when several people own one.
+  Decide whether undoing a release should say to revert the same faulty change where the working
+  branch holds its own copy, which merging the reverted release does not remove. A test showed the
+  case, and every agent dealt with it unprompted.
+  Decide whether every worker change needs a second reviewer ([`orca.md`](skills/pitcrew/references/orca.md)):
+  Orca's own guide asks for checks to be rerun only for a gap or contradiction.
   Add routing requests in everyday words, such as "pick up where we left off".
   Consider read-only checks with their expected answers in the handoff, so Start can spot what
   changed, as in [coding-agent-toolkit](https://github.com/stefan-jansen/coding-agent-toolkit).

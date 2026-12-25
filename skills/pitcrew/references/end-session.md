@@ -88,9 +88,10 @@ checks and any chat the owner still needs to close in Orca.
   Otherwise keep all decisions and their reasons there.
 - **With product code**, record each architectural decision in `docs/decisions/`
   by title as Proposed ([Set up](setup.md), section 2). Only the owner can accept it.
-- **On a release day**, do this before the release's merge, so the working and release
-  branches end the session the same except for hotfixes, the next release's notes
-  and anything found after the merge. Add that to the plan once the merge is brought back.
+- **On a release day**, do this before the release's merge (for an urgent fix, once it is
+  brought back), so the working and release branches end the session the same except for
+  hotfixes, the next release's notes and anything found after the merge. Add that to the plan
+  once the merge is brought back.
 - **Lessons about the method** follow [Learning](learning.md). Outside Pitcrew show
   the owner the full anonymised "Skill gap" title, body and public address. Post only
   after a yes. Report the link or say it is pending. In Pitcrew report the commit.

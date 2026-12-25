@@ -120,7 +120,7 @@ When the owner steps away and says to carry on:
   and fetch its tip. For a new working or hotfix branch, confirm the destination is absent
   and use the latest verified remote release tip instead (on an empty remote, review every commit). For a new
   unfinished branch, confirm the same and compare with the remote working tip. Ask before creating the remote
-  working branch ([Set up, section 4](setup.md)).
+  working branch ([Set up, section 8](setup.md)).
   Read `git log <verified-tip>..<local-commit-id>` for the exact commit to push.
   Review and check every outgoing commit, for private details too
   ([End session](end-session.md), step 4). Hold and report the push if verification,

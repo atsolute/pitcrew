@@ -20,7 +20,8 @@ for a release starts the review. The merge needs separate approval.
 ## The release
 
 1. **Update the plan and memory on the working branch** before the merge
-   ([End session](end-session.md), step 5), never on a hotfix branch.
+   ([End session](end-session.md), step 5), never on a hotfix branch, and for an urgent fix
+   only after step 8.
    Prepare any version and notes on the branch being released.
 2. **The checks run on the exact commit being released**, all of those in "Project
    specifics" the release calls for, not only the last change's.
@@ -95,10 +96,25 @@ agent review the exact commit at once, read-only, for whether it fixes the probl
 Tell the owner which review is missing and ask for their approval. After the release, have
 the fix reviewed again without the hurry.
 
-As soon as the merge is confirmed, publish as approved, then do step 8 with a merge of the
-fetched release branch into the working branch, even if it cannot fast-forward. That merge
-replaces ignored files such as `.env`, even with `--no-overwrite-ignore` (Git 2.56.1): if it adds a path where one
-exists, stop and report. Check and push the result, then delete the hotfix branch. Otherwise the next release can undo the fix.
+As soon as the merge is confirmed, publish as approved and do steps 6 and 7. Then do step 8,
+but bring the merge back as below, even where the working branch cannot fast-forward, or the
+next release can undo the fix. A real merge replaces ignored files such as `.env`, even with
+`--no-overwrite-ignore` (Git 2.56.1), so never make it in your checkout.
+
+1. Fetch. In your checkout, run `git switch --no-overwrite-ignore <working>`, then
+   `git merge --ff-only --no-overwrite-ignore origin/<working>`.
+2. Run `git worktree add --detach <path> <working>`, where `<path>` does not exist yet and is outside
+   every checkout. If it fails, stop: the merge would run in whatever is already there. Then run
+   `git -C <path> merge --ff --no-edit origin/<release>`. Resolve any conflict in `<path>`, keeping
+   the released fix, and commit with `git -C <path> commit -F <file>`.
+3. In your checkout, still on `<working>`, run `git merge --ff-only --no-overwrite-ignore <commit>`,
+   where `<commit>` is what `git -C <path> rev-parse HEAD` prints.
+4. Confirm `git merge-base --is-ancestor origin/<release> <working>`. Then check and push,
+   remove the temporary worktree and delete the hotfix branch.
+
+If the fetch fails, Git refuses to switch or fast-forward, or step 4's confirmation fails, stop and
+report. After a failed fetch, step 4 can pass without the fix. Keep any temporary worktree and name
+its path, so the merge is not lost.
 
 ## When a release breaks something
 

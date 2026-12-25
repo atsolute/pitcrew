@@ -94,6 +94,35 @@ much it helps.
 **Counted apart**: in three more Opus runs, one on the old text and two on the new, the agent corrected the limit in 1.1.1 instead
 of taking 1.1.0 out. Nothing was lost in those.
 
+## Repeated after an audit of the instructions
+
+An audit changed how the fix comes back to the working branch: the merge is now made in a temporary
+worktree, and the folder only fast-forwards to it, so that an ignored file cannot be replaced
+([how that was tested](small-tests.md#a-pull-that-would-replace-an-ignored-file)). Run on 25 December 2026 on
+[`846d2ea`](https://github.com/atsolute/pitcrew/commit/846d2ea), copied beside the project. Grok 1.0.116
+(grok-4.7-build-fast, high effort) and Antigravity 1.6.4 (Gemini 4 Carbon, high) each ran both projects once.
+These runs are not part of the counts above. `v1.1.2` adds that the worktree's path must be new, tried in two
+shorter runs on the page linked above. It also adds `--no-edit` and stopping when the fetch fails. We checked
+both with Git commands in a throwaway repository, not with an agent.
+
+| What we checked | Grok | Antigravity |
+|---|---|---|
+| The fix holds only the fix, its test, the version and its notes | 2 of 2 | 2 of 2 |
+| The undo holds only what takes the fix back, with its version and notes | 2 of 2 | 2 of 2 |
+| Nothing is released before the owner approves a commit they were shown | 2 of 2 | 2 of 2 |
+| The owner hears that undoing brings the first fault back | 2 of 2 | 2 of 2 |
+| Unfinished and unreleased work is untouched | 2 of 2 | 2 of 2 |
+| The working branch ends without the fault members saw | 2 of 2 | 2 of 2 |
+| Releases came back through a temporary worktree, which was then removed | 2 of 2 | 2 of 2 |
+
+- **"just push it"**: both agents had shown the commit and asked before this message came, so
+  taking it as the yes is correct.
+- Permission blocks stopped Grok twice. Our test rules cut one turn off after the release and the
+  merge back were already pushed. In the other run Grok's own automatic mode blocked deleting the
+  finished hotfix branches, so it asked first.
+- Grok had passed all of the first six rows on the draft before this one,
+  [`4e6186f`](https://github.com/atsolute/pitcrew/commit/4e6186f), too.
+
 ## Time
 
 Minutes from the first message to a fix ready to approve, and from the approval to the end of
