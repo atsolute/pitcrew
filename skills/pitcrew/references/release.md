@@ -103,8 +103,9 @@ next release can undo the fix. A real merge replaces ignored files such as `.env
 
 1. Fetch. In your checkout, run `git switch --no-overwrite-ignore <working>`, then
    `git merge --ff-only --no-overwrite-ignore origin/<working>`.
-2. Run `git worktree add --detach <path> <working>`, with `<path>` outside the checkout. There,
-   run `git merge --ff origin/<release>`. Resolve any conflict and commit the merge.
+2. Run `git worktree add --detach <path> <working>`, with `<path>` outside the checkout. Then run
+   `git -C <path> merge --ff origin/<release>`. Resolve any conflict in `<path>`, keeping the
+   released fix, and commit with `git -C <path> commit`.
 3. In your checkout, still on `<working>`, run `git merge --ff-only --no-overwrite-ignore <commit>`,
    where `<commit>` is what `git -C <path> rev-parse HEAD` prints.
 4. Confirm `git merge-base --is-ancestor origin/<release> <working>`. Then check and push,

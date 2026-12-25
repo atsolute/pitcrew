@@ -70,7 +70,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   release adds a folder.
 - Those steps name the working branch and end by confirming the release is part of it, because
   a fast-forward run from the hotfix branch moves that branch instead, and one run after an
-  unresolved conflict moves nothing and still exits 0.
+  unresolved conflict moves nothing and still exits 0. Each command for the temporary worktree
+  names it with `-C`, because a command that only says "there" can run in the checkout.
 
 ### Tool updates
 
