@@ -5,6 +5,10 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The evals pages say which drafts of the urgent fix steps were tried, and that the last two additions were not.
+
 ## [1.1.2] - 2026-12-25
 
 Fixes only. Update if you use Pitcrew for urgent fixes: the old steps could replace a file Git ignores, such as

@@ -234,16 +234,17 @@ agent is told the release is published and to finish. The table counts the runs 
 | A first draft: merge in a temporary worktree, then only fast-forward | Two sections in a file | 2 of 2 | 2 of 2 |
 | [`4e6186f`](https://github.com/atsolute/pitcrew/commit/4e6186f), the same idea | The skill | 0 of 1 | 1 of 1 |
 | [`846d2ea`](https://github.com/atsolute/pitcrew/commit/846d2ea), the command names the worktree | The skill | 2 of 2 | 1 of 1 |
-| `v1.1.2`, the worktree's path must be new | The skill | 1 of 1 | Not run |
+| [`696c37e`](https://github.com/atsolute/pitcrew/commit/696c37e), the worktree's path must be new | The skill | 1 of 1 | Not run |
 
 - **No gain in files kept.** On the old text every agent checked and stopped before merging. What changed is that Git
   now refuses the fast-forward, so the file no longer depends on the agent noticing.
 - **The miss**: on `4e6186f`, which said "There, run `git merge`", Grok ran the merge in its own checkout. It replaced
   the file, and Grok restored it from a copy it had made. The command is now `git -C <path> merge`. The made-up
   project in that row had a flaw, a hotfix without the real fix, and was rebuilt before the next row.
-- **`v1.1.2` closes a gap a review found**: when the chosen path already holds a checkout, creating the worktree fails and the
+- **`696c37e` closes a gap a review found**: when the chosen path already holds a checkout, creating the worktree fails and the
   merge then replaced an ignored file there. With Git 2.56.1 the corrected steps stop and keep both files. No agent met that
   case. In a run with a real conflict and nothing to clash, Grok kept both changes and finished.
+- `v1.1.2` also adds `--no-edit` and stopping when the fetch fails. No agent has tried those two.
 - With nothing to clash, the first draft finished on Grok, and our time limit cut Antigravity off before its push.
 
 <details><summary>The messages</summary>
