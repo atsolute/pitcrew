@@ -26,9 +26,9 @@ Written 2026-12-25.
    [SECURITY.md](SECURITY.md) explains what they describe. W013's point that the urgent fix steps can
    replace `.env` is mistaken: that fast-forward carries `--no-overwrite-ignore`, and Git 2.56.1
    refused it and kept the file. The request for a
-   [new audit](https://github.com/vercel-labs/skills/issues/3291) is answered by these results.
-   The listing as the GitHub homepage link and a README badge need the maintainer's yes; the badge
-   shows the install count, 3 at that check.
+   [new audit](https://github.com/vercel-labs/skills/issues/3291) is closed.
+   The maintainer put off the listing as the GitHub homepage link and the README badge until there
+   are more users; the badge shows the install count, 3 at that check.
 4. Proposal #3 (keep the method light) has a [measuring plan](https://github.com/atsolute/pitcrew/issues/3#issuecomment-7943163465).
    The review below decides its sorting of rules and its size limits.
    Its test runs wait for the same conditions as the routing trial.
