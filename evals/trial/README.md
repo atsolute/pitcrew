@@ -114,7 +114,8 @@ Checked with a harmless Node command in place of an agent, no sign-in and a test
   `wsb share` is a host mount, so it is not used. Pack with Windows' `tar.exe`, which keeps
   hidden files and empty folders. The guest needs its own copy of Node and Git.
 - The runner's checks passed there for a new standard user, who saw no host files and found no
-  agent CLI. A second new guest held nothing from the first.
+  agent CLI. In a second new guest, the first one's
+  work folder and user were gone.
 - A guest starts with open internet and can reach the local router. An outbound block rule
   in the guest firewall stopped every connection tried, the listener still answered, and the
   standard user could not remove the rule.

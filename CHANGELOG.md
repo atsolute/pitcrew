@@ -15,6 +15,7 @@ and use [Semantic Versioning](https://semver.org/).
 - The testing guide says how to keep your own instructions out of a Grok test.
 - The routing trial gives the agents the same limits wherever a CLI has the switch. Its scoring packets hide more of
   which agent wrote a run, settings paths included.
+- The routing trial's guide pins the release under test and records what a Windows Sandbox guest did and did not show.
 - The Orca page is checked through 1.4.323. The start receipt now names a new worktree's base ref, so that known problem
   is gone.
 
