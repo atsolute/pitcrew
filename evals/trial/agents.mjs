@@ -13,6 +13,8 @@ export function pathsFor(agent) {
   }
 }
 
+// Equal limits where a CLI has the switch: no saved memory, subagents or web search.
+// Antigravity's help shows no switch for any of the three.
 export function commandFor(agent, request, model, effort) {
   if ([request, model, effort].some(value => typeof value !== "string" || !value.trim() || value.startsWith("-"))) {
     throw new Error("Expected a request, model and effort without leading flags");
@@ -22,7 +24,8 @@ export function commandFor(agent, request, model, effort) {
     case "codex":
       return { file: "codex", args: [
         "exec", "--json", "--ephemeral", "--sandbox", "workspace-write",
-        "--model", model, "-c", `model_reasoning_effort=${JSON.stringify(effort)}`, "--", request,
+        "--no-read-memories", "--no-subagents", "--disable", "multi_agent", "--web-search", "disabled",
+        "--model", model, "--effort", effort, "--", request,
       ] };
     case "grok":
       return { file: "grok", args: [
@@ -31,7 +34,7 @@ export function commandFor(agent, request, model, effort) {
       ] };
     case "antigravity":
       return { file: "agy", args: [
-        "--sandbox", "--output-format", "stream-json", "--model", model, "--effort", effort, "--print", request,
+        "--sandbox", "--no-server", "--output-format", "stream-json", "--model", model, "--effort", effort, "--print", request,
       ] };
     default:
       throw new Error(`Unknown trial agent: ${agent}`);

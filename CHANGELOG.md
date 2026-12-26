@@ -13,6 +13,8 @@ and use [Semantic Versioning](https://semver.org/).
 
 - The evals pages are shorter: each test keeps its rule, result, main miss and how to repeat it. They link to the longer pages in `v1.1.2`.
 - The testing guide says how to keep your own instructions out of a Grok test.
+- The routing trial gives the agents the same limits wherever a CLI has the switch. Its scoring packets hide more of
+  which agent wrote a run, settings paths included.
 - The Orca page is checked through 1.4.323. The start receipt now names a new worktree's base ref, so that known problem
   is gone.
 

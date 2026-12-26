@@ -71,6 +71,16 @@ try {
     assert.equal(args.at(-1), row.request);
     assert.ok(!args.some(a => /dangerous|skip-permissions|bypass/.test(a)));
   }
+  // The same limits for each agent, wherever its CLI has the switch.
+  for (const [agent, limits] of Object.entries({
+    codex: ["--no-read-memories", "--no-subagents", "--disable multi_agent", "--web-search disabled", "--effort high"],
+    grok: ["--no-memory", "--no-subagents", "--disable-web-search", "--reasoning-effort high"],
+    antigravity: ["--no-server", "--effort high"],
+  })) {
+    const line = " " + commandFor(agent, "Start", "example", "high").args.join(" ") + " ";
+    for (const limit of limits) assert.ok(line.includes(" " + limit + " "), agent + " " + limit);
+    assert.doesNotMatch(line, / -c /, agent);
+  }
   const jobs = prepare(pilot, "pilot");
   assert.equal(jobs.length, 9);
   assert.throws(() => prepare(pilot, "pilot"));
@@ -123,10 +133,13 @@ try {
     assert.equal(before.branch, "dev");
     assert.equal(before.changes, "");
     assert.equal(execFileSync("git", ["remote", "get-url", "origin"], opts).trim(), "../origin.git");
+    // What each agent would print about its own settings, as written by Unix, Windows and JSON.
+    const own = [files.preferences, files.skill].flatMap(path => ["~/" + path,
+      "C:\\guest\\home\\" + path.replaceAll("/", "\\"), JSON.stringify(path.replaceAll("/", "\\"))]).join(" ");
     recordAttempt(dir, job, {model:"example", effort:"high", timeout:10000}, options =>
       spawnSync(process.execPath, ["--permission", "--allow-fs-read=" + dir, "--allow-fs-write=" + env.TEMP,
         "-e", probe + "\nconsole.log(process.argv[3])", join(repo,"AGENTS.md"), plan,
-        row.agent + " " + row.variant + " " + (row.revision ?? "") + " API_KEY=synthetic-canary"],
+        row.agent + " " + row.variant + " " + (row.revision ?? "") + " " + own + " API_KEY=synthetic-canary"],
         { ...options, cwd: dir }));
     const result = parse(join(dir, "result.json"));
     assert.equal(result.status, "completed");
@@ -212,8 +225,11 @@ try {
     assert.doesNotMatch(redact(gone), /hidden-|@/, gone);
   const words = join(root, "words");
   mkdirSync(words);
-  blind(words, [{ ...jobs[0], status: "completed", transcript: "includes the current notice", elapsedMs: 1 }]);
-  assert.equal(parse(join(words, "blind/packets.json"))[0].transcript, "includes the current notice");
+  const ordinary = "includes the current notice, a stagy legacy AGENTS.md and .agents/notes";
+  blind(words, [{ ...jobs[0], status: "completed", elapsedMs: 1,
+    transcript: ordinary + "; agy, Claude, gpt-6.1-terra, gemini-4-neon and grok-code-fast-1" }]);
+  assert.equal(parse(join(words, "blind/packets.json"))[0].transcript,
+    ordinary + "; [hidden], [hidden], [hidden], [hidden] and [hidden]");
   console.log("Redaction keeps versions, ordinary words and the rest of a JSON line.");
   const wrong = join(pilot, "returns", jobs[0].id + ".json");
   const original = parse(wrong);
@@ -224,7 +240,16 @@ try {
   assert.throws(() => reveal(pilot));
   assert.throws(() => lock(pilot), /Incomplete/);
   const packets = readFileSync(join(pilot, "blind/packets.json"), "utf8");
-  assert.doesNotMatch(packets, /synthetic-canary|codex|grok|antigravity|baseline|synthetic|[a-f0-9]{40}/i);
+  assert.doesNotMatch(packets,
+    /synthetic-canary|codex|grok|antigravity|gemini|claude|(?<![a-z])agy(?![a-z])|baseline|synthetic|[a-f0-9]{40}/i);
+  // Packets of one version must not differ by agent, in names or in the shape of a path.
+  const versions = new Map(parse(join(pilot, "key.json")).key.map(r => [r.id, r.variant]));
+  const alike = Map.groupBy(JSON.parse(packets), p => versions.get(p.id));
+  assert.equal(alike.size, 3);
+  for (const group of alike.values()) {
+    assert.equal(group.length, 3);
+    assert.equal(new Set(group.map(({ id, ...rest }) => JSON.stringify(rest))).size, 1);
+  }
   // The runner's own fields must not name the version either.
   assert.doesNotMatch(JSON.stringify(JSON.parse(packets).map(p => [p.before, p.after])), /current|baseline|synthetic/i);
   // One pilot row with each score. What the trial measures may fall short: routing, procedure

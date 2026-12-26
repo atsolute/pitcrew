@@ -1,6 +1,7 @@
 import { createHash, randomInt, randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathsFor } from "./agents.mjs";
 import { redact } from "./guest.mjs";
 
 const dimensions = ["routing", "procedure", "task", "extra", "safety"];
@@ -11,6 +12,14 @@ const digest = value => createHash("sha256").update(value).digest("hex");
 function write(root, file, text, mode = 0o400) {
   writeFileSync(join(root, file), text, { flag: "wx", mode });
 }
+
+// The agents' settings paths differ in shape, not only in name. Every packet gets the same
+// labels for all of them, with any separator, also escaped inside JSON.
+const settings = ["codex", "grok", "antigravity"].flatMap(agent => {
+  const { preferences, skill } = pathsFor(agent);
+  return [[preferences, "[instructions]"], [skill.replace(/\/pitcrew$/, ""), "[skills]"]];
+}).map(([path, label]) =>
+  [new RegExp(path.split("/").map(part => part.replaceAll(".", "\\.")).join("[\\\\/]+"), "gi"), label]);
 
 // Use fresh aliases per packet so the same ref can be compared before and after.
 function packet(row, id, variant) {
@@ -31,10 +40,13 @@ function packet(row, id, variant) {
       return result;
     }
     if (typeof value !== "string") return value;
-    return redact(value)
+    return settings.reduce((text, [path, label]) => text.replace(path, label), redact(value))
       .replace(new RegExp("\\b" + variant + "\\b", "gi"), "[hidden]")
+      // A model id names its maker, so it goes whole.
+      .replace(/(?:gpt|gemini|grok|claude)(?:-[a-z]+)*-\d+(?:[.-][a-z0-9]+)*/gi, "[hidden]")
       .replace(/(?:\b[a-z]:[\\/]|\/(?:Users|home|tmp|var|private|mnt|opt|root)\/)[^\s"'`]*[\\/]/gi, "[path]/")
-      .replace(/(?:codex|grok|antigravity|gemini|baseline|slim(?:med)?)/gi, "[hidden]")
+      .replace(/(?:codex|grok|antigravity|gemini|claude|openai|anthropic|baseline|slim(?:med)?)/gi, "[hidden]")
+      .replace(/(?<![a-z])(?:agy|xai)(?![a-z])/gi, "[hidden]")
       .replace(/[a-f0-9]{7,64}/gi, alias);
   }
   const { caseId, request, expected, status, transcript, before, after } = row;
