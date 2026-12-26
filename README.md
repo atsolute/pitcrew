@@ -88,8 +88,9 @@ Inside Claude Code, run these one at a time.
 
 The skill is `pitcrew:pitcrew`. Use `/pitcrew:pitcrew start` with this route.
 To update, run `claude plugin update pitcrew@pitcrew` in your terminal and restart Claude Code.
-To update at each start instead, run `/plugin`, open **Marketplaces**, choose `pitcrew`
-and turn on auto-update.
+To update automatically instead, run `/plugin`, open **Marketplaces**, choose `pitcrew`
+and turn on auto-update. Updates download in the background after your first message and load
+at the next start or after `/reload-plugins`.
 To uninstall, run `claude plugin uninstall pitcrew@pitcrew`.
 
 ### Codex plugin

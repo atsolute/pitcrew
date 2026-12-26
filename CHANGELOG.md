@@ -25,6 +25,8 @@ and use [Semantic Versioning](https://semver.org/).
   repository that took over its name, and copies they installed need installing once more.
 - After a release, bringing the merge back now reports a failed fetch. Git would otherwise answer "Already up to date".
 - The evals pages say which drafts of the urgent fix steps were tried, and that the last two additions were not.
+- The README and toolbox say when plugin auto-updates load, and the toolbox says that Claude Code's read limits do not
+  stop every read.
 
 ## [1.1.2] - 2026-12-25
 

@@ -17,7 +17,7 @@ follow the project's lock and restore command.
 | Installed with | Update Pitcrew with |
 |---|---|
 | `npx skills` | `npx skills@1.12.1 update pitcrew -g`, or `-p` for a project copy |
-| Claude Code plugin | `claude plugin update pitcrew@pitcrew`, then restart. Auto-update for the marketplace in `/plugin` does it at each start |
+| Claude Code plugin | `claude plugin update pitcrew@pitcrew`, then restart. Auto-update for the marketplace in `/plugin` downloads it after the first message, ready at the next start or after `/reload-plugins` |
 | Codex plugin | `codex plugin marketplace upgrade pitcrew`, then `codex plugin add pitcrew@pitcrew` |
 | `gh skill` | `gh skill update pitcrew` in a terminal, since it asks before updating. It covers user and project copies and replaces them, so local edits in them are lost. Use GitHub CLI 2.106 or newer: older ones can update from [another repository that took over the name](https://github.com/cli/cli/security/advisories/GHSA-q2rq-2r2v-2jm5). A copy without `github-repo-id` in its `SKILL.md` came from an older one: install it again with `--force` |
 
@@ -85,7 +85,7 @@ half-written lock can block the strict restore (from the CLI source, failure cas
 |---|---|---|
 | No co-author trailer or pull-request footer from Claude Code | `.claude/settings.json`: `"attribution": {"commit": "", "pr": "", "sessionUrl": false}` | Yes |
 | No co-author trailer from Codex | No setting since `commit_attribution` was dropped (Codex 0.172.0 ignores it): one line in `AGENTS.md` | Words only |
-| Keep Claude Code's reads inside the project | The Bash sandbox is off by default, unavailable on native Windows and leaves file tools outside it. Use `Read` denies for credentials and `permissions.blockReadsOutsideWorkingDirectories` for outside reads. | documented, not yet tried |
+| Keep Claude Code's reads inside the project | The Bash sandbox is off by default, unavailable on native Windows and leaves file tools outside it. Use `Read` denies for credentials and `permissions.blockReadsOutsideWorkingDirectories` for outside reads. Neither fully covers shell commands or MCP servers. | `Read` deny on Claude Code 2.1.358: a script still read the file |
 | Keep Codex's reads inside the workspace | `:workspace` restricts writes and disables network access by default but allows broad reads. Choose explicit read restrictions. `danger-full-access` removes the limits. | documented, not yet tried |
 | Keep Grok's reads inside the workspace | The sandbox starts off and the workspace profile allows broad reads. Use a strict profile and a deny list. Windows enforcement is unconfirmed. | documented, not yet tried |
 
