@@ -32,7 +32,8 @@ Written 2026-12-25.
 5. The [routing trial](evals/trial/README.md) is prepared as far as it can be **offline**, pinned
    to `v1.1.2`. Run `node evals/trial/verify.mjs` before using it. Changing `evals/routing.md`
    breaks an open trial's plan, so keep that file unchanged until the trial is finished.
-   Still needed before a live run:
+   The live trial waits for the [review](#reviews) on or after 15 January 2027: start none of
+   what follows before it. Still needed before a live run:
    - A disposable account for each of the three agents, and a sign-in that works inside the
      guest. The runner refuses a home changed by sign-in files, so that needs a design.
    - Network access limited to the inference services, enforced outside the agent's reach.
@@ -65,6 +66,7 @@ Written 2026-12-25.
   case, and every agent dealt with it unprompted.
   Decide whether every worker change needs a second reviewer ([`orca.md`](skills/pitcrew/references/orca.md)):
   Orca's own guide asks for checks to be rerun only for a gap or contradiction.
+  Decide whether and when to run the live routing trial.
   Add routing requests in everyday words, such as "pick up where we left off".
   Consider read-only checks with their expected answers in the handoff, so Start can spot what
   changed, as in [coding-agent-toolkit](https://github.com/stefan-jansen/coding-agent-toolkit).
