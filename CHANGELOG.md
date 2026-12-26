@@ -18,6 +18,8 @@ and use [Semantic Versioning](https://semver.org/).
 - The routing trial's guide pins the release under test and records what a Windows Sandbox guest did and did not show.
 - The Orca page is checked through 1.4.323. The start receipt now names a new worktree's base ref, so that known problem
   is gone.
+- The January review in the plan also covers what a compacted session keeps of the skill, how the size limits in
+  proposal #3 are counted and how superpowers cut a repeated review.
 
 ### Fixed
 

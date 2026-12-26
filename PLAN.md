@@ -65,7 +65,17 @@ Written 2026-12-25.
   branch holds its own copy, which merging the reverted release does not remove. A test showed the
   case, and every agent dealt with it unprompted.
   Decide whether every worker change needs a second reviewer ([`orca.md`](skills/pitcrew/references/orca.md)):
-  Orca's own guide asks for checks to be rerun only for a gap or contradiction.
+  Orca's own guide asks for checks to be rerun only for a gap or contradiction. Superpowers v7.1.0
+  [dropped a review that repeated another](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L65)
+  but still reviews each task and then the whole branch, and its task reviewer
+  [runs a test only for a specific doubt](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/task-reviewer-prompt.md?plain=1#L77).
+  Test whether an agent still follows the working rules and Orca guidance after Claude Code
+  compacts a long session. [Its docs](https://code.claude.com/docs/en/context-window) say a skill's
+  text is restored, while other files read come back as paths at most. In headless tries on 2.1.358
+  the working rules came back as a path only, and in a resumed session `SKILL.md` was not restored
+  either. No missed rule has been seen, so add one only if the test shows the need.
+  For the size limits in #3, total the files each common job makes an agent read, so text moved
+  from one of them to another does not count as a cut.
   Decide whether and when to run the live routing trial.
   Add routing requests in everyday words, such as "pick up where we left off".
   Consider read-only checks with their expected answers in the handoff, so Start can spot what
