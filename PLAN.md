@@ -4,9 +4,14 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 ## Next session
 
-Written 2026-12-25.
+Written 2026-12-26. Nothing was left uncommitted or unpushed.
 
-1. `v1.1.2` is published and `main` is back in `dev`. `v1.1.0` is a tag without a release, because its checks
+1. Start here: check new issues and Discussions. Reproduce reported problems and sort
+   [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
+   changes to the maintainer. Keep releases to fixes during the quiet period,
+   and add no new rules before its review. On 2026-12-26 there was nothing new: no pull
+   requests or Discussions, and the open issues were the proposals listed under [Reviews](#reviews).
+2. `v1.1.2` is published and `main` is back in `dev`. `v1.1.0` is a tag without a release, because its checks
    failed in a tag checkout. Leave it.
    Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix steps, the release workflow or the
    GitHub rules change. After a real urgent fix, note what went wrong.
@@ -17,16 +22,11 @@ Written 2026-12-25.
    The documentation changes under [Unreleased](CHANGELOG.md) go out with the next release, unless the maintainer
    asks for one sooner. Its new "failed fetch" words in the release routine were checked with Git commands,
    not tried with an agent.
-2. Check new issues and Discussions. Reproduce reported problems and sort
-   [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
-   changes to the maintainer. Keep releases to fixes during the quiet period,
-   and add no new rules before its review.
 3. The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) ran again on 2026-12-26 and cover
    `v1.1.2`: Gen Agent Trust Hub and Socket pass, Snyk warns (W011 to W013, medium).
    [SECURITY.md](SECURITY.md) explains what they describe. W013's point that the urgent fix steps can
    replace `.env` is mistaken: that fast-forward carries `--no-overwrite-ignore`, and Git 2.56.1
-   refused it and kept the file. The request for a
-   [new audit](https://github.com/vercel-labs/skills/issues/3291) is closed.
+   refused it and kept the file.
    The maintainer put off the listing as the GitHub homepage link and the README badge until there
    are more users; the badge shows the install count, 3 at that check.
 4. Proposal #3 (keep the method light) has a [measuring plan](https://github.com/atsolute/pitcrew/issues/3#issuecomment-7943163465).
