@@ -10,7 +10,7 @@ used.
 matches the installed version. This file adds the method's own rules, what that guide leaves
 out and [known Orca problems](#known-orca-problems).
 
-**Checked through Orca 1.4.322** (guide, help, release notes, cited issues and the installed
+**Checked through Orca 1.4.323** (guide, help, release notes, cited issues and the installed
 build). If `orca --version` differs, details here may not fit. Where the two differ on how a
 command behaves, the installed guide and help win. Our rules on worker agents, owner decisions,
 checking claims and cleanup hold on every version.
@@ -365,10 +365,10 @@ and the fix is checked, remove its row and any step above that repeats the worka
 | Antigravity, or Codex in a terminal, is reported as stopped while its own script runs | Have it wait for the script before ending its turn | stablyai/orca#52826 |
 | A worker waiting on its own question can be reported as stopped, and `reply` may not wake it | Look for its open question first. Answer with `reply`, then `send` if it stays idle | stablyai/orca#77325 |
 | `--effort xhigh` is refused for Antigravity | Use `high` or lower, and no model id ending in a different level | stablyai/orca#45701 |
-| Codex 0.180.0 calls `-c` deprecated, but automations accept no other effort form for it | Keep `-c model_reasoning_effort=<level>` in `--extra-agent-args` | Orca 1.4.322 build |
+| Codex 0.180.0 calls `-c` deprecated, but automations accept no other effort form for it | Keep `-c model_reasoning_effort=<level>` in `--extra-agent-args` | Orca 1.4.323 build |
 | Codex's automatic review can refuse to start a server | The coordinator starts it | Seen on 1.4.316 |
 | A message to a busy worker can become a second dispatch and report | Put the work in the first task where you can; for a worker on this machine `--delivery immediate` refuses instead. Release both | stablyai/orca#54979, reported on 1.4.286 |
-| The start receipt does not name the base, and only a remote named `origin` is probed for one | Always pass `--base-branch` and confirm with `git log -1` | stablyai/orca#21316, stablyai/orca#65789 |
+| Only a remote named `origin` is probed for a default base | Always pass `--base-branch` and confirm with `git log -1` | stablyai/orca#65789 |
 | A usage limit can look like a stall, with no reset time | Read the escalation and the worker's output | Seen on 1.4.316 |
 | After a long gap only the latest missed automation run may be recorded | Report the times with no row | stablyai/orca#47794 |
 | Missed automations can all start together on waking, even if staggered | Keep jobs that load the machine few or light | stablyai/orca#27545 |
