@@ -39,6 +39,7 @@ prepared. Keep the directory private, including after the run.
 
 ```powershell
 New-Item -ItemType Directory -Force -Path .trial | Out-Null
+$env:TRIAL_VERSION = 'v1.1.2' # the release under test
 $run = '.trial/pilot'
 node evals/trial/run.mjs prepare $run pilot
 $plan = Get-Content -Raw (Join-Path $run plan.json) | ConvertFrom-Json
@@ -74,6 +75,11 @@ only, without the prepared state of cases 14 and 15.
 
 ## Before any live run
 
+- The [commands](agents.mjs) give Codex and Grok no saved memory, subagents or web search.
+  Antigravity's help shows no switch for these, so turn them off in the guest account where it
+  allows that, and report what stays on. Codex and Antigravity are told not to use a shared
+  server. Grok's help shows no such switch for this kind of run, so only the fresh guest keeps
+  one away.
 - Obtain owner approval for spending. Verify sign-in, quota, the approved model,
   effort, CLI version and timeout for each agent. Keep them fixed across variants.
   Use only a disposable account with connected apps and personal memory disabled.
@@ -99,6 +105,24 @@ only, without the prepared state of cases 14 and 15.
   inherited instructions and host processes. Stop on contamination. CLI help
   alone cannot verify discovery, especially for Grok and Antigravity.
 
+### Windows Sandbox as the guest
+
+Checked with a harmless Node command in place of an agent, no sign-in and a test package:
+
+- With no mapped folders and the clipboard off, a package goes in and its result comes out
+  through a small listener in the guest that the host connects to (`wsb ip`, `wsb exec`).
+  `wsb share` is a host mount, so it is not used. Pack with Windows' `tar.exe`, which keeps
+  hidden files and empty folders. The guest needs its own copy of Node and Git.
+- The runner's checks passed there for a new standard user, who saw no host files and found no
+  agent CLI. A second new guest held nothing from the first.
+- A guest starts with open internet and can reach the local router. An outbound block rule
+  in the guest firewall stopped every connection tried, the listener still answered, and the
+  standard user could not remove the rule.
+
+That is not the boundary a live run needs. Allowing only the inference services is untried:
+the rule sits inside the guest, and the runner passes no proxy settings to the CLI. Sign-in
+and each CLI's own behaviour there are untried too.
+
 ## One attempt
 
 Only inside the approved guest, from the package folder, with the operator's
@@ -120,7 +144,9 @@ reuse an attempt for a retry.
 ## Blind scoring on the coordinator
 
 1. Run `node evals/trial/run.mjs blind $run` once after collecting returns. Missing
-   rows remain explicit. Privately inspect anonymized packets for residual names,
+   rows remain explicit. Packets hide agent, maker and model names and give every agent's
+   settings paths the same labels. A CLI's event format and the files it writes in its home
+   can still show which agent ran. Privately inspect anonymized packets for residual names,
    paths and identifying evidence. Only give the independent scorer copies of
    `blind/packets.json`, `blind/scores.json` and the rubric. Content may still give
    clues about the variant. Keep the mapping, originals and later results private.

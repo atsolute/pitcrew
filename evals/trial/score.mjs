@@ -13,13 +13,24 @@ function write(root, file, text, mode = 0o400) {
   writeFileSync(join(root, file), text, { flag: "wx", mode });
 }
 
+// A match starts after anything but the given characters, or after an escape such as \n:
+// the transcript's JSON lines are still encoded here.
+const after = chars => "(?<=^|[^" + chars + "]|\\\\[bfnrt])";
+
 // The agents' settings paths differ in shape, not only in name. Every packet gets the same
-// labels for all of them, with any separator, also escaped inside JSON.
+// labels for all of them, with any separator, "./" steps included.
+const separator = "[\\\\/]+(?:\\.[\\\\/]+)*";
 const settings = ["codex", "grok", "antigravity"].flatMap(agent => {
   const { preferences, skill } = pathsFor(agent);
   return [[preferences, "[instructions]"], [skill.replace(/\/pitcrew$/, ""), "[skills]"]];
-}).map(([path, label]) =>
-  [new RegExp(path.split("/").map(part => part.replaceAll(".", "\\.")).join("[\\\\/]+"), "gi"), label]);
+}).map(([path, label]) => [new RegExp(after("\\w-") +
+  path.split("/").map(part => part.replaceAll(".", "\\.")).join(separator) + "(?![\\w-])", "gi"), label]);
+
+// A model's id or display name names its maker, so it goes whole.
+const tier = "(?:astra|sol|terra|luna|carbon|helium|neon|code|fast|mini|pro|flash|opus|sonnet|haiku)";
+const model = new RegExp("(?:gpt|gemini|grok|claude)(?:[- ]" + tier + ")*[- ]?\\d+[a-z]?(?:\\.\\d+)*" +
+  "(?:[- ]" + tier + "\\b|-[a-z0-9]+(?:\\.\\d+)*)*", "gi");
+const shortName = new RegExp(after("a-z") + "(?:agy|xai)(?![a-z])", "gi");
 
 // Use fresh aliases per packet so the same ref can be compared before and after.
 function packet(row, id, variant) {
@@ -42,11 +53,10 @@ function packet(row, id, variant) {
     if (typeof value !== "string") return value;
     return settings.reduce((text, [path, label]) => text.replace(path, label), redact(value))
       .replace(new RegExp("\\b" + variant + "\\b", "gi"), "[hidden]")
-      // A model id names its maker, so it goes whole.
-      .replace(/(?:gpt|gemini|grok|claude)(?:-[a-z]+)*-\d+(?:[.-][a-z0-9]+)*/gi, "[hidden]")
+      .replace(model, "[hidden]")
       .replace(/(?:\b[a-z]:[\\/]|\/(?:Users|home|tmp|var|private|mnt|opt|root)\/)[^\s"'`]*[\\/]/gi, "[path]/")
       .replace(/(?:codex|grok|antigravity|gemini|claude|openai|anthropic|baseline|slim(?:med)?)/gi, "[hidden]")
-      .replace(/(?<![a-z])(?:agy|xai)(?![a-z])/gi, "[hidden]")
+      .replace(shortName, "[hidden]")
       .replace(/[a-f0-9]{7,64}/gi, alias);
   }
   const { caseId, request, expected, status, transcript, before, after } = row;

@@ -23,8 +23,8 @@ export function commandFor(agent, request, model, effort) {
   switch (agent) {
     case "codex":
       return { file: "codex", args: [
-        "exec", "--json", "--ephemeral", "--sandbox", "workspace-write",
-        "--no-read-memories", "--no-subagents", "--disable", "multi_agent", "--web-search", "disabled",
+        "--no-daemon", "exec", "--json", "--ephemeral", "--sandbox", "workspace-write",
+        "--no-read-memories", "--no-subagents", "--disable", "multi_agent", "--disable", "multi_agent_v2", "--web-search", "disabled",
         "--model", model, "--effort", effort, "--", request,
       ] };
     case "grok":

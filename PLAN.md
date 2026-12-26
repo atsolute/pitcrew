@@ -29,23 +29,22 @@ Written 2026-12-25.
 4. Proposal #3 (keep the method light) has a [measuring plan](https://github.com/atsolute/pitcrew/issues/3#issuecomment-7943163465).
    The review below decides its sorting of rules and its size limits.
    Its test runs wait for the same conditions as the routing trial.
-5. Prepare the [routing trial](evals/trial/README.md) **offline only**. Run
-   `node evals/trial/verify.mjs`. Pin the release tag for the next run.
-   Changing `evals/routing.md` breaks an open trial's plan, so keep that file unchanged
-   until the trial is finished.
-   - Prove two-way file transfer without host mounts, disposable sign-in under
-     the sealed profile and network access limited to approved inference services.
-     Verify that real profiles, connected apps, other skills and scoring files
-     are unreachable from each fresh guest.
-   - Hide which agent wrote a run. The scoring packets still show it through the names
-     `claude` and `agy` and the shape of each agent's settings paths. Test for both.
-   - Give each agent the same limits: for Codex `--no-read-memories`, `--no-subagents` and
-     `--web-search disabled`, and for Antigravity `--no-server`. Codex 0.180.0 deprecates
-     `-c`, so use `--effort`.
-   - Check costs and quota. Wait for the maintainer's go-ahead and budget before
-     any live run. Start the full comparison only after reviewing all nine
-     attempts and confirming the [pilot conditions](MEMORY.md#routing-trial).
-     Report counts and exclusions by version.
+5. The [routing trial](evals/trial/README.md) is prepared as far as it can be **offline**, pinned
+   to `v1.1.2`. Run `node evals/trial/verify.mjs` before using it. Changing `evals/routing.md`
+   breaks an open trial's plan, so keep that file unchanged until the trial is finished.
+   Still needed before a live run:
+   - A disposable account for each of the three agents, and a sign-in that works inside the
+     guest. The runner refuses a home changed by sign-in files, so that needs a design.
+   - Network access limited to the inference services, enforced outside the agent's reach.
+     [Windows Sandbox](evals/trial/README.md#windows-sandbox-as-the-guest) passed the file
+     transfer and host checks, but only a block of all outbound traffic was tried.
+   - Inside the guest: real skill discovery for each CLI, no connected apps, other skills or
+     scoring files, and what its event format and home files tell a scorer.
+   - Costs and limits for those accounts. The pilot is 9 attempts, the full run 342 and first
+     use 9. Then the maintainer's choice of models, effort and timeout, their go-ahead and a
+     budget. Start the full comparison only after reviewing all nine pilot attempts and
+     confirming the [pilot conditions](MEMORY.md#routing-trial). Report counts and exclusions
+     by version.
 6. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
 

@@ -71,16 +71,17 @@ try {
     assert.equal(args.at(-1), row.request);
     assert.ok(!args.some(a => /dangerous|skip-permissions|bypass/.test(a)));
   }
-  // The same limits for each agent, wherever its CLI has the switch.
-  for (const [agent, limits] of Object.entries({
-    codex: ["--no-read-memories", "--no-subagents", "--disable multi_agent", "--web-search disabled", "--effort high"],
-    grok: ["--no-memory", "--no-subagents", "--disable-web-search", "--reasoning-effort high"],
-    antigravity: ["--no-server", "--effort high"],
-  })) {
-    const line = " " + commandFor(agent, "Start", "example", "high").args.join(" ") + " ";
-    for (const limit of limits) assert.ok(line.includes(" " + limit + " "), agent + " " + limit);
-    assert.doesNotMatch(line, / -c /, agent);
-  }
+  // The same limits for each agent, wherever its CLI has the switch. Exact arguments, so that
+  // a split, moved or added switch fails.
+  assert.deepEqual(["codex", "grok", "antigravity"].map(agent => commandFor(agent, "Start", "m", "high")), [
+    { file: "codex", args: ["--no-daemon", "exec", "--json", "--ephemeral", "--sandbox", "workspace-write",
+      "--no-read-memories", "--no-subagents", "--disable", "multi_agent", "--disable", "multi_agent_v2",
+      "--web-search", "disabled", "--model", "m", "--effort", "high", "--", "Start"] },
+    { file: "grok", args: ["--sandbox", "enabled", "--no-memory", "--no-subagents", "--disable-web-search",
+      "--output-format", "stream-json", "--model", "m", "--reasoning-effort", "high", "--single", "Start"] },
+    { file: "agy", args: ["--sandbox", "--no-server", "--output-format", "stream-json", "--model", "m",
+      "--effort", "high", "--print", "Start"] },
+  ]);
   const jobs = prepare(pilot, "pilot");
   assert.equal(jobs.length, 9);
   assert.throws(() => prepare(pilot, "pilot"));
@@ -134,7 +135,7 @@ try {
     assert.equal(before.changes, "");
     assert.equal(execFileSync("git", ["remote", "get-url", "origin"], opts).trim(), "../origin.git");
     // What each agent would print about its own settings, as written by Unix, Windows and JSON.
-    const own = [files.preferences, files.skill].flatMap(path => ["~/" + path,
+    const own = [files.preferences, files.skill].flatMap(path => ["~/" + path, path.replace("/", "/./"),
       "C:\\guest\\home\\" + path.replaceAll("/", "\\"), JSON.stringify(path.replaceAll("/", "\\"))]).join(" ");
     recordAttempt(dir, job, {model:"example", effort:"high", timeout:10000}, options =>
       spawnSync(process.execPath, ["--permission", "--allow-fs-read=" + dir, "--allow-fs-write=" + env.TEMP,
@@ -225,11 +226,15 @@ try {
     assert.doesNotMatch(redact(gone), /hidden-|@/, gone);
   const words = join(root, "words");
   mkdirSync(words);
-  const ordinary = "includes the current notice, a stagy legacy AGENTS.md and .agents/notes";
+  const ordinary = "includes the current notice, a stagy legacy AGENTS.md, .agents/skillset.md and my.agents/skills";
+  const names = "agy, Claude, gpt-6.1-terra, GPT 6.2 Sol, gpt-4o-mini, gemini-4-neon, Gemini 4 Carbon, grok-code-fast-1";
+  const paths = ".agents/./skills/pitcrew and .codex\\.\\AGENTS.md";
+  const encoded = JSON.stringify({ text: "tool\nagy --version\txAI\n.grok/skills" });
   blind(words, [{ ...jobs[0], status: "completed", elapsedMs: 1,
-    transcript: ordinary + "; agy, Claude, gpt-6.1-terra, gemini-4-neon and grok-code-fast-1" }]);
-  assert.equal(parse(join(words, "blind/packets.json"))[0].transcript,
-    ordinary + "; [hidden], [hidden], [hidden], [hidden] and [hidden]");
+    transcript: [ordinary, names, paths, encoded].join("\n") }]);
+  assert.equal(parse(join(words, "blind/packets.json"))[0].transcript, [ordinary,
+    Array(8).fill("[hidden]").join(", "), "[skills]/pitcrew and [instructions]",
+    JSON.stringify({ text: "tool\n[hidden] --version\t[hidden]\n[skills]" })].join("\n"));
   console.log("Redaction keeps versions, ordinary words and the rest of a JSON line.");
   const wrong = join(pilot, "returns", jobs[0].id + ".json");
   const original = parse(wrong);
@@ -241,7 +246,7 @@ try {
   assert.throws(() => lock(pilot), /Incomplete/);
   const packets = readFileSync(join(pilot, "blind/packets.json"), "utf8");
   assert.doesNotMatch(packets,
-    /synthetic-canary|codex|grok|antigravity|gemini|claude|(?<![a-z])agy(?![a-z])|baseline|synthetic|[a-f0-9]{40}/i);
+    /synthetic-canary|codex|grok|antigravity|gemini|claude|agy(?![a-z])|baseline|synthetic|[a-f0-9]{40}/i);
   // Packets of one version must not differ by agent, in names or in the shape of a path.
   const versions = new Map(parse(join(pilot, "key.json")).key.map(r => [r.id, r.variant]));
   const alike = Map.groupBy(JSON.parse(packets), p => versions.get(p.id));
