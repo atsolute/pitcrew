@@ -21,11 +21,14 @@ Written 2026-12-25.
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
    and add no new rules before its review.
-3. `v1.0.1` and later carry the fixes for the [skills.sh audit](https://skills.sh/atsolute/pitcrew/pitcrew)
-   findings on `v1.0.0`, and [SECURITY.md](SECURITY.md) explains the rest. We asked
-   skills.sh for a [new audit](https://github.com/vercel-labs/skills/issues/3291). Check
-   whether the audits now cover the latest release and read them again.
-   Then propose the listing as the GitHub homepage link and add the README badge with approval.
+3. The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) ran again on 2026-12-26 and cover
+   `v1.1.2`: Gen Agent Trust Hub and Socket pass, Snyk warns (W011 to W013, medium).
+   [SECURITY.md](SECURITY.md) explains what they describe. W013's point that the urgent fix steps can
+   replace `.env` is mistaken: that fast-forward carries `--no-overwrite-ignore`, and Git 2.56.1
+   refused it and kept the file. The request for a
+   [new audit](https://github.com/vercel-labs/skills/issues/3291) is answered by these results.
+   The listing as the GitHub homepage link and a README badge need the maintainer's yes; the badge
+   shows the install count, 3 at that check.
 4. Proposal #3 (keep the method light) has a [measuring plan](https://github.com/atsolute/pitcrew/issues/3#issuecomment-7943163465).
    The review below decides its sorting of rules and its size limits.
    Its test runs wait for the same conditions as the routing trial.

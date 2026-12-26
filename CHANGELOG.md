@@ -20,6 +20,7 @@ and use [Semantic Versioning](https://semver.org/).
   is gone.
 - The January review in the plan also covers what a compacted session keeps of the skill, how the size limits in
   proposal #3 are counted and how superpowers cut a repeated review.
+- The plan records the newer skills.sh audit results.
 
 ### Fixed
 
