@@ -85,7 +85,7 @@ half-written lock can block the strict restore (from the CLI source, failure cas
 |---|---|---|
 | No co-author trailer or pull-request footer from Claude Code | `.claude/settings.json`: `"attribution": {"commit": "", "pr": "", "sessionUrl": false}` | Yes |
 | No co-author trailer from Codex | No setting since `commit_attribution` was dropped (Codex 0.172.0 ignores it): one line in `AGENTS.md` | Words only |
-| Keep Claude Code's reads inside the project | The Bash sandbox is off by default, unavailable on native Windows and leaves file tools outside it. Use `Read` denies for credentials and `permissions.blockReadsOutsideWorkingDirectories` for outside reads. Neither fully covers shell commands or MCP servers. | `Read` deny on Claude Code 2.1.358: a script still read the file |
+| Keep Claude Code's reads inside the project | The Bash sandbox is off by default, unavailable on native Windows and leaves file tools outside it. Use `Read` denies for credentials and `permissions.blockReadsOutsideWorkingDirectories` for outside reads. Neither fully covers shell commands or MCP servers. | `Read` deny on Claude Code 2.1.358: stopped the Read tool, but an approved script still read the file. The rest not yet tried |
 | Keep Codex's reads inside the workspace | `:workspace` restricts writes and disables network access by default but allows broad reads. Choose explicit read restrictions. `danger-full-access` removes the limits. | documented, not yet tried |
 | Keep Grok's reads inside the workspace | The sandbox starts off and the workspace profile allows broad reads. Use a strict profile and a deny list. Windows enforcement is unconfirmed. | documented, not yet tried |
 
