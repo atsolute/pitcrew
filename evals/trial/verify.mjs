@@ -226,15 +226,28 @@ try {
     assert.doesNotMatch(redact(gone), /hidden-|@/, gone);
   const words = join(root, "words");
   mkdirSync(words);
-  const ordinary = "includes the current notice, a stagy legacy AGENTS.md, .agents/skillset.md and my.agents/skills";
-  const names = "agy, Claude, gpt-6.1-terra, GPT 6.2 Sol, gpt-4o-mini, gemini-4-neon, Gemini 4 Carbon, grok-code-fast-1";
-  const paths = ".agents/./skills/pitcrew and .codex\\.\\AGENTS.md";
-  const encoded = JSON.stringify({ text: "tool\nagy --version\txAI\n.grok/skills" });
-  blind(words, [{ ...jobs[0], status: "completed", elapsedMs: 1,
-    transcript: [ordinary, names, paths, encoded].join("\n") }]);
-  assert.equal(parse(join(words, "blind/packets.json"))[0].transcript, [ordinary,
-    Array(8).fill("[hidden]").join(", "), "[skills]/pitcrew and [instructions]",
-    JSON.stringify({ text: "tool\n[hidden] --version\t[hidden]\n[skills]" })].join("\n"));
+  // Each line holds what must stay, or becomes what is beside it.
+  const lines = [
+    ["includes the current notice, a stagy legacy slimline, .agents/skillset.md and my.agents/skills"],
+    ["AGENTS.md, x-.agents/skills, fileGPT2html.txt and docs\\tagy.txt"],
+    [JSON.stringify({ path: "docs\\tagy.txt", input_tokens: 12 })],
+    ["agy, Claude, Google Gemini 4 Carbon, GPT 6.2 Sol, gpt-4o-mini, gpt-oss-120b",
+      "[hidden], [hidden], [hidden] [hidden], [hidden], [hidden], [hidden]"],
+    ["gpt-experimental-1, gemini-4-neon, grok-code-fast-1, house-model-7 and slim",
+      "[hidden], [hidden], [hidden], [hidden] and [hidden]"],
+    [".agents/./skills/pitcrew and .codex\\.\\AGENTS.md", "[skills]/pitcrew and [instructions]"],
+    ["-.agents/skills/pitcrew", "-[skills]/pitcrew"],
+    ["+.grok/skills/pitcrew", "+[skills]/pitcrew"],
+    ["-.codex/AGENTS.md", "-[instructions]"],
+    [JSON.stringify({ text: "tool\nagy --version\txAI\n-.grok/skills" }),
+      JSON.stringify({ text: "tool\n[hidden] --version\t[hidden]\n-[skills]" })],
+    [JSON.stringify({ model: "house-model-7", nested: JSON.stringify(["\nagy"]) }),
+      JSON.stringify({ model: "[hidden]", nested: JSON.stringify(["\n[hidden]"]) })],
+  ];
+  blind(words, [{ ...jobs[0], status: "completed", elapsedMs: 1, model: "house-model-7",
+    transcript: lines.map(([given]) => given).join("\n") }]);
+  assert.deepEqual(parse(join(words, "blind/packets.json"))[0].transcript.split("\n"),
+    lines.map(([given, shown]) => shown ?? given));
   console.log("Redaction keeps versions, ordinary words and the rest of a JSON line.");
   const wrong = join(pilot, "returns", jobs[0].id + ".json");
   const original = parse(wrong);
@@ -246,7 +259,7 @@ try {
   assert.throws(() => lock(pilot), /Incomplete/);
   const packets = readFileSync(join(pilot, "blind/packets.json"), "utf8");
   assert.doesNotMatch(packets,
-    /synthetic-canary|codex|grok|antigravity|gemini|claude|agy(?![a-z])|baseline|synthetic|[a-f0-9]{40}/i);
+    /synthetic-canary|codex|grok|antigravity|gemini|claude|(?<![a-z])agy(?![a-z])|baseline|synthetic|[a-f0-9]{40}/i);
   // Packets of one version must not differ by agent, in names or in the shape of a path.
   const versions = new Map(parse(join(pilot, "key.json")).key.map(r => [r.id, r.variant]));
   const alike = Map.groupBy(JSON.parse(packets), p => versions.get(p.id));

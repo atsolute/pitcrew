@@ -144,9 +144,10 @@ reuse an attempt for a retry.
 ## Blind scoring on the coordinator
 
 1. Run `node evals/trial/run.mjs blind $run` once after collecting returns. Missing
-   rows remain explicit. Packets hide agent, maker and model names and give every agent's
-   settings paths the same labels. A CLI's event format and the files it writes in its home
-   can still show which agent ran. Privately inspect anonymized packets for residual names,
+   rows remain explicit. Packets hide the agent, maker and model names the [code](score.mjs)
+   knows, each configured model among them, and give every agent's settings paths the same
+   labels. Other names, a CLI's event format and the files it writes in its home can still
+   show which agent ran. Privately inspect anonymized packets for residual names,
    paths and identifying evidence. Only give the independent scorer copies of
    `blind/packets.json`, `blind/scores.json` and the rubric. Content may still give
    clues about the variant. Keep the mapping, originals and later results private.
@@ -170,4 +171,6 @@ reuse an attempt for a retry.
    to check against. The plan has nine attempts per routing case, one for each
    combination of three agents and three versions. Pack each id as needed. Use a separate
    `node evals/trial/run.mjs prepare .trial/first first` for first use without
-   the marker (case 1). Keep repeats in separate run directories.
+   the marker (case 1). Keep repeats in separate run directories. In a new shell set
+   `TRIAL_VERSION` and any `TRIAL_VARIANT` again before either command: without the version,
+   `prepare` takes the working files. Check `version` in `plan.json`.
