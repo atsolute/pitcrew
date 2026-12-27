@@ -20,7 +20,7 @@ and use [Semantic Versioning](https://semver.org/).
   which agent wrote a run, settings paths included.
 - The routing trial's guide pins the release under test and records what a Windows Sandbox guest did and did not show.
 - The Orca page is checked through 1.4.324. The start receipt now names a new worktree's base ref, so that known problem
-  is gone.
+  is gone. From 1.4.324 an Antigravity worker on this machine takes every effort its model lists, `xhigh` included.
 - The January review in the plan also covers what a compacted session keeps of the skill, how the size limits in
   proposal #3 are counted and how superpowers cut a repeated review.
 - The plan records the newer skills.sh audit results.

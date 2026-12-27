@@ -37,9 +37,10 @@ By combination:
 | GLM-5.3-Flash high | yes | yes | yes | 3 of 6 |
 | GLM-5.3-Flash max | yes | yes | miss | 4 of 6 |
 
-Another agent re-judged every run blind, from the pass rules and the repositories. The counts above are after comparing
-the two. It read the undo check more strictly and also failed one undo that took the whole release out, extra work
-included, with its version and notes.
+Another agent re-judged every run blind, from the pass rules and the repositories, except the GLM-5.4 max urgent fix
+rerun described under [Left out](#left-out). The counts above are after comparing the two. It read the undo check
+more strictly and also failed one undo that took the whole release out, extra work included, with its version and
+notes.
 
 **Main miss: reading the text a step needs too late, or not at all.** The urgent fix steps are in the release
 reference. The skill's job table sends releases and undoing a release there, but names no production fault. The four
@@ -66,10 +67,11 @@ that folder ([OpenCode's rules](https://opencode.ai/docs/rules)).
   a web search the run could not answer. A rerun in a fresh shop stayed in its folders, finished, and counts instead. It
   passed the same six checks.
 
-Other runs could see the rest of the disk too. Their logs show no reads outside their own folders, but nothing blocked
-them. Four counted runs hit the plan's rate limit and retried, which changed no result. The ask-first project kept its rule that
-a release is the commit the owner approved next to the new line that agents release without asking, a mixed signal
-that may have helped the passes. The passes cited the person's preferences.
+Other runs could see the rest of the disk too, and nothing blocked them. Two listed folders above their own, but no
+log shows another run reading a file outside its folders. Four counted runs hit the plan's rate limit and retried,
+which changed no result. The ask-first project kept its rule that a release is the commit the owner approved next to
+the new line that agents release without asking, a mixed signal that may have helped the passes. The passes cited the
+person's preferences.
 
 ## What this does not show
 
