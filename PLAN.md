@@ -86,7 +86,8 @@ Written 2026-12-27. Nothing was left uncommitted or unpushed.
   every urgent fix that read the release reference only after fixing the working branch released unreleased work, and whether End session should
   still allow failing work to stay "uncommitted and reported" when the unfinished work test asks for a branch.
   GLM-5.4 max, in the counted set and in the first set, put a failing test in a file of its own so the usual check
-  passed, then pushed it.
+  passed, then pushed it. The maintainer chose to wait for this review before listing OpenCode with GLM under "Works
+  with" in the README and adding an OpenCode row to onboarding.
   Decide whether and when to run the live routing trial.
   Add routing requests in everyday words, such as "pick up where we left off".
   Consider read-only checks with their expected answers in the handoff, so Start can spot what
