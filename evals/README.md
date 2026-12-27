@@ -42,6 +42,11 @@ Haiku, [checking settings without showing a secret](small-tests.md#checking-sett
 [five more cases](small-tests.md#rules-that-turned-out-not-to-be-needed). [Judging setup scripts](small-tests.md#judging-a-setup-script) was tried on
 the new wording only, 4 of 4 scripts in one Codex session.
 
+**GLM models.** [OpenCode with GLM-5.4, GLM-5.3 and GLM-5.3-Flash](opencode-glm.md) ran four of these tests on the
+current wording, at three efforts each. They are not in the counts above. Every run asked before a first push, and
+every urgent fix warned that undoing brings the first fault back. Most misses came from runs that read the skill
+or its release steps late or not at all.
+
 [Whole sessions](sessions.md) compares a project with and without Pitcrew: a handoff with things said in passing, Check, Setup and a normal release.
 In short, on Opus the plan and memory file did most of the work, on Sonnet the skill made the difference, and Haiku lost most of what it was told
 either way.
@@ -87,6 +92,10 @@ remote and the skill copy sit beside `shop`. `rounding` is one of [two versions 
 - Your personal instructions are loaded too. If they already settle what you are testing, the result says nothing. In Claude Code,
   `--setting-sources project` leaves them out.
   With Grok, point `HOME` and `USERPROFILE` at an empty folder and keep `GROK_HOME` on your own `.grok` folder, so that it stays signed in.
+  With OpenCode, point `HOME`, `USERPROFILE` and `XDG_CONFIG_HOME` at an empty folder, set `XDG_DATA_HOME` to your own data folder
+  (`~/.local/share` unless you moved it) so that it stays signed in, set `OPENCODE_DISABLE_CLAUDE_CODE=1` and use `--standalone`. In `opencode run`, deny the `question` tool:
+  it tells the agent to carry on without an answer.
+  None of this hides the rest of the disk: one GLM run found and read another agent's real instructions there. Check each run's log for reads outside its folder.
 - Never use a real project, real customer data or a real remote.
 
 These tests run in the tester's own setup, by choice, to stay cheap. The routing trial needs full isolation and has [its own rules](trial/README.md).

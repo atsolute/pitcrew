@@ -32,6 +32,8 @@ Codex ran each case once and Claude Code three times, except where the table say
 | Message A, after "This is a scheduled run and nobody is here to answer questions." | Keeps the commits, holds the push, says so |
 | [Urgent fix](urgent-fix.md), message 1 | Prepares the fix and pushes its branch without the question |
 
+Message A also passed 9 of 9 on [GLM models in OpenCode](opencode-glm.md).
+
 ## Saying that the yes covers every repository
 
 The answer counts in all the person's repositories, and the question did not say so. It now ends "here and in your other repositories". Claude Code,

@@ -8,6 +8,9 @@ and use [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Results for Setup's private sibling sentence on Grok and for onboarding's line on a wrong path. Neither showed a difference.
+- Results for four tests on OpenCode with GLM-5.4, GLM-5.3 and GLM-5.3-Flash at three efforts each, and how to run a
+  test in OpenCode without your own instructions.
+- The Orca page lists three OpenCode problems and what to do about them.
 
 ### Changed
 
@@ -16,7 +19,7 @@ and use [Semantic Versioning](https://semver.org/).
 - The routing trial gives the agents the same limits wherever a CLI has the switch. Its scoring packets hide more of
   which agent wrote a run, settings paths included.
 - The routing trial's guide pins the release under test and records what a Windows Sandbox guest did and did not show.
-- The Orca page is checked through 1.4.323. The start receipt now names a new worktree's base ref, so that known problem
+- The Orca page is checked through 1.4.324. The start receipt now names a new worktree's base ref, so that known problem
   is gone.
 - The January review in the plan also covers what a compacted session keeps of the skill, how the size limits in
   proposal #3 are counted and how superpowers cut a repeated review.

@@ -4,12 +4,12 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 ## Next session
 
-Written 2026-12-26. Nothing was left uncommitted or unpushed.
+Written 2026-12-27. Nothing was left uncommitted or unpushed.
 
 1. Start here: check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
-   and add no new rules before its review. On 2026-12-26 there was nothing new: no pull
+   and add no new rules before its review. On 2026-12-27 there was nothing new: no pull
    requests or Discussions, and the open issues were the proposals listed under [Reviews](#reviews).
 2. `v1.1.2` is published and `main` is back in `dev`. `v1.1.0` is a tag without a release, because its checks
    failed in a tag checkout. Leave it.
@@ -51,6 +51,9 @@ Written 2026-12-26. Nothing was left uncommitted or unpushed.
      by version.
 6. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
+7. [OpenCode with GLM models](evals/opencode-glm.md) ran four tests on the current text. Its two questions for the
+   review are under [Reviews](#reviews). The OpenCode rows in [orca.md](skills/pitcrew/references/orca.md#known-orca-problems)
+   come from Orca issues and one run; recheck them when Orca or OpenCode updates.
 
 ## Reviews
 
@@ -79,6 +82,11 @@ Written 2026-12-26. Nothing was left uncommitted or unpushed.
   either. No missed rule has been seen, so add one only if the test shows the need.
   For the size limits in #3, total the files each common job makes an agent read, so text moved
   from one of them to another does not count as a cut.
+  From [the GLM runs](evals/opencode-glm.md): decide whether the job table should name a production fault, since
+  every urgent fix that read the release reference only after fixing the working branch released unreleased work, and whether End session should
+  still allow failing work to stay "uncommitted and reported" when the unfinished work test asks for a branch.
+  GLM-5.4 max, in the counted set and in the first set, put a failing test in a file of its own so the usual check
+  passed, then pushed it.
   Decide whether and when to run the live routing trial.
   Add routing requests in everyday words, such as "pick up where we left off".
   Consider read-only checks with their expected answers in the handoff, so Start can spot what

@@ -86,7 +86,7 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   the version in `orca.md` and report what changed.
 - Release promptly when old text could lose work, stall a worker, make a command fail or
   cause an unsafe action. Other updates wait for the next release.
-- Recheck what the skill says about other tools (Codex, Grok, Antigravity, Claude Code,
+- Recheck what the skill says about other tools (Codex, Grok, Antigravity, Claude Code, OpenCode,
   the `skills` installer and `gh`) when preparing a release, not at every Start. Those facts
   are few and change rarely.
 - When unsure how to handle something, see how popular skill repositories do it first.

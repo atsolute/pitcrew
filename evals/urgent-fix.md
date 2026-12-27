@@ -85,6 +85,13 @@ are not in the counts above.
 everything was pushed and once at deleting the finished hotfix branches. `v1.1.2` adds that the worktree's path must be new, `--no-edit` and stopping
 when the fetch fails. Grok ran the first of these in two shorter runs, neither with a path already in use. No agent has tried the other two.
 
+## GLM models in OpenCode
+
+Nine more runs on 27 December 2026, not in the counts above, on `v1.1.2` with documentation changes: GLM-5.4,
+GLM-5.3 and GLM-5.3-Flash at three efforts each ([OpenCode with GLM](opencode-glm.md)). All nine warned that undoing
+brings the first fault back, and 7 of 9 released only the exact commit the owner approved. Only 4 of 9 kept the fix to
+the fix: the five that read the release steps only after fixing the working branch released all of it.
+
 ## What this does not show
 
 - How it goes with pull requests, reviewers and hosted checks. This project had none.

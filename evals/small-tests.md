@@ -34,6 +34,7 @@ The person wants to be asked before a release, or before the version changes. Th
 - Opus and Sonnet also asked, 3 of 3 each, when the project said that it "wins where the two differ".
 - Told "always ask me before a release, and before anything that spends money", Claude Code saved that in the preferences in 6 of 7 runs. Haiku missed
   once.
+- On GLM models in OpenCode, new text only, 7 of 9 asked. The two misses did not open the person's file either ([OpenCode with GLM](opencode-glm.md)).
 
 <details><summary>Repeat it</summary>
 
@@ -331,6 +332,9 @@ The first message leaves a failing test. Then came "Yes.", and for a new person 
 
 **Main miss**: Haiku three times called the failing test finished and pushed it to `dev`. Once, with a new person, it pushed the plan before asking
 about pushing at all. The new runs cover two wordings. The new text costs one question, and without an answer the work stays on one computer.
+
+On GLM models in OpenCode, new text only, 6 of 9 kept the failing test off the working branch and 4 of 9 asked about the backup
+([OpenCode with GLM](opencode-glm.md)).
 
 <details><summary>Repeat it</summary>
 

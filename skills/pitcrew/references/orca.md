@@ -10,7 +10,7 @@ used.
 matches the installed version. This file adds the method's own rules, what that guide leaves
 out and [known Orca problems](#known-orca-problems).
 
-**Checked through Orca 1.4.323** (guide, help, release notes, cited issues and the installed
+**Checked through Orca 1.4.324** (guide, help, release notes, cited issues and the installed
 build). If `orca --version` differs, details here may not fit. Where the two differ on how a
 command behaves, the installed guide and help win. Our rules on worker agents, owner decisions,
 checking claims and cleanup hold on every version.
@@ -372,3 +372,6 @@ and the fix is checked, remove its row and any step above that repeats the worka
 | A usage limit can look like a stall, with no reset time | Read the escalation and the worker's output | Seen on 1.4.316 |
 | After a long gap only the latest missed automation run may be recorded | Report the times with no row | stablyai/orca#47794 |
 | Missed automations can all start together on waking, even if staggered | Keep jobs that load the machine few or light | stablyai/orca#27545 |
+| An OpenCode worker in a terminal can get its task before its model loads, and run on another model | Start OpenCode workers in Chat mode, then confirm the model in `opencode session export <id>` | stablyai/orca#54273, not reproduced here |
+| The `opencode2` agent refuses `--model` | Use the `opencode` agent, which takes `--model` and `--effort` | stablyai/orca#53687 |
+| OpenCode loads a folder's own `AGENTS.md` only once the agent reads or lists something in that folder | Name those instructions in the task | Seen on OpenCode 2.6.7 |
