@@ -151,7 +151,9 @@ Follow the person's preference, then the house default.
   older form).
 - **Codex** has no such setting any more: `commit_attribution` is gone from its settings
   schema, and Codex 0.172.0 warns that it ignores it. Remove it
-  where it is set.
+  where it is set. With a ChatGPT sign-in, Codex 0.180.0 follows the account's commit
+  attribution setting instead: when it is on, Codex is told to add its trailer and a pull
+  request line, and to ignore earlier instructions against them. With an API key it is off.
 - **Agents without such a setting** (Codex, Grok and Antigravity) still need the rule
   in words: keep one line in `AGENTS.md`'s commit rules.
 
@@ -276,7 +278,8 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
   there, since Antigravity at the root misses folder instructions. Sessions start at the root;
   two sessions at once each use their own worktree.
 - **Instruction limits.** The agents load these files differently:
-  - Codex joins every `AGENTS.md` from the repository root down to its working folder and
+  - Codex joins one instruction file per folder from the repository root down to its working
+    folder, an `AGENTS.override.md` (even an empty one) in place of that folder's `AGENTS.md`, and
     stops adding them at `project_doc_max_bytes`, 32 KiB by default. So the root file plus
     the longest folder file must fit, or the limit is raised in `.codex/config.toml`.
   - Antigravity loads rules from its workspace folder and its parents, never from

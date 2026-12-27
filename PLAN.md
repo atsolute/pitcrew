@@ -88,6 +88,13 @@ Written 2026-12-27. Nothing was left uncommitted or unpushed.
   GLM-5.4 max, in the counted set and in the first set, put a failing test in a file of its own so the usual check
   passed, then pushed it. The maintainer chose to wait for this review before listing OpenCode with GLM under "Works
   with" in the README and adding an OpenCode row to onboarding.
+  From the research of 2026-12-27 on vendor sources, skills and plugins, DSPy and Instructor (the last two skipped):
+  Codex 0.176.0 and newer hide skill descriptions by default (`omit_skill_descriptions`), so record that flag in the
+  trial design and test plain "Set up this repository" in a repository not yet set up; consider three runs per
+  routing case with a fresh held-out set for any description change; consider a short list of changelog feeds for
+  [Tool updates](MEMORY.md#tool-updates), after checking each address; decide on Grok in "Works with", noting that
+  it may load two copies when the Claude plugin and an `~/.agents` copy are both installed; consider an offline check
+  that the plugin manifests' paths resolve.
   Decide whether and when to run the live routing trial.
   Add routing requests in everyday words, such as "pick up where we left off".
   Consider read-only checks with their expected answers in the handoff, so Start can spot what

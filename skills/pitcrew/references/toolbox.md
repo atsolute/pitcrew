@@ -7,7 +7,8 @@ described in [`learning.md`](learning.md); remove what stops being used.
 
 Choose one route per agent for Pitcrew. Alongside the installer below, the choices are
 the Claude Code plugin, the Codex marketplace plugin and
-`gh skill install atsolute/pitcrew pitcrew --agent <agent> --scope user`. Without a terminal,
+`gh skill install atsolute/pitcrew pitcrew --agent <agent> --scope user` (for Antigravity,
+`antigravity2.0`: `antigravity` installs to the older IDE folder). Without a terminal,
 leaving out the skill's name only lists it, and leaving out the others installs a project
 copy for GitHub Copilot.
 [Start](start.md) never updates a skill. When a newer Pitcrew release is out, it tells the
@@ -84,10 +85,10 @@ half-written lock can block the strict restore (from the CLI source, failure cas
 | Setting | Where | Tried |
 |---|---|---|
 | No co-author trailer or pull-request footer from Claude Code | `.claude/settings.json`: `"attribution": {"commit": "", "pr": "", "sessionUrl": false}` | Yes |
-| No co-author trailer from Codex | No setting since `commit_attribution` was dropped (Codex 0.172.0 ignores it): one line in `AGENTS.md` | Words only |
+| No co-author trailer or pull-request line from Codex | No config key since `commit_attribution` was dropped (Codex 0.172.0 ignores it): one line in `AGENTS.md`. With a ChatGPT sign-in, Codex 0.180.0 follows the account's attribution setting, which overrides that line when on | Words only; account setting not tried |
 | Keep Claude Code's reads inside the project | The Bash sandbox is off by default, unavailable on native Windows and leaves file tools outside it. Use `Read` denies for credentials and `permissions.blockReadsOutsideWorkingDirectories` for outside reads. Neither fully covers shell commands or MCP servers. | `Read` deny on Claude Code 2.1.358: stopped the Read tool, but an approved script still read the file. The rest not yet tried |
 | Keep Codex's reads inside the workspace | `:workspace` restricts writes and disables network access by default but allows broad reads. Choose explicit read restrictions. `danger-full-access` removes the limits. | documented, not yet tried |
-| Keep Grok's reads inside the workspace | The sandbox starts off and the workspace profile allows broad reads. Use a strict profile and a deny list. Windows enforcement is unconfirmed. | documented, not yet tried |
+| Keep Grok's reads inside the workspace | The sandbox starts off and the workspace profile allows broad reads. Use a strict profile and a deny list. On Windows nothing enforces a profile, so shell commands can still read and write every file the account can; Grok's own file tools keep only their writes inside it (Grok 1.0.116's guide). | documented, not yet tried |
 
 **Grok hook warning with Orca** (Windows, Grok 1.0.112).
 If `grok inspect --json` reports unsupported `async` on `UserPromptSubmit` from

@@ -100,7 +100,8 @@ repository (ask first; these are their own settings files):
 
 - Claude Code: in the `settings.json` beside its instructions file,
   `"attribution": {"commit": "", "pr": "", "sessionUrl": false}`.
-- Codex: no setting (it ignores `commit_attribution`); put the rule in words in its
+- Codex: no config key (it ignores `commit_attribution`), though with a ChatGPT sign-in
+  Codex 0.180.0 follows the account's attribution setting; put the rule in words in its
   user-level instructions file (the table above).
 
 Merge into the existing file: never overwrite other settings, and never print a value that

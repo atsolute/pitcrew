@@ -33,6 +33,12 @@ and use [Semantic Versioning](https://semver.org/).
 - The evals pages say which drafts of the urgent fix steps were tried, and that the last two additions were not.
 - The README and toolbox say when plugin auto-updates load, and the toolbox says that Claude Code's read limits do not
   stop every read.
+- Setup, onboarding and the toolbox say that with a ChatGPT sign-in, Codex follows the account's attribution setting,
+  which can add a trailer and a pull request line despite the words in `AGENTS.md`.
+- Setup says Codex takes one instruction file per folder, where an `AGENTS.override.md` hides `AGENTS.md`.
+- The toolbox says no Grok sandbox profile isolates files on Windows.
+- The README and toolbox tell Antigravity users of `gh skill` to choose `antigravity2.0`, since `antigravity` installs
+  to the older IDE folder.
 
 ## [1.1.2] - 2026-12-25
 
