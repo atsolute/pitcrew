@@ -25,7 +25,7 @@ and use [Semantic Versioning](https://semver.org/).
   is gone. From 1.4.324 an Antigravity worker or `orca agent launch` on this machine can use `xhigh` where the
   model lists it, while Antigravity Chat uses a personal Google account.
 - The January review in the plan also covers what a compacted session keeps of the skill, how the size limits in
-  proposal #3 are counted and how superpowers cut a repeated review.
+  proposal #3 are counted, how superpowers cut a repeated review and issue #15, with a first test of its wording.
 - The plan records the newer skills.sh audit results.
 
 ### Fixed

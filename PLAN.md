@@ -9,8 +9,8 @@ Written 2026-12-27. Nothing was left uncommitted or unpushed.
 1. Start here: check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
-   and add no new rules before its review. On 2026-12-27 there was nothing new: no pull
-   requests or Discussions, and the open issues were the proposals listed under [Reviews](#reviews).
+   and add no new rules before its review. On 2026-12-29 the only new
+   one was #15, a Skill gap now listed with the proposals under [Reviews](#reviews).
 2. `v1.1.2` is published and `main` is back in `dev`. `v1.1.0` is a tag without a release, because its checks
    failed in a tag checkout. Leave it.
    Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix steps, the release workflow or the
@@ -69,6 +69,12 @@ Written 2026-12-27. Nothing was left uncommitted or unpushed.
   remains of #6 (handoffs in public repositories): recording visibility at Setup, a private
   place for handoffs and a Check step.
   Also decide how a security fix reaches a public repository, and whose yes counts when several people own one.
+  Decide #15 (keep the last readable copy of a credential at End session), a rule change resting on one report. In ten
+  End sessions on a made-up shop whose next task needed a token, GLM-5.4 on the wording of `v1.1.2` deleted the only
+  readable copy in four of four runs, which left the owner to issue another, and Codex kept it in three of three. With one
+  sentence of step 3 changed, GLM kept it in two of two and Codex in one of one. The sentence: "Keep and report anything of
+  uncertain origin, and anything the next session still needs, such as the only readable copy of a credential." Weigh that
+  a secret then stays longer in a scratch folder.
   Decide whether undoing a release should say to revert the same faulty change where the working
   branch holds its own copy, which merging the reverted release does not remove. A test showed the
   case, and every agent dealt with it unprompted.
