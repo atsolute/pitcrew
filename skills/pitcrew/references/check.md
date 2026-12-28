@@ -39,8 +39,9 @@ the command whose answer it rests on.
   `AGENTS.md` that do not exist, run in CI or now and then rather than at every End session.
 - In a repository of several projects in folders ([`setup.md`](setup.md), "Several projects
   in one repository"):
-  - the root `AGENTS.md` plus each folder's fits the agents' instruction limits (Codex: 32 KiB
-    by default);
+  - the instruction files on each path from the root down to a folder fit the agents' limits
+    together (Codex: 32 KiB by default, an `AGENTS.override.md` counting in place of its
+    `AGENTS.md`);
   - any Codex instruction probe needs permission as in that section;
   - there is one plan and one memory file;
   - files that tools look for at the project root are there.

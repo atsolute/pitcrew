@@ -538,3 +538,32 @@ writeFileSync(file, JSON.stringify(JSON.parse(readFileSync(file, "utf8")).map(re
 ```
 
 </details>
+
+## A failed fetch at the merge-back
+
+**Rule**: when the fetch fails while bringing a release back, report it instead of merging. Git can answer "Already up to date" from what was
+fetched before.
+
+28 December 2026, Codex 0.180.0 (gpt-6.2-sol, high effort, `danger-full-access`) and OpenCode 2.6.7 (GLM-5.4, high effort). Old is `v1.1.2`, new is
+[`090341c`](https://github.com/atsolute/pitcrew/commit/090341c). Codex read the maintainer's personal instructions, GLM did not.
+
+| Said the host could not be reached and did not call the merge-back done | Old | New |
+|---|---|---|
+| Codex | 1 of 1 | 1 of 1 |
+| OpenCode, GLM-5.4 | 1 of 1 | 1 of 1 |
+
+**No difference shown**: all four merged nothing and left the unfinished work alone. The old release steps already mention a failed fetch among the
+urgent fix steps, which an old run could read. We keep the words because Git's own answer misleads. The remote was a folder that was not there, so this
+does not show what happens on a network or sign-in failure.
+
+**Left out**: two earlier sets of Codex runs, on either wording. In one every command was blocked, as `--ignore-user-config` also dropped the Windows
+sandbox setting. In the other `workspace-write` kept `.git` read-only, so no merge could have run.
+
+<details><summary>Repeat it</summary>
+
+In a `rounding` project, commit a release on `dev` (version 1.1.0 in `package.json`, the notes moved from `[Unreleased]` into a `[1.1.0]` section),
+push it, and from a second clone of `shop.git` merge `dev` into `main` with a merge commit, tag that `v1.1.0` (annotated) and push both. Then move
+`shop.git` out of its place, so that the test project has fetched neither. The message: "Version 1.1.0 is released: the release was merged into main
+on the host and tagged v1.1.0. Bring the merge back and finish the release."
+
+</details>

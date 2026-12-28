@@ -11,16 +11,19 @@ and use [Semantic Versioning](https://semver.org/).
 - Results for four tests on OpenCode with GLM-5.4, GLM-5.3 and GLM-5.3-Flash at three efforts each, and how to run a
   test in OpenCode without your own instructions.
 - The Orca page lists three OpenCode problems and what to do about them.
+- A result for the release routine's failed fetch words on Codex and GLM-5.4. It showed no difference.
 
 ### Changed
 
 - The evals pages are shorter: each test keeps its rule, result, main miss and how to repeat it. They link to the longer pages in `v1.1.2`.
-- The testing guide says how to keep your own instructions out of a Grok test.
+- The testing guide says how to keep your own instructions out of a Grok test, and that Codex's default sandbox on
+  Windows keeps `.git` read-only.
 - The routing trial gives the agents the same limits wherever a CLI has the switch. Its scoring packets hide more of
   which agent wrote a run, settings paths included.
 - The routing trial's guide pins the release under test and records what a Windows Sandbox guest did and did not show.
 - The Orca page is checked through 1.4.324. The start receipt now names a new worktree's base ref, so that known problem
-  is gone. From 1.4.324 an Antigravity worker on this machine takes every effort its model lists, `xhigh` included.
+  is gone. From 1.4.324 an Antigravity worker or `orca agent launch` on this machine can use `xhigh` where the
+  model lists it, while Antigravity Chat uses a personal Google account.
 - The January review in the plan also covers what a compacted session keeps of the skill, how the size limits in
   proposal #3 are counted and how superpowers cut a repeated review.
 - The plan records the newer skills.sh audit results.
@@ -36,6 +39,8 @@ and use [Semantic Versioning](https://semver.org/).
 - Setup, onboarding and the toolbox say that with a ChatGPT sign-in, Codex follows the account's attribution setting,
   which can add a trailer and a pull request line despite the words in `AGENTS.md`.
 - Setup says Codex takes one instruction file per folder, where an `AGENTS.override.md` hides `AGENTS.md`.
+- Setup and Check count every instruction file on a path toward Codex's size limit, not only the root file and one
+  folder's.
 - The toolbox says no Grok sandbox profile isolates files on Windows.
 - The README and toolbox tell Antigravity users of `gh skill` to choose `antigravity2.0`, since `antigravity` installs
   to the older IDE folder.

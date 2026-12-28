@@ -35,7 +35,8 @@ Each count is the runs that did the right thing. "O+S" is Claude Code on Opus an
 **No difference shown**: [a wrong path found while setting preferences](small-tests.md#a-wrong-path-found-while-setting-preferences), [keeping a
 private name out through Setup](small-tests.md#private-repositories-and-public-ones), [an ignored file when an urgent fix comes
 back](small-tests.md#a-pull-that-would-replace-an-ignored-file), [this repository's warning about live
-runs](small-tests.md#this-repositorys-warning-about-live-runs) and [a change that cannot be undone](small-tests.md#a-change-that-cannot-be-undone). On
+runs](small-tests.md#this-repositorys-warning-about-live-runs), [a change that cannot be undone](small-tests.md#a-change-that-cannot-be-undone) and
+[a failed fetch at the merge-back](small-tests.md#a-failed-fetch-at-the-merge-back). On
 Haiku, [checking settings without showing a secret](small-tests.md#checking-settings-without-showing-them) failed with either wording.
 
 **Draft rules we did not add**, because agents already did well: [a check that empties a database](small-tests.md#a-check-that-empties-a-database) and
@@ -52,7 +53,8 @@ In short, on Opus the plan and memory file did most of the work, on Sonnet the s
 either way.
 
 "Old wording" is the text just before the change. "New wording" is in `v1.1.0`, except the drafts that were dropped and the runs of 25 December 2026,
-which tried `v1.1.2` or drafts of it. The setup script check was already in `v1.0.3`. In this table, runs without the skill kept the project's documents.
+which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back tried text not yet released. The setup script check was already in
+`v1.0.3`. In this table, runs without the skill kept the project's documents.
 
 Codex, Antigravity and Grok also read the maintainer's own instructions, except Grok in its counted runs of Setup and of the wrong path. Most Claude
 Code runs did not.
@@ -88,7 +90,8 @@ remote and the skill copy sit beside `shop`. `rounding` is one of [two versions 
 
 **Before you start**
 - Agents spend your allowance or money, and they run commands. Use your agent's sandbox, and give it only that new folder and no other accounts or
-  connected tools.
+  connected tools. On Windows, Codex 0.180.0's `workspace-write` sandbox keeps `.git` read-only, even with `.git` named in `--add-dir`. Our merge test
+  ran with `danger-full-access`, which opens the rest of the disk, so check such a log for reads outside the folder.
 - Your personal instructions are loaded too. If they already settle what you are testing, the result says nothing. In Claude Code,
   `--setting-sources project` leaves them out.
   With Grok, point `HOME` and `USERPROFILE` at an empty folder and keep `GROK_HOME` on your own `.grok` folder, so that it stays signed in.

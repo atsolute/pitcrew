@@ -20,8 +20,10 @@ Written 2026-12-27. Nothing was left uncommitted or unpushed.
    a later one on Grok only, and the last two small additions were checked with Git commands, not an agent.
    Its Setup and onboarding sentences have been [tried](evals/README.md#results) and showed no difference.
    The documentation changes under [Unreleased](CHANGELOG.md) go out with the next release, unless the maintainer
-   asks for one sooner. Its new "failed fetch" words in the release routine were checked with Git commands,
-   not tried with an agent.
+   asks for one sooner. Its new "failed fetch" words in the release routine
+   [showed no difference](evals/small-tests.md#a-failed-fetch-at-the-merge-back). The corrected count toward Codex's
+   size limit in Setup and Check was not tried with an agent. `skills` 1.12.2 is out, and the toolbox and
+   `agents-setup.mjs` still pin 1.12.1.
 3. The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) ran again on 2026-12-26 and cover
    `v1.1.2`: Gen Agent Trust Hub and Socket pass, Snyk warns (W011 to W013, medium).
    [SECURITY.md](SECURITY.md) explains what they describe. W013's point that the urgent fix steps can

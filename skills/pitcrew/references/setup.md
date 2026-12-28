@@ -280,8 +280,8 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
 - **Instruction limits.** The agents load these files differently:
   - Codex joins one instruction file per folder from the repository root down to its working
     folder, an `AGENTS.override.md` (even an empty one) in place of that folder's `AGENTS.md`, and
-    stops adding them at `project_doc_max_bytes`, 32 KiB by default. So the root file plus
-    the longest folder file must fit, or the limit is raised in `.codex/config.toml`.
+    stops adding them at `project_doc_max_bytes`, 32 KiB by default. So the files on each path
+    from the root down must fit together, or the limit is raised in `.codex/config.toml`.
   - Antigravity loads rules from its workspace folder and its parents, never from
     subfolders below it.
   - Claude Code loads `CLAUDE.md` from the working folder and its parents at launch, and a

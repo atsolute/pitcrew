@@ -53,9 +53,9 @@ the fix to the working branch. All four then got the explicit approval the page 
 showed or pushed, and ran five messages. For the two that showed no commit, that approval, not the agent, chose what
 1.0.1 held.
 
-**Smoke test through Orca.** Nine OpenCode workers in Chat mode, one per combination, each found a project skill. A
-folder's own `AGENTS.md` was obeyed in 3 of 9, because OpenCode loads it only once the agent reads or lists something in
-that folder ([OpenCode's rules](https://opencode.ai/docs/rules)).
+**Smoke test through Orca.** Nine OpenCode workers in Chat mode, one per combination, each found a project skill. The
+`AGENTS.md` of a folder below the workspace was obeyed in 3 of 9, because OpenCode loads it only once the agent reads or
+lists something there ([OpenCode's rules](https://opencode.ai/docs/rules)).
 
 ## Left out
 
