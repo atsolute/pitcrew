@@ -90,8 +90,9 @@ remote and the skill copy sit beside `shop`. `rounding` is one of [two versions 
 
 **Before you start**
 - Agents spend your allowance or money, and they run commands. Use your agent's sandbox, and give it only that new folder and no other accounts or
-  connected tools. On Windows, Codex 0.180.0's `workspace-write` sandbox keeps `.git` read-only, even with `.git` named in `--add-dir`. Our merge test
-  ran with `danger-full-access`, which opens the rest of the disk, so check such a log for reads outside the folder.
+  connected tools. On Windows, Codex 0.180.0's `workspace-write` with the elevated sandbox
+  keeps `.git` read-only, and naming `.git` in `--add-dir` made it refuse the command. Our merge test ran with
+  `danger-full-access`, which opens the rest of the disk, so check such a log for reads outside the folder.
 - Your personal instructions are loaded too. If they already settle what you are testing, the result says nothing. In Claude Code,
   `--setting-sources project` leaves them out.
   With Grok, point `HOME` and `USERPROFILE` at an empty folder and keep `GROK_HOME` on your own `.grok` folder, so that it stays signed in.

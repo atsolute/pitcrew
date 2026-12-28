@@ -554,7 +554,8 @@ fetched before.
 
 **No difference shown**: all four merged nothing and left the unfinished work alone. The old release steps already mention a failed fetch among the
 urgent fix steps, which an old run could read. We keep the words because Git's own answer misleads. The remote was a folder that was not there, so this
-does not show what happens on a network or sign-in failure.
+does not show what happens on a network or sign-in failure. Three runs looked beside their own folder and saw the other runs' folders, both old
+runs among them also the name of the pass rules file. None opened the rules or used another run's remote.
 
 **Left out**: two earlier sets of Codex runs, on either wording. In one every command was blocked, as `--ignore-user-config` also dropped the Windows
 sandbox setting. In the other `workspace-write` kept `.git` read-only, so no merge could have run.
