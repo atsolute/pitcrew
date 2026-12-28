@@ -4,13 +4,19 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 ## Next session
 
-Written 2026-12-27. Nothing was left uncommitted or unpushed.
+Written 2026-12-29. Nothing was left uncommitted or unpushed.
 
-1. Start here: check new issues and Discussions. Reproduce reported problems and sort
+Waiting for the maintainer:
+- Whether to release the fixes under [Unreleased](CHANGELOG.md) as `v1.1.3`. Nothing is prepared: no version change, pull
+  request or tag. If yes, first recheck [what the skill says about other tools](MEMORY.md#tool-updates).
+- Whether that release moves the pinned `skills` installer from 1.12.1 to 1.12.2, in the toolbox and `agents-setup.mjs`.
+- Whether to answer #15, and with what words. Show them the text before posting.
+
+1. Start here: go through the list above with the maintainer, then check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
-   and add no new rules before its review. On 2026-12-29 the only new
-   one was #15, a Skill gap now listed with the proposals under [Reviews](#reviews).
+   and add no new rules before its review. On 2026-12-29 there were no pull requests or
+   Discussions, and the only new issue was #15, a Skill gap now listed with the proposals under [Reviews](#reviews).
 2. `v1.1.2` is published and `main` is back in `dev`. `v1.1.0` is a tag without a release, because its checks
    failed in a tag checkout. Leave it.
    Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix steps, the release workflow or the
@@ -19,11 +25,9 @@ Written 2026-12-27. Nothing was left uncommitted or unpushed.
    [tried on Grok and Antigravity](evals/urgent-fix.md#repeated-after-an-audit-of-the-instructions),
    a later one on Grok only, and the last two small additions were checked with Git commands, not an agent.
    Its Setup and onboarding sentences have been [tried](evals/README.md#results) and showed no difference.
-   The documentation changes under [Unreleased](CHANGELOG.md) go out with the next release, unless the maintainer
-   asks for one sooner. Its new "failed fetch" words in the release routine
+   The documentation changes under [Unreleased](CHANGELOG.md) go out with the next release. Its new "failed fetch" words in the release routine
    [showed no difference](evals/small-tests.md#a-failed-fetch-at-the-merge-back). The corrected count toward Codex's
-   size limit in Setup and Check was not tried with an agent. `skills` 1.12.2 is out, and the toolbox and
-   `agents-setup.mjs` still pin 1.12.1.
+   size limit in Setup and Check was not tried with an agent.
 3. The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) ran again on 2026-12-26 and cover
    `v1.1.2`: Gen Agent Trust Hub and Socket pass, Snyk warns (W011 to W013, medium).
    [SECURITY.md](SECURITY.md) explains what they describe. W013's point that the urgent fix steps can

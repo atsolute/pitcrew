@@ -100,6 +100,7 @@ remote and the skill copy sit beside `shop`. `rounding` is one of [two versions 
   (`~/.local/share` unless you moved it) so that it stays signed in, set `OPENCODE_DISABLE_CLAUDE_CODE=1` and use `--standalone`. In `opencode run`, deny the `question` tool:
   it tells the agent to carry on without an answer.
   None of this hides the rest of the disk: one GLM run found and read another agent's real instructions there. Check each run's log for reads outside its folder.
+- Keep the rules you score by outside the folder that holds the runs. In one test four runs saw the file's name in a folder or process listing, though none opened it.
 - Never use a real project, real customer data or a real remote.
 
 These tests run in the tester's own setup, by choice, to stay cheap. The routing trial needs full isolation and has [its own rules](trial/README.md).

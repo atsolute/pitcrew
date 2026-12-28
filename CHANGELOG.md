@@ -17,7 +17,7 @@ and use [Semantic Versioning](https://semver.org/).
 
 - The evals pages are shorter: each test keeps its rule, result, main miss and how to repeat it. They link to the longer pages in `v1.1.2`.
 - The testing guide says how to keep your own instructions out of a Grok test, and that Codex's default sandbox on
-  Windows keeps `.git` read-only.
+  Windows keeps `.git` read-only. It also says to keep the scoring rules away from the runs.
 - The routing trial gives the agents the same limits wherever a CLI has the switch. Its scoring packets hide more of
   which agent wrote a run, settings paths included.
 - The routing trial's guide pins the release under test and records what a Windows Sandbox guest did and did not show.
