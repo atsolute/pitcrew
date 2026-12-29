@@ -8,7 +8,7 @@ Written 2026-12-30. Nothing was left uncommitted or unpushed.
 
 Waiting for the maintainer:
 - Whether to release what is under [Unreleased](CHANGELOG.md), and as which version. It holds changed rules, which by
-  [the version rule](MEMORY.md) makes it `v1.2.0` rather than `v1.1.3`: on
+  [the version rule](MEMORY.md#releases) makes it `v1.2.0` rather than `v1.1.3`: on
   [a project's own documents](evals/existing-documents.md) and on decisions the owner has made, so it needs their exception to the
   quiet period or waits for the review. A line-by-line review of the whole repository on 2026-12-29 and 30 came before it, its
   fixes are on `dev`, and what the skill says about other tools was rechecked. The checks and the release notes step
