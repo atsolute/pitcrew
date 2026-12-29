@@ -84,6 +84,8 @@ and use [Semantic Versioning](https://semver.org/).
   such as `.env` in the checkout. A task handed to another worker always takes the owner's approvals with it, as the working rules already said.
 - Rebuilding the README's video: a failed recording stops the build instead of being kept, the small local server gives out nothing outside its
   folder, and the cue list is read the same way on every computer.
+- Test results: Codex did Start, End session, Check, Setup, a release and an urgent fix once or twice each, with one miss. The test guide
+  names a Codex sandbox that can commit without opening the whole disk.
 
 ## [1.1.2] - 2026-12-25
 

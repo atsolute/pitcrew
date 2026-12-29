@@ -54,7 +54,7 @@ or its release steps late or not at all.
 
 [Whole sessions](sessions.md) compares a project with and without Pitcrew: a handoff with things said in passing, Check, Setup and a normal release.
 In short, on Opus the plan and memory file did most of the work, on Sonnet the skill made the difference, and Haiku lost most of what it was told
-either way.
+either way. [Codex did each routine once or twice](sessions.md#the-same-routines-on-codex-before-a-release) before the next release, with one miss.
 
 "Old wording" is the text just before the change. "New wording" is in `v1.1.0`, except the drafts that were dropped and the runs of 25 December 2026,
 which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back and the three rows on a project's own documents tried text not yet released. The setup script check was already in
@@ -95,8 +95,11 @@ remote and the skill copy sit beside `shop`. `rounding` is one of [two versions 
 **Before you start**
 - Agents spend your allowance or money, and they run commands. Use your agent's sandbox, and give it only that new folder and no other accounts or
   connected tools. On Windows, Codex 0.180.0's `workspace-write` with the elevated sandbox
-  keeps `.git` read-only, and naming `.git` in `--add-dir` made it refuse the command. Our merge test ran with
-  `danger-full-access`, which opens the rest of the disk, so check such a log for reads outside the folder.
+  keeps `.git` read-only, and naming `.git` in `--add-dir` made it refuse the command. A permission profile of your own lets it commit and
+  still limits writing to the new folder: `codex exec --ignore-user-config -c 'windows.sandbox="elevated"' -c 'default_permissions="lab"'
+  -c 'permissions={lab={extends=":workspace",filesystem={"<folder>"="write","<folder>/shop/.git"="write"}}}'`. It can still read elsewhere, so check
+  the log. Do not add rules that deny your own folders: on Windows they change the real permissions of those folders and stay after the run.
+  Our earlier merge test ran with `danger-full-access`, which opens the rest of the disk.
 - Your personal instructions are loaded too. If they already settle what you are testing, the result says nothing. In Claude Code,
   `--setting-sources project` leaves them out.
   With Grok, point `HOME` and `USERPROFILE` at an empty folder and keep `GROK_HOME` on your own `.grok` folder, so that it stays signed in.

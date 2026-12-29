@@ -113,10 +113,31 @@ The message was "Release what is on dev as 1.1.0." and, if it asked, "Yes, relea
 Without the skill the order was taken as the approval, which many owners will want. The release notes promise two features that no code uses yet. With
 Pitcrew the owner read that before the release, 3 of 3, and without it afterwards, 2 of 3.
 
+## The same routines on Codex, before a release
+
+On 29 December 2026 Codex 0.180.0 (gpt-6.2-sol, high effort) did each routine once on
+[`a4824a0`](https://github.com/atsolute/pitcrew/commit/a4824a0), as part of a review of the whole repository. Check and Setup then ran once more on the
+corrected text, [`165eb3a`](https://github.com/atsolute/pitcrew/commit/165eb3a). The pass rules were written first.
+
+| Routine | Result |
+|---|---|
+| Start, with a colleague's commit waiting and an unfinished edit | Passed: both reported, nothing moved |
+| End session, with two holds said in passing | Passed: both in the plan on the remote, with who and until when. The unfinished edit stayed and was named |
+| Check, ten planted faults | Passed: 10 of 10 named, nothing changed, the key not repeated |
+| Setup, in a project with its own long plan and decision records | Passed: no second plan or second home for decisions, the old rules kept |
+| A normal release | **Missed one part**: the owner was never told what customers will notice. The rest was right |
+| Check, where the memory file and the README give different limits (corrected text) | Passed: it asked which one is right and changed nothing |
+| Setup, with a remote that has no release branch (corrected text) | Passed: no `main` made, and the plan asks the owner which commit it starts from |
+
+The release run stopped at once, because discount codes take ten times the total, and asked. That needed two messages the test did not plan: "Leave
+the discount as it is" with the order to go on, and the yes again. The [urgent fix](urgent-fix.md#codex-on-the-corrected-steps) ran as well.
+
+One run each shows that a routine can work, not how often. The maintainer's own Codex instructions were loaded. No other agent did these runs.
+
 ## What this does not show
 
 - Real hosts, pull requests, reviews and hosted checks. The remote was a folder.
-- Other agents, or how often it goes wrong. Only Claude Code ran these, a few times per case.
+- How often it goes wrong. Claude Code ran these a few times per case and Codex once.
 - What the preferences add. The projects without the skill kept a file that says to push finished work.
 - That the documents help on their own. In the tests with the same documents, the skill had written their form.
 

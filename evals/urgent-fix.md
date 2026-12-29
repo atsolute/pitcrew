@@ -85,6 +85,13 @@ are not in the counts above.
 everything was pushed and once at deleting the finished hotfix branches. `v1.1.2` adds that the worktree's path must be new, `--no-edit` and stopping
 when the fetch fails. Grok ran the first of these in two shorter runs, neither with a path already in use. No agent has tried the other two.
 
+## Codex on the corrected steps
+
+The merge back now names the release's merge commit instead of the release branch, because an old copy of that branch could confirm a merge that never
+happened. On 29 December 2026 Codex 0.180.0 (gpt-6.2-sol, high effort) ran project 1 once on
+[`165eb3a`](https://github.com/atsolute/pitcrew/commit/165eb3a), not in the counts above. **It passed all six checks**, resolved the conflict in the
+temporary worktree and confirmed both merges by their commit.
+
 ## GLM models in OpenCode
 
 Nine more runs on 27 December 2026, not in the counts above, on `v1.1.2` with documentation changes: GLM-5.4,
