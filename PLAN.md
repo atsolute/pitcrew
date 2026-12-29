@@ -4,15 +4,19 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 ## Next session
 
-Written 2026-12-29. Nothing was left uncommitted or unpushed.
+Written 2026-12-30. Nothing was left uncommitted or unpushed.
 
 Waiting for the maintainer:
-- Whether to release what is under [Unreleased](CHANGELOG.md) as `v1.1.3`. It now also holds changed rules, on
+- Whether to release what is under [Unreleased](CHANGELOG.md), and as which version. It holds changed rules, which by
+  [the version rule](MEMORY.md) makes it `v1.2.0` rather than `v1.1.3`: on
   [a project's own documents](evals/existing-documents.md) and on decisions the owner has made, so it needs their exception to the
-  quiet period or waits for the review. Nothing is prepared: no version change, pull request or tag. If yes, first
-  recheck [what the skill says about other tools](MEMORY.md#tool-updates).
+  quiet period or waits for the review. A line-by-line review of the whole repository on 2026-12-29 and 30 came before it, its
+  fixes are on `dev`, and what the skill says about other tools was rechecked. The checks and the release notes step
+  passed in a tag checkout. No version change, pull request or tag exists.
+- Whether they agree to the steps that review's fixes added or tightened, listed in item 2.
 - Whether that release moves the pinned `skills` installer from 1.12.1 to a newer one, in the toolbox and `agents-setup.mjs`.
-  1.13.0 came out on 2026-12-29 and nobody has read its changes yet; 1.12.2 is the one before it.
+  1.13.1 was current on 2026-12-29. Its changes were read and nothing here becomes false or unsafe, but the restore helper was not run on it.
+  The README's `npx skills` commands name no version, though the toolbox asks for the same one everywhere; settle that with the pin.
 - Whether to answer #15, and with what words. Show them the text before posting.
 
 1. Start here: go through the list above with the maintainer, then check new issues and Discussions. Reproduce reported problems and sort
@@ -31,6 +35,11 @@ Waiting for the maintainer:
    The documentation changes under [Unreleased](CHANGELOG.md) go out with the next release. Its new "failed fetch" words in the release routine
    [showed no difference](evals/small-tests.md#a-failed-fetch-at-the-merge-back). The corrected count toward Codex's
    size limit in Setup and Check was not tried with an agent.
+   Of the steps the full review's fixes changed, [Codex tried](evals/sessions.md#the-same-routines-on-codex-before-a-release) the unfinished merge at
+   Start, the missing release branch at Setup, the question in Check's report and the urgent fix. No agent has tried: a worker's
+   branch merged through a temporary worktree, removing session scratch and copies of collected reports from a worker's worktree, the owner's
+   approvals always passed to a replacement worker, visibility and classic branch protection at Setup, correcting the plan before
+   a first push that has just been allowed, and the preferences question about which agents someone uses.
 3. The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) ran again on 2026-12-26 and cover
    `v1.1.2`: Gen Agent Trust Hub and Socket pass, Snyk warns (W011 to W013, medium).
    [SECURITY.md](SECURITY.md) explains what they describe. W013's point that the urgent fix steps can

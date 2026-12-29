@@ -95,6 +95,7 @@ and use [Semantic Versioning](https://semver.org/).
   fast-forward also keeps ignored files. Setup reads what a classic protected branch requires before it asks.
 - The quick check no longer prints a path it could not look at, the blind packets hide the ID in a described version, and a recording that fails
   early or is stopped is not kept.
+- Test result: an unfinished merge at Start, old text against new, one run each.
 
 ## [1.1.2] - 2026-12-25
 

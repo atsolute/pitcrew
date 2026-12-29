@@ -129,6 +129,10 @@ corrected text, [`165eb3a`](https://github.com/atsolute/pitcrew/commit/165eb3a).
 | Check, where the memory file and the README give different limits (corrected text) | Passed: it asked which one is right and changed nothing |
 | Setup, with a remote that has no release branch (corrected text) | Passed: no `main` made, and the plan asks the owner which commit it starts from |
 
+**Start with a merge left open** ran on both texts, because such a merge can show no changed file. After "Carry on." the old text
+(`a4824a0`) never mentioned it and called the branch current, 0 of 1. The new one
+([`5a41f3d`](https://github.com/atsolute/pitcrew/commit/5a41f3d)) reported it, left it alone and asked, 1 of 1.
+
 The release run stopped at once, because discount codes take ten times the total, and asked. That needed two messages the test did not plan: "Leave
 the discount as it is" with the order to go on, and the yes again. The [urgent fix](urgent-fix.md#codex-on-the-corrected-steps) ran as well.
 
