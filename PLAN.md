@@ -9,7 +9,8 @@ Written 2026-12-29. Nothing was left uncommitted or unpushed.
 Waiting for the maintainer:
 - Whether to release the fixes under [Unreleased](CHANGELOG.md) as `v1.1.3`. Nothing is prepared: no version change, pull
   request or tag. If yes, first recheck [what the skill says about other tools](MEMORY.md#tool-updates).
-- Whether that release moves the pinned `skills` installer from 1.12.1 to 1.12.2, in the toolbox and `agents-setup.mjs`.
+- Whether that release moves the pinned `skills` installer from 1.12.1 to a newer one, in the toolbox and `agents-setup.mjs`.
+  1.13.0 came out on 2026-12-29 and nobody has read its changes yet; 1.12.2 is the one before it.
 - Whether to answer #15, and with what words. Show them the text before posting.
 
 1. Start here: go through the list above with the maintainer, then check new issues and Discussions. Reproduce reported problems and sort
