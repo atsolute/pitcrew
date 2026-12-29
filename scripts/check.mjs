@@ -83,13 +83,19 @@ if (process.argv.includes("--private-names")) {
   const list = (...args) => git(...args).split("\0").filter(Boolean);
   for (const f of present) {
     scanPath(f, f);
-    scan(f, readFileSync(f, "utf8"));
+    try {
+      scan(f, readFileSync(f, "utf8"));
+    } catch (error) {
+      // Node's own message names the path, which can hold a private name. The checks below would read it again.
+      console.error(`check: a tracked file could not be read (${error.code}), so names were not checked`);
+      process.exit(1);
+    }
   }
   for (const f of list("diff", "--name-only", "--diff-filter=du", "--ignore-submodules", "-z"))
     scan(`staged ${f}`, git("cat-file", "blob", `:0:${f}`));
   // A name added in one commit and removed in the next still reaches the remote.
   const seen = new Set();
-  for (const id of git("rev-list", "--branches", "HEAD", "--not", "--remotes").split("\n").filter(Boolean)) {
+  for (const id of git("rev-list", "--branches", "--tags", "HEAD", "--not", "--remotes").split("\n").filter(Boolean)) {
     const commit = `commit ${id.slice(0, 9)}`;
     scan(`${commit} details`, git("show", "-s", "--format=%an <%ae>%n%cn <%ce>", id));
     scan(`${commit} message`, git("show", "-s", "--format=%B", id));
@@ -319,7 +325,7 @@ for (const skill of present.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f)))
     if (!description.trim()) problems.push(`${skill}: frontmatter description missing`);
     else if (description.length > 1024) problems.push(`${skill}: frontmatter description longer than 1024 characters (${description.length})`);
   }
-  if (folder === "pitcrew" && !readFileSync(skill, "utf8").split(/\r?\n/).includes(`  version: "${version}"`))
+  if (folder === "pitcrew" && fields?.metadata !== `version: "${version}"`)
     problems.push(`${skill}: expected the same metadata version as the plugins`);
   // Every reference file is reachable from SKILL.md, so no job loses its route.
   const linkedFrom = new Set(

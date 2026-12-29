@@ -64,6 +64,8 @@ and use [Semantic Versioning](https://semver.org/).
   `.claude/skills`, and a `SKILL.md` that is not a file. It used to say nothing and report success.
 - The setup helper that restores a project's skills puts a skill in place only once its copy is whole. A copy that failed halfway used to count
   as restored on the next run. An empty `SKILL.md` no longer counts as a skill, and the helper has a test of its own that CI runs.
+- The private name check also reads commits that only a tag keeps, and no longer prints a path it could not read. The version check reads the
+  skill's own field, not any matching line in the file.
 
 ## [1.1.2] - 2026-12-25
 

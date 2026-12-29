@@ -49,6 +49,8 @@ jobs:
           git commit -qm 'Add a note'
           git rm -q note.txt
           git commit -qm 'Remove the note'
+          # On no branch: only the tag keeps this commit.
+          git update-ref refs/tags/kept "$(git commit-tree 'HEAD^{tree}' -p HEAD -m "Tag $planted")"
           git commit -q --allow-empty -m "Mention $planted"
           printf '\n%s\n' "$planted" >> LICENSE
           git add LICENSE
@@ -58,18 +60,19 @@ jobs:
           echo Untracked > "untracked-$planted.md"
           if output=$(names); then exit 1; fi
           echo "$output"
-          test "$(wc -l <<< "$output")" -eq 5
+          test "$(wc -l <<< "$output")" -eq 6
           if grep -qi "$planted" <<< "$output"; then exit 1; fi
           grep -Fxq '[private].md: private name' <<< "$output"
           grep -Eq '^note: untracked-\[private\]\.md is not tracked' <<< "$output"
           grep -Eq '^commit [0-9a-f]{9} note\.txt:1: private name$' <<< "$output"
-          grep -Eq '^commit [0-9a-f]{9} message:1: private name$' <<< "$output"
+          test "$(grep -Ec '^commit [0-9a-f]{9} message:1: private name$' <<< "$output")" -eq 2
           grep -Eq '^staged LICENSE:[0-9]+: private name$' <<< "$output"
           # A name matched only at the start of a file name that holds a replacement token.
           echo Token > "$planted-\$&.md"
           git add "$planted-\$&.md"
           if output=$(echo "^$planted-" | node scripts/check.mjs --private-names 2>&1); then exit 1; fi
           if grep -qi "$planted-" <<< "$output"; then exit 1; fi
+      - run: node scripts/agents-setup.test.mjs
       - run: node evals/trial/verify.mjs
       - name: Select GitHub CLI with skill validation
         shell: bash
