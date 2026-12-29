@@ -66,6 +66,7 @@ and use [Semantic Versioning](https://semver.org/).
   as restored on the next run. An empty `SKILL.md` no longer counts as a skill, and the helper has a test of its own that CI runs.
 - The private name check also reads commits that only a tag keeps, and no longer prints a path it could not read. The version check reads the
   skill's own field, not any matching line in the file.
+- Two more numbers and words on the evals pages follow the logs: how Codex kept an ignored file, and Grok's minutes on an urgent fix.
 
 ## [1.1.2] - 2026-12-25
 

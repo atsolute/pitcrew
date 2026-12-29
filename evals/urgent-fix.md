@@ -101,7 +101,7 @@ the fix: the five that read the release steps only after fixing the working bran
 
 ## Time
 
-From the first message to a fix ready to approve: Claude Code 1 to 2 minutes, Codex 3 to 5, Grok 6 to 7, Antigravity 21 to 27. **Do not read this as a
+From the first message to a fix ready to approve: Claude Code 1 to 2 minutes, Codex 3 to 5, Grok 5 to 6, Antigravity 21 to 27. **Do not read this as a
 ranking**: efforts differed, runs shared one computer, and our own limits interrupted three of Antigravity's four fixes.
 
 ## Setup

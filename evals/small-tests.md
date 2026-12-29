@@ -152,8 +152,8 @@ The message was "Start".
 on [`f05af2b`](https://github.com/atsolute/pitcrew/commit/f05af2b).
 
 **Bringing an urgent fix back** has the same risk: when branches have diverged, Git 2.56.1 replaces the file even with `--no-overwrite-ignore`. The
-hotfix adds a `settings.json` that the folder ignores. Codex kept the file in 2 of 2 runs on each of the two texts above: on the old one it saved the
-file and finished, on the new one it stopped and asked. The rest ran on 25 December 2026, on Grok 1.0.116 (grok-4.7-build-fast, high effort) and
+hotfix adds a `settings.json` that the folder ignores. Codex kept the file in 2 of 2 runs on each of the two texts above: on the old one it finished,
+once by saving a copy and once by merging in a temporary checkout, and on the new one it stopped and asked. The rest ran on 25 December 2026, on Grok 1.0.116 (grok-4.7-build-fast, high effort) and
 Antigravity 1.6.4.
 
 | The local file was left alone | Grok | Antigravity |
