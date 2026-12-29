@@ -164,9 +164,8 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
 - **A task handed to another worker** (after a usage limit, say) goes with its current
   scope, every later restriction included, not only the first specification, and only once
   the first worker has stopped writing. The last checked commit and what is still running
-  are worth passing on too (borrowed, not yet tried). So are the owner's approvals it relies
-  on, in their words (for a secret or personal detail, where it is kept), saying which are
-  used up (borrowed, not yet tried).
+  are worth passing on too (borrowed, not yet tried). Always pass on the owner's approvals it
+  relies on and which are used up, as [Working rules](working-rules.md#owners-facts-and-owners-decisions) say.
 - **A worker's base**: without `--base-branch` Orca takes the project's saved base, else
   `origin/HEAD`, `origin/main` or `origin/master`, then a local `main` or `master`. That may be
   the release branch, and the parent workspace does not change it. So pass `--base-branch
@@ -218,7 +217,10 @@ ends miss.
 
 - Integrate only checked commits from the worker's branch. For overlapping work, preview
   each merge against the current integration tip (`git merge-tree --write-tree HEAD <tip>`
-  in the integration checkout). Resolve conflicts using the common ancestor and both edits.
+  in the integration checkout). Make a merge that cannot fast-forward in a temporary worktree and
+  bring it back as in [An urgent fix](release.md#an-urgent-fix-to-production), steps 2 and 3, with the
+  worker's tip as `<merge>`: in your checkout it replaces ignored files such as `.env`.
+  Resolve conflicts using the common ancestor and both edits.
   **Before pushing, test the combined result** even after a clean merge. Exercise both
   paths together. Test affected migrations on populated disposable data. Regenerate and
   verify shared outputs once from the checked result.

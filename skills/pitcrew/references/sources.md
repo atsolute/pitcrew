@@ -119,8 +119,6 @@ anthropics/skills has no licence at its root).
   independent review without the author's diagnosis or the session's history
   (superpowers); approvals passed on with a task; a worker's tip and uncommitted files
   checked before its worktree goes (trailofbits, superpowers).
-- `learning.md`: the description says when to load the skill and no steps (superpowers,
-  OpenAI, Microsoft's and Google's skill guides).
 
 **Looked at and left out,** because they conflict with this method or do not travel:
 
