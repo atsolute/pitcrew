@@ -48,7 +48,8 @@ const readable = (f) => {
 const present = tracked.filter(readable);
 const lineOf = (text, index) => text.slice(0, index).split("\n").length;
 const patterns = [];
-const committed = new Set();
+// Paths beside the tracked ones that a message can name, so a private name in them is masked whole.
+const masks = new Set();
 if (process.argv.includes("--private-names")) {
   const lines = readFileSync(0, "utf8").split(/\r?\n/).map(s => s.trim());
   if (!lines.some(Boolean)) problems.push("Empty private name list");
@@ -104,7 +105,7 @@ if (process.argv.includes("--private-names")) {
     for (let i = 0; i < changes.length; i += 2) {
       const [, mode, , blob] = changes[i].split(" ");
       const f = changes[i + 1];
-      committed.add(f);
+      masks.add(f);
       scanPath(`${commit} ${f}`, f);
       if (mode === "160000" || seen.has(blob)) continue;
       seen.add(blob);
@@ -368,7 +369,10 @@ if (tracks.has("README.md")) {
       if (named.length) named.forEach((n) => listed.add(n));
       else covering.push(`${path}/`);
     }
-    for (const f of listed) if (!tracks.has(f)) problems.push(`README.md: lists ${f}, which is not a tracked file on disk`);
+    for (const f of listed) if (!tracks.has(f)) {
+      masks.add(f);
+      problems.push(`README.md: lists ${f}, which is not a tracked file on disk`);
+    }
     for (const f of present.filter((f) => f.startsWith(`${root}/`))) {
       if (!listed.has(f) && !covering.some((c) => f.startsWith(c))) problems.push(`README.md: does not list ${f}`);
     }
@@ -383,7 +387,7 @@ const untracked = execFileSync("git", ["ls-files", "-z", "--others", "--exclude-
 for (const f of untracked) console.log(masked(`note: ${f} is not tracked, so it was not checked`, [f]));
 
 if (problems.length) {
-  console.error(masked(problems.join("\n"), [...tracked, ...committed]));
+  console.error(masked(problems.join("\n"), [...tracked, ...masks]));
   process.exit(1);
 }
 console.log(`check: ${tracked.length} tracked files, no problems`);

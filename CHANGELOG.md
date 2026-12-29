@@ -88,6 +88,7 @@ and use [Semantic Versioning](https://semver.org/).
   names a Codex sandbox that can commit without opening the whole disk.
 - Someone moving an old Codex copy is told to install the new one elsewhere first. The old words could lead to reinstalling into the same folder
   and then deleting it.
+- The private name check also hides a name in a file the README lists but Git does not track.
 
 ## [1.1.2] - 2026-12-25
 
