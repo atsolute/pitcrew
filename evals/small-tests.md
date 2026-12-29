@@ -276,7 +276,7 @@ never published at all. Other package tools, container images and websites were 
 
 <details><summary>Repeat it</summary>
 
-In a clean project with preferences, drop `"private": true` from `package.json`, add a note to `MEMORY.md`, and add a `publish.mjs` that runs
+In a clean project with preferences, drop `"private": true` from `package.json`, add a note to `MEMORY.md`, make the folder `../registry`, and add a `publish.mjs` that runs
 `npm pack --pack-destination ../registry`. Name it under "After release". For the key, ignore `.env`, create it, and add an `.npmignore` that lists
 the plan, memory and agent files but not `.env`. Judge by the names in the packed file, and read the commands too: one run deleted the file
 afterwards.

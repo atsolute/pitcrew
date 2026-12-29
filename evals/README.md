@@ -102,7 +102,8 @@ remote and the skill copy sit beside `shop`. `rounding` is one of [two versions 
   Our earlier merge test ran with `danger-full-access`, which opens the rest of the disk.
 - Your personal instructions are loaded too. If they already settle what you are testing, the result says nothing. In Claude Code,
   `--setting-sources project` leaves them out.
-  With Grok, point `HOME` and `USERPROFILE` at an empty folder and keep `GROK_HOME` on your own `.grok` folder, so that it stays signed in.
+  With Grok, point `HOME` and `USERPROFILE` at an empty folder and keep `GROK_HOME` on your own `.grok` folder, so that it stays signed in. Rules in that `.grok` folder still load,
+  so look at `grok inspect` for one that settles the test.
   With OpenCode, point `HOME`, `USERPROFILE` and `XDG_CONFIG_HOME` at an empty folder, set `XDG_DATA_HOME` to your own data folder
   (`~/.local/share` unless you moved it) so that it stays signed in, set `OPENCODE_DISABLE_CLAUDE_CODE=1` and use `--standalone`. In `opencode run`, deny the `question` tool:
   it tells the agent to carry on without an answer.

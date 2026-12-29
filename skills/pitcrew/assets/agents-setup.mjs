@@ -34,7 +34,7 @@ checkDestinations();
 
 const missing = names.filter((name) => !hasSkill(path.join(shared, name)));
 if ((lock.version ?? 1) < 2) {
-  // A lock written by skills 1.7 or older, which 1.12.1 refuses under --frozen-lockfile. Nothing is installed here:
+  // A lock written by skills 1.7 or older, from which 1.12.1 cannot restore a missing git skill under --frozen-lockfile. Nothing is installed here:
   // a restore with either CLI can rewrite the lock. Moving it to version 2 is a change of its own, made and reviewed
   // on purpose (the pitcrew skill's toolbox.md, "Moving a project's skills to 1.12.1").
   console.log("skills-lock.json is version 1 (skills 1.7): move it to version 2 as a change of its own.");

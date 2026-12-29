@@ -16,7 +16,7 @@ and the memory file, and send the change as a pull request into `dev`.
 - **Documents**: read [MEMORY.md](MEMORY.md) before [PLAN.md](PLAN.md) at Start.
   The plan's handoff is headed [Next session](PLAN.md#next-session).
 - **Branches**: work on `dev` in the Pitcrew repository on GitHub (`origin`).
-  Installs take `main`, the release branch and GitHub default. Sign every commit
+  Installs take `main`, the release branch and GitHub default, except `gh skill`, which takes the latest release. Sign every commit
   on every branch and sign every tag. Never force-push or delete `dev` or `main`.
   The maintainer reviews issues and pull requests. CodeRabbit reviews pull requests
   alongside CI. For a release, check the exact head of the pull request from `dev`
@@ -41,7 +41,7 @@ and the memory file, and send the change as a pull request into `dev`.
   6. For a description or job table change, use the [routing set](evals/routing.md).
 
   The required CI check for merging into `main` is [offline](.github/workflows/check.yml).
-- **Hazards**: merging into `main` reaches every install on update. Pushing a
+- **Hazards**: merging into `main` reaches installs on update (`gh skill` ones once the release is published). Pushing a
   release tag triggers publication. Released tags are immutable. Live agent runs
   can spend money or expose data. Keep the [routing trial](evals/trial/README.md) offline until its
   [conditions](MEMORY.md#routing-trial) hold.

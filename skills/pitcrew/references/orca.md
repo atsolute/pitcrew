@@ -53,8 +53,9 @@ any servers or use an agent known to start them on that machine.
 
 **Read the current model names; do not trust a list in a document.** They change with every
 update. `orca agent models --environment local --agent <agent>` lists the ids
-to pass with `--model`, beside any display name. It reads this machine only: for a worker on
-another server, ask that one (`--environment <server>`).
+to pass with `--model`, beside any display name. In an Orca terminal it reads the computer
+where that workspace's agents run: for another workspace add `--worktree <selector>`, and for a worker on
+another server ask that one (`--environment <server>`).
 
 An Antigravity id ending `-<level>` already names its effort: pass no different `--effort` with it.
 Start Antigravity workers on this machine: Orca prepares their trust for a

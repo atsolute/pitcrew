@@ -96,6 +96,9 @@ and use [Semantic Versioning](https://semver.org/).
 - The quick check no longer prints a path it could not look at, the blind packets hide the ID in a described version, and a recording that fails
   early or is stopped is not kept.
 - Test result: an unfinished merge at Start, old text against new, one run each.
+- Facts about other programs, checked at their source: repairing an old GitHub CLI install means moving the old copy away first, because `--force` keeps
+  files only that copy had; `gh skill` installs the latest release, not `main`; when a pull request needs the `workflow` scope; what switches the audits off;
+  what an older `skills` CLI does to a lock; which computer `orca agent models` reads; and that a Grok test still loads the rules in `.grok`.
 
 ## [1.1.2] - 2026-12-25
 

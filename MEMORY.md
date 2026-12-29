@@ -157,7 +157,7 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   and the skill's `metadata.version`, which Start compares with the latest release.
   A signed `vX.Y.Z` tag on the approved merge starts [publication](.github/workflows/release.yml)
   from the version section. The maintainer approves the merge and the publication
-  in one yes, because the merge already reaches every install and the workflow
+  in one yes, because the merge already reaches most installs and the workflow
   checks the tag again. Anything that differs from that approval is asked again.
 - Keep merge commits for releases so `dev` fast-forwards to `main` afterwards and
   its lead over `main` counts exactly what is unreleased. Merge commits take the

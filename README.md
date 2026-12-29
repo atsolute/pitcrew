@@ -115,8 +115,8 @@ gh skill install atsolute/pitcrew
 
 Choose `pitcrew` and your agent at the prompts (for Antigravity, Antigravity 2.0). Update with `gh skill update pitcrew`.
 Older versions of GitHub CLI can [update a skill from the wrong repository](https://github.com/cli/cli/security/advisories/GHSA-q2rq-2r2v-2jm5).
-If one of them installed your copy, update GitHub CLI and run the install once more with `--force` and `--dir`, naming
-the skills folder that holds `pitcrew`, so that the copy is replaced. The list command below shows installed copies, but
+If one of them installed your copy, update GitHub CLI, look for edits of your own in the copy, move its `pitcrew` folder out of
+the skills folder and run the install again with `--dir` naming that skills folder. `--force` alone keeps files only the old copy had. The list command below shows installed copies, but
 misses an older Codex one in `~/.codex/skills`. For that one, install again without `--dir`, check that the new copy is in
 another folder, and then remove only the old `~/.codex/skills/pitcrew`.
 To uninstall, run `gh skill list --json skillName,sourceURL,scope,path` and remove
