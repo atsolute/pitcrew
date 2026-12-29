@@ -123,7 +123,8 @@ if (process.argv.includes("--private-names")) {
 // Paths are masked whole first, since an anchored pattern no longer matches inside a message.
 const masked = (text, paths) => {
   const hide = (s) => patterns.reduce((t, p) => t.replace(p, "[private]"), s);
-  for (const f of paths) if (hide(f) !== f) text = text.replaceAll(f, () => hide(f));
+  // The longest first: a shorter path inside a longer one would break it up.
+  for (const f of paths.toSorted((a, b) => b.length - a.length)) if (hide(f) !== f) text = text.replaceAll(f, () => hide(f));
   return hide(text);
 };
 const files = new Set(present.map((f) => normalize(f)));

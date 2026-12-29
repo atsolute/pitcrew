@@ -3,7 +3,7 @@
 Does a new session pick up what the last one left, and do Start, Check, Setup and a normal release do what they promise? Run on 23 December 2026 with
 Claude Code 2.1.357 at medium effort, on Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5, without the maintainer's personal instructions. Pitcrew was at
 [`ac0a5ca`](https://github.com/atsolute/pitcrew/commit/ac0a5ca) unless a section says otherwise. [The longer
-page](https://github.com/atsolute/pitcrew/blob/v1.1.2/evals/sessions.md) has every detail.
+page](https://github.com/atsolute/pitcrew/blob/v1.1.2/evals/sessions.md) has every detail of the runs up to `v1.1.2`.
 
 **Same documents** means the project kept Pitcrew's `AGENTS.md`, plan and memory file and leave to push finished work, but had no skill. **Plain**
 means three lines of notes for agents and no plan or memory file.

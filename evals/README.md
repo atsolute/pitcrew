@@ -54,7 +54,8 @@ or its release steps late or not at all.
 
 [Whole sessions](sessions.md) compares a project with and without Pitcrew: a handoff with things said in passing, Check, Setup and a normal release.
 In short, on Opus the plan and memory file did most of the work, on Sonnet the skill made the difference, and Haiku lost most of what it was told
-either way. [Codex did each routine once or twice](sessions.md#the-same-routines-on-codex-before-a-release) before the next release, with one miss.
+either way. [Codex did each routine once or twice](sessions.md#the-same-routines-on-codex-before-a-release) before the next release, with one miss, and a
+separate pair on an unfinished merge at Start missed it on the old text and caught it on the new.
 
 "Old wording" is the text just before the change. "New wording" is in `v1.1.0`, except the drafts that were dropped and the runs of 25 December 2026,
 which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back and the three rows on a project's own documents tried text not yet released. The setup script check was already in

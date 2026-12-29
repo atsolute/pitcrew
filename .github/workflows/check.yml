@@ -72,6 +72,12 @@ jobs:
           git add "$planted-\$&.md"
           if output=$(echo "^$planted-" | node scripts/check.mjs --private-names 2>&1); then exit 1; fi
           if grep -qi "$planted-" <<< "$output"; then exit 1; fi
+          # One protected file name inside another.
+          echo Short > "$planted.txt"
+          echo Long > "zqy7-$planted.txt"
+          git add -- "$planted.txt" "zqy7-$planted.txt"
+          if output=$(printf '%s\n' "^$planted\.txt$" "^zqy7-$planted\.txt$" | node scripts/check.mjs --private-names 2>&1); then exit 1; fi
+          if grep -Eqi "$planted\.txt|zqy7" <<< "$output"; then exit 1; fi
       - run: node scripts/agents-setup.test.mjs
       - run: node evals/trial/verify.mjs
       - name: Select GitHub CLI with skill validation

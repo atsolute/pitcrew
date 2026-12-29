@@ -261,6 +261,7 @@ try {
     [JSON.stringify({ model: "house-model-7", nested: JSON.stringify(["\nagy"]) }),
       JSON.stringify({ model: "[hidden]", nested: JSON.stringify(["\n[hidden]"]) })],
     ["v1.1.2-2-g0123456789abcdef and 0123456789abcdef", "v1.1.2-2-g[ref-2] and [ref-2]"],
+    ["v1.1.2-2-g01234 beside 01234", "v1.1.2-2-g[ref-3] beside 01234"],
   ];
   blind(words, [{ ...jobs[0], status: "completed", elapsedMs: 1, model: "house-model-7",
     transcript: lines.map(([given]) => given).join("\n") }]);

@@ -28,7 +28,7 @@ other copy use its original installer and scope. First show the owner the skill'
 `https://skills.sh/<owner>/<repo>/<skill>`: updates with medium or high findings still
 install. A clean audit is not proof: malicious skills that copy popular names have been rated
 safe. Confirm the owner and repository, and read the skill and its scripts before installing.
-No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set to anything but `0` or `false`, audits are off in
+No audit runs if `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set to anything but `0`, `false` or nothing (`--audit` overrides both), audits are off in
 the skills config, or no audit exists for the source: say so. Read the output. Never use
 `--bypass-audit` or `-y` for updates. `-y` accepts even critical findings. On a block,
 leave the copy alone and tell the owner. Report stale audits too. A block stops the rest

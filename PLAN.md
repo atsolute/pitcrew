@@ -42,7 +42,7 @@ Waiting for the maintainer:
    size limit in Setup and Check was not tried with an agent.
    Of the steps the full review's fixes changed, [Codex tried](evals/sessions.md#the-same-routines-on-codex-before-a-release) the unfinished merge at
    Start, the missing release branch at Setup, the question in Check's report and the urgent fix. No agent has tried: a worker's
-   branch merged through a temporary worktree, removing session scratch and copies of collected reports from a worker's worktree, the owner's
+   branch brought in by a fast-forward that keeps ignored files or through a temporary worktree, removing session scratch and copies of collected reports from a worker's worktree, the owner's
    approvals always passed to a replacement worker, visibility and classic branch protection at Setup, correcting the plan before
    a first push that has just been allowed, and the preferences question about which agents someone uses.
 3. The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) ran again on 2026-12-26 and cover
