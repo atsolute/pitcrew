@@ -67,6 +67,8 @@ and use [Semantic Versioning](https://semver.org/).
 - The private name check also reads commits that only a tag keeps, and no longer prints a path it could not read. The version check reads the
   skill's own field, not any matching line in the file.
 - Two more numbers and words on the evals pages follow the logs: how Codex kept an ignored file, and Grok's minutes on an urgent fix.
+- The memory file no longer says that nothing new runs at Start: changed dependencies are installed. The film's check command makes the folder
+  it writes to.
 
 ## [1.1.2] - 2026-12-25
 

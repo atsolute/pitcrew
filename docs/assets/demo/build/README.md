@@ -33,6 +33,7 @@ The result is `work/film.mp4`. `PYTHON` names another Python. Delete `work/` aft
 Run the checks after a change to the timing or the movement:
 
 ```sh
+mkdir -p work
 node src/plan.mjs
 node src/shoot.mjs --probe work/all.json --from 0 --to 54.4
 python src/check.py work/all.json
