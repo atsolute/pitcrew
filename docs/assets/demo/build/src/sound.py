@@ -3,7 +3,7 @@
 import sys, json, numpy as np
 from scipy.signal import butter, sosfilt, sosfiltfilt, lfilter, fftconvolve
 from scipy.io import wavfile; from scipy.interpolate import PchipInterpolator
-SR, BEAT = 48000, .4; C = json.load(open('src/cues.json')); OUT = sys.argv[1]; STEM = sys.argv[2] if len(sys.argv) > 2 else ''
+SR, BEAT = 48000, .4; C = json.load(open('src/cues.json', encoding='utf8')); OUT = sys.argv[1]; STEM = sys.argv[2] if len(sys.argv) > 2 else ''
 N = int(C['stop'] * BEAT * SR); rng = np.random.default_rng(11); T = lambda d: np.arange(int(d * SR)) / SR; b = lambda n: n * BEAT
 def filt(x, kind, f, o=2): return sosfilt(butter(o, f, kind, fs=SR, output='sos'), x)
 def noise(d): return rng.standard_normal(int(d * SR))

@@ -82,6 +82,8 @@ and use [Semantic Versioning](https://semver.org/).
   leaves no half-made folder when a full run is refused. The made-up shop copies a linked skill folder instead of linking to it.
 - Bringing in a worker's branch that cannot fast-forward goes through a temporary worktree, as an urgent fix does: the merge replaced ignored files
   such as `.env` in the checkout. A task handed to another worker always takes the owner's approvals with it, as the working rules already said.
+- Rebuilding the README's video: a failed recording stops the build instead of being kept, the small local server gives out nothing outside its
+  folder, and the cue list is read the same way on every computer.
 
 ## [1.1.2] - 2026-12-25
 

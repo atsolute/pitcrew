@@ -1,7 +1,7 @@
 # check.py probe.json : reads where every text and the camera are on every frame (src/shoot.mjs --probe) and applies the two rules
 import sys, json
 from collections import defaultdict
-P = json.load(open(sys.argv[1])); Q = json.load(open('src/cues.json', encoding='utf8')); F0, FR = P['from'], P['frames']; sec = lambda f: (F0 + f) / 60
+P = json.load(open(sys.argv[1], encoding='utf8')); Q = json.load(open('src/cues.json', encoding='utf8')); F0, FR = P['from'], P['frames']; sec = lambda f: (F0 + f) / 60
 SLAMS = {'SHED lands': (Q['shed'], .32), 'the word fires': (Q['fire'], .45), 'GO impact': (Q['smash'] - 1, 1.6), 'L is hit': (Q['hit'], .2), **{f'BOX {i}': (b, .3) for i, b in enumerate(Q.get('boxes', []), 1)}}
 slam = lambda f: next((k for k, (b, d) in SLAMS.items() if b * .4 - .3 <= sec(f) <= b * .4 + d), None)
 TYPED = ('command', 'answer', 'go ahead')                # these appear a letter at a time, as typing does
