@@ -32,7 +32,7 @@ and the memory file, and send the change as a pull request into `dev`.
   2. Run `node scripts/check.mjs --private-names < <your list>` locally, replacing
      `<your list>` with your own pattern file, which is never committed. Contributors without one skip this.
      See [Private names](CONTRIBUTING.md#private-names) for the format and PowerShell.
-  3. Run `node evals/trial/verify.mjs` offline.
+  3. Run `node scripts/agents-setup.test.mjs` and `node evals/trial/verify.mjs`, both offline.
   4. Run `gh skill publish --dry-run` (GitHub CLI 2.96 or newer). The required `offline` job runs it too.
   5. Try a changed rule or routine with an agent on a made-up project, old wording against new,
      following [Run a test](evals/README.md#run-a-test), and add the result to

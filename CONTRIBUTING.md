@@ -38,6 +38,7 @@ Use Git and Node 26. Stage new files first so the checks see them.
 
 ```sh
 node scripts/check.mjs
+node scripts/agents-setup.test.mjs
 node evals/trial/verify.mjs
 gh skill publish --dry-run
 ```

@@ -47,7 +47,7 @@ if ((lock.version ?? 1) < 2) {
   const other = missing.filter((name) => !partial.includes(name) && !GIT.has(lock.skills[name].sourceType));
   const fetch = missing.filter((name) => !partial.includes(name) && !other.includes(name));
   for (const name of partial) {
-    console.error(`.agents/skills/${name} is there without its SKILL.md: left as it is. Look at it, then move it away to restore it.`);
+    console.error(`.agents/skills/${name} is there without a SKILL.md that holds text: left as it is. Look at it, then move it away to restore it.`);
     process.exitCode = 1;
   }
   if (other.length) {
@@ -104,10 +104,10 @@ if (lost.length) {
   process.exitCode = 1;
 }
 
-// A folder named SKILL.md does not count: no agent can read it.
+// A folder named SKILL.md or an empty file does not count: no agent can read it.
 function hasSkill(dir) {
-  const file = path.join(dir, "SKILL.md");
-  return fs.existsSync(file) && fs.statSync(file).isFile();
+  const stat = fs.statSync(path.join(dir, "SKILL.md"), { throwIfNoEntry: false });
+  return Boolean(stat?.isFile() && stat.size);
 }
 
 function restore(group) {
@@ -128,7 +128,10 @@ function restore(group) {
     for (const name of group) {
       const from = path.join(scratch, ".agents/skills", name);
       if (hasSkill(from)) {
-        fs.cpSync(from, path.join(shared, name), { recursive: true, dereference: true, force: false, errorOnExist: true });
+        // Moved into place only once whole: a half copy would count as restored on the next run.
+        const ready = path.join(scratch, `ready-${name}`);
+        fs.cpSync(from, ready, { recursive: true, dereference: true });
+        fs.renameSync(ready, path.join(shared, name));
       }
     }
     return true;

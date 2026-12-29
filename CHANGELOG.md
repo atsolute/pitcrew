@@ -62,6 +62,8 @@ and use [Semantic Versioning](https://semver.org/).
   the whole skills folder.
 - The setup helper that restores a project's skills reports a file or empty folder that blocks a skill's link into
   `.claude/skills`, and a `SKILL.md` that is not a file. It used to say nothing and report success.
+- The setup helper that restores a project's skills puts a skill in place only once its copy is whole. A copy that failed halfway used to count
+  as restored on the next run. An empty `SKILL.md` no longer counts as a skill, and the helper has a test of its own that CI runs.
 
 ## [1.1.2] - 2026-12-25
 
