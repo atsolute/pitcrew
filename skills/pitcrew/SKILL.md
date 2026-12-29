@@ -81,7 +81,7 @@ down, wherever the session started. Defer GitHub-only steps for other hosts. Wha
   - Before work read the relevant ADRs. Only Accepted ones bind, or what the project calls settled. Stop and ask
     the owner if the task conflicts with one.
   - **When two documents disagree or one looks out of date**, quote both sides, ask the owner which one holds and
-    record the question in the next-session list. Until they answer, change nothing else in either and hold the work that
+    record the question in the next-session list (in a job that only reads, in the report). Until they answer, change nothing else in either and hold the work that
     depends on it.
 - **Branches**: the host and repository, the working branch (usually `dev`), the release branch (usually `main`), and
   how a release is made (a pull request, who or what reviews it).
@@ -95,7 +95,7 @@ down, wherever the session started. Defer GitHub-only steps for other hosts. Wha
 - **Machines**: the owner's machines, how to tell which one this is, and what differs. In a
   public repository "not recorded here" ([End session](references/end-session.md), step 5).
 - **Sibling repositories**: path (not in a public repository), host and repository name, the issue-title prefixes both ways
-  (`From <this repo>:` out, `From <sibling>:` in), and that they are read-only from here;
+  (`From <this repo>:` out, `From <sibling>:` in; a private one writes to a public one without it), and that they are read-only from here;
   "none" if there are none (a single project, or several projects kept in one repository).
   A public repository never lists a private one, not even its prefix: that entry goes in the person's own instructions and counts there.
 - **Agent tooling**: whether Orca is used, which agents may be workers, the Orca bot's

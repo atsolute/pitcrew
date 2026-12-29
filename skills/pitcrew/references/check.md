@@ -11,6 +11,8 @@ the command whose answer it rests on.
 
 ## Documents
 
+Where the project has its own rules for a document, check it against those, not the form below.
+
 - `AGENTS.md` exists and has "Project specifics" with every field ([`SKILL.md`](../SKILL.md),
   "What the skill reads from a repository"). The commands it names exist (in
   `package.json`, the `Makefile`, …). A check does not run them to find out: run only a

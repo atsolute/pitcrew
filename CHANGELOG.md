@@ -69,6 +69,15 @@ and use [Semantic Versioning](https://semver.org/).
 - Two more numbers and words on the evals pages follow the logs: how Codex kept an ignored file, and Grok's minutes on an urgent fix.
 - The memory file no longer says that nothing new runs at Start: changed dependencies are installed. The film's check command makes the folder
   it writes to.
+- Bringing a release or an urgent fix back uses the recorded merge commit. A clone that fetches only some branches could answer "Already up to
+  date" and pass the last check without the fix.
+- Setup puts deferred steps in the plan, a missing release branch among them, and Start says when there is none. Setup also checks who can read
+  the repository before it writes, and looks for classic branch protection, which the rulesets leave out.
+- Check holds a project's own documents to their own rules, and writes a question about two that disagree in its report, not in the plan.
+- The `AGENTS.md` template names the project's memory file, the owner's settled decisions, the diagram and the plain title from a private
+  repository to a public one.
+- Start also looks for an unfinished merge. After a first push, End session corrects the plan and finishes what waited.
+- The Orca page says what decides Chat mode, that `opencode` takes a model only in an existing worktree, and which leftover files may go.
 
 ## [1.1.2] - 2026-12-25
 

@@ -70,7 +70,7 @@ default. Skip any question whose answer the person has already given, in this co
 ## Where the answers go
 
 Write one section, the same, into the user-level instructions file of each agent the person
-uses on this machine (create the file if it is missing). From each vendor's documentation:
+uses on this machine (ask which if it is not clear, and create the file if it is missing). From each vendor's documentation:
 
 | Agent | User-level instructions | Notes |
 |---|---|---|

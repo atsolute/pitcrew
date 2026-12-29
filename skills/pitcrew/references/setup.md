@@ -25,8 +25,8 @@ Read what is there: the README, any existing agent documents, the build files
 (`package.json`, `Makefile`, `pyproject.toml`, `Cargo.toml`, …), CI workflows, branches,
 commits, remotes and neighbouring folders. **With no commit or no remote, do local setup
 only.** Defer host queries, creating or attaching a remote, remote branches, protection
-and pushes. Otherwise on GitHub check the default branch (`gh repo view <owner>/<repo> --json defaultBranchRef`)
-and open issues. Before editing, select the working branch as in section 4 and re-read
+and pushes. Otherwise on GitHub check the default branch and who can read it (`gh repo view <owner>/<repo> --json defaultBranchRef,visibility`;
+without a clear answer of private, treat it as public) and open issues. Before editing, select the working branch as in section 4 and re-read
 its instructions and build files. Before its first commit, check which identity
 git will use there ([`machine.md`](machine.md), step 2): with no remote, a rule that picks
 the identity by remote does not apply.
@@ -198,9 +198,9 @@ settings"). The shared Claude settings cover attribution only.
   `git config push.default current`, `git config branch.<working>.pushRemote origin`; check
   with `git push --dry-run` and `git rev-parse --abbrev-ref '@{push}'`. Record it under
   "Branches" in `AGENTS.md`. A plain `git pull` then brings in the release branch: take
-  another machine's work as in [Start, step 1](start.md). Orca's base ref must
-  name the working branch ([`orca.md`](orca.md), "Starting, watching and recovering
-  workers").
+  another machine's work as in [Start, step 1](start.md).
+- Where Orca is used, its base ref must name the working branch ([`orca.md`](orca.md),
+  "Starting, watching and recovering workers").
 
 ## 5. Protecting the release branch
 
@@ -213,7 +213,8 @@ check to pass before a merge (a build or deploy job), add a `required_status_che
 naming it. Before applying it, read what already holds the branch: the repository's merge
 settings (`gh api repos/<owner>/<repo> --jq .allow_merge_commit` must be true), the rules
 in force (`gh api --paginate repos/<owner>/<repo>/rules/branches/<release>`) and the rulesets
-(`gh api --paginate repos/<owner>/<repo>/rulesets`). If merge commits are off, or a rule in force
+(`gh api --paginate repos/<owner>/<repo>/rulesets`). Those leave out classic branch protection: if
+`gh api repos/<owner>/<repo>/branches/<release> --jq .protection.enabled` says `true`, ask the owner what it requires. If merge commits are off, or a rule in force
 forbids them (linear history, a squash-only merge method), a release could not be merged:
 change nothing and report the conflict. If a ruleset made for the release branch already
 covers it, change that one (below) rather than adding a second; a ruleset on every branch
@@ -360,4 +361,5 @@ When joining two sibling repositories, consider these steps.
 Commit the checked documents and settings together on the working branch. For local
 setup (section 1), report the push as pending. Otherwise follow [Commits](working-rules.md#commits).
 Ask before creating the working branch on the remote. Report what was created or merged,
-what was asked of the owner, placeholders and deferred steps.
+what was asked of the owner, placeholders and deferred steps. Put the deferred steps in the next-session
+list too. If the remote has no release branch, one of them is to agree with the owner which commit it starts from.

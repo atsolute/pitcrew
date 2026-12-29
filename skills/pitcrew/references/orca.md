@@ -243,7 +243,8 @@ ends miss.
   review. After rebase or cherry-pick, try `git cherry <working> <branch>`. Every
   patch should show `-` for an equivalent upstream patch. Keep the branch if a patch
   shows `+` (no match), a merge is unchecked or anything is uncertain.
-  Files there that were never committed, ignored ones included, and commits on no branch
+  Files there that were never committed, ignored ones included (except the session's own scratch and collected
+  reports, which follow [End session](end-session.md), step 3), and commits on no branch
   (the worktree's `HEAD` is not its branch tip) are kept unless the owner says otherwise; with no
   answer, keep them and name them in the report.
 - Remove its worktree (`git worktree remove`) and branch once its work is in. On Windows,
@@ -373,6 +374,6 @@ and the fix is checked, remove its row and any step above that repeats the worka
 | A usage limit can look like a stall, with no reset time | Read the escalation and the worker's output | Seen on 1.4.316 |
 | After a long gap only the latest missed automation run may be recorded | Report the times with no row | stablyai/orca#47794 |
 | Missed automations can all start together on waking, even if staggered | Keep jobs that load the machine few or light | stablyai/orca#27545 |
-| An OpenCode worker in a terminal can get its task before its model loads, and run on another model | Start OpenCode workers in Chat mode, then confirm the model in `opencode session export <id>` | stablyai/orca#54273, stablyai/orca#86339, not reproduced here |
-| The `opencode2` agent refuses `--model` in a terminal, and before 1.4.326 in Chat too | Start it in Chat mode, or use the `opencode` agent in an existing worktree. Both take `--model` and `--effort` | stablyai/orca#53687, stablyai/orca#81464, stablyai/orca#87468 and the 1.4.326 help, not tried here |
+| An OpenCode worker in a terminal can get its task before its model loads, and run on another model | Use Chat mode: `worker-start` has no flag for it and follows the owner's preference for new agent tabs, and its receipt names the mode. Then confirm the model in `opencode session export <id>` | stablyai/orca#54273, stablyai/orca#86339, not reproduced here |
+| The `opencode2` agent refuses `--model` in a terminal, and before 1.4.326 in Chat too | Use Chat mode as above, or the `opencode` agent, which takes `--model` only in an existing worktree. Both take `--effort` | stablyai/orca#53687, stablyai/orca#81464, stablyai/orca#87468 and the 1.4.326 help, not tried here |
 | OpenCode loads the `AGENTS.md` of a folder below its workspace only once the agent reads or lists something there | Name those instructions in the task | Seen on OpenCode 2.6.7 |

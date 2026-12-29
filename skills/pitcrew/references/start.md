@@ -23,15 +23,15 @@ own Start run at their place below.
 
 ## 1. The repositories
 
-**This one:** Check the branch, uncommitted changes, stashes and remote. With no remote,
+**This one:** Check the branch, an unfinished merge, uncommitted changes, stashes and remote. With no remote,
 skip host queries, the fetch and the comparison, and treat the branch as current. If
 `git fetch --prune origin` cannot run, fails or leaves the working tip unverified, report the comparison as unknown and keep the checkout
 unchanged, including installs and restores. Otherwise check commits
 not pushed or not pulled, read against `origin/<working>` itself (`git rev-list --left-right
 --count origin/<working>...<working>`), since the working branch may track the release branch
 ([`setup.md`](setup.md), section 4), other branches on the remote, and how far the working branch is
-ahead of the release branch (`git rev-list --count origin/<release>..origin/<working>`). If the checked-out branch is the working branch, no
-tracked file is changed (name any untracked ones in the report) and it is only behind, note the commit `origin/<working>` points to and read
+ahead of the release branch (`git rev-list --count origin/<release>..origin/<working>`; with no release branch there yet, say so instead). If the checked-out branch is the working branch, no
+merge is unfinished, no tracked file is changed (name any untracked ones in the report) and it is only behind, note the commit `origin/<working>` points to and read
 `git diff HEAD <that commit>`, but list the files first (`--name-only`) and leave out the contents of any
 that may hold secrets, such as `.env`. **If it changes or adds something a Git hook, an install, a restore or a
 Start add runs** (the hook or its configuration, a command, a script, `skills-lock.json`), hold the
