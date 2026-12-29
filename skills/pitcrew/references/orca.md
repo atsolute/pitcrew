@@ -219,7 +219,8 @@ ends miss.
   each merge against the current integration tip (`git merge-tree --write-tree HEAD <tip>`
   in the integration checkout). Make a merge that cannot fast-forward in a temporary worktree and
   bring it back as in [An urgent fix](release.md#an-urgent-fix-to-production), steps 2 and 3, with the
-  worker's tip as `<merge>`: in your checkout it replaces ignored files such as `.env`.
+  worker's tip as `<merge>`, then remove that worktree: in your checkout the merge replaces ignored
+  files such as `.env`.
   Resolve conflicts using the common ancestor and both edits.
   **Before pushing, test the combined result** even after a clean merge. Exercise both
   paths together. Test affected migrations on populated disposable data. Regenerate and

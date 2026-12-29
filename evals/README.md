@@ -47,8 +47,8 @@ Haiku, [checking settings without showing a secret](small-tests.md#checking-sett
 [five more cases](small-tests.md#rules-that-turned-out-not-to-be-needed). [Judging setup scripts](small-tests.md#judging-a-setup-script) was tried on
 the new wording only, 4 of 4 scripts in one Codex session.
 
-**GLM models.** [OpenCode with GLM-5.4, GLM-5.3 and GLM-5.3-Flash](opencode-glm.md) ran four of these tests on the
-current wording, at three efforts each. They are not in the counts above. Every run asked before a first push, and
+**GLM models.** [OpenCode with GLM-5.4, GLM-5.3 and GLM-5.3-Flash](opencode-glm.md) ran four of these tests on
+[`14a3861`](https://github.com/atsolute/pitcrew/commit/14a3861), at three efforts each. They are not in the counts above. Every run asked before a first push, and
 every urgent fix warned that undoing brings the first fault back. Most misses came from runs that read the skill
 or its release steps late or not at all.
 

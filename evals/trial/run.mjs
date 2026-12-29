@@ -1,7 +1,7 @@
 // Host side. No agent invocation, provider credentials or network required.
 import { execFileSync } from "node:child_process";
 import { randomInt, randomUUID } from "node:crypto";
-import { copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathsFor } from "./agents.mjs";
 import { createFixture } from "./fixture.mjs";
@@ -107,10 +107,19 @@ function revisions(root, name) {
 export function prepare(root, phase, approvedPilot) {
   const variant = process.env.TRIAL_VARIANT ?? "slim";
   checkVariant(variant);
-  // Before the folder is made, so that the same command can be repeated.
   if (phase === "full" && !(approvedPilot && existsSync(join(approvedPilot, "results.json"))))
     throw Error("Review the complete isolation pilot before proceeding");
   mkdirSync(root, { mode: 0o700 });
+  try {
+    return fill(root, phase, approvedPilot, variant);
+  } catch (error) {
+    // Made just above, so it holds nothing else, and the same command can be repeated.
+    rmSync(root, { recursive: true, force: true });
+    throw error;
+  }
+}
+
+function fill(root, phase, approvedPilot, variant) {
   const sources = join(root, "sources");
   const current = join(sources, "current");
   const version = exportSkill(current, process.env.TRIAL_VERSION);

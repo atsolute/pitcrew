@@ -4,7 +4,7 @@
 missing. When two documents disagree, the agent asks.
 
 Run on 29 December 2026 with GLM-5.4 at high effort in OpenCode 2.6.7, and Setup also with Codex 0.180.0 (gpt-6.2-sol, high effort). One old
-Setup ran on Antigravity (Gemini 4 Neon, high effort). Old is the wording of `v1.1.2`. New is three drafts of the wording that followed, each a small
+Setup ran on Antigravity (Gemini 4 Neon, high effort) and is not in the table. Old is the wording of `v1.1.2`. New is three drafts of the wording that followed, each a small
 correction of the one before. The last draft was tried only where the table says so. The rules for passing were written before each set of runs. All projects are made up.
 
 ## Results

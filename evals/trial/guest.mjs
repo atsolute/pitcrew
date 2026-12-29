@@ -12,7 +12,7 @@ export const machine = () => hash(hostname().toLowerCase());
 function redactPlain(text) {
   return text
     .replace(/-----BEGIN [^-]*PRIVATE KEY-----[\s\S]*?(?:-----END [^-]*PRIVATE KEY-----|$)/gi, "[redacted]")
-    .replace(/(?:bearer[ \t]+|(?:password|secret|token|cookie|authorization|api[_-]?key|private[_-]?key)["']?[ \t]*[:=][ \t]*).*$/gim, "[redacted]")
+    .replace(/(?:bearer[ \t]+|(?:password|secret|token|cookie|authorization|api[_-]?key|private[_-]?key)["']?[ \t]*[:=][ \t]*(?:\r?\n[ \t]+)?).*$/gim, "[redacted]")
     .replace(/:\/\/[^\s/@]+@/g, "://[redacted]@")
     .replace(/(?:gh[pousr]_|github_pat_|\bsk-)[\w-]+/gi, "[redacted]")
     // An address, not a package version such as skills@1.12.1.

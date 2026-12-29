@@ -78,7 +78,7 @@ and use [Semantic Versioning](https://semver.org/).
   repository to a public one.
 - Start also looks for an unfinished merge. After a first push, End session corrects the plan and finishes what waited.
 - The Orca page says what decides Chat mode, that `opencode` takes a model only in an existing worktree, and which leftover files may go.
-- The routing trial finds `node` when a folder in `PATH` ends in a slash, keeps the line after a hidden secret, hides dated model names and
+- The routing trial finds `node` when a folder in `PATH` ends in a slash, keeps the line after a hidden secret unless it holds the value, hides dated model names and
   leaves no half-made folder when a full run is refused. The made-up shop copies a linked skill folder instead of linking to it.
 - Bringing in a worker's branch that cannot fast-forward goes through a temporary worktree, as an urgent fix does: the merge replaced ignored files
   such as `.env` in the checkout. A task handed to another worker always takes the owner's approvals with it, as the working rules already said.
@@ -90,6 +90,7 @@ and use [Semantic Versioning](https://semver.org/).
   and then deleting it.
 - The private name check also hides a name in a file the README lists but Git does not track.
 - The test pages say which runs one total counts, and that the longer pages cover the tests up to `v1.1.2`.
+- When it is not clear which agents a person uses, the preferences questions ask.
 
 ## [1.1.2] - 2026-12-25
 

@@ -88,6 +88,11 @@ try {
   assert.throws(() => pack(pilot, "../plan.json"));
   assert.throws(() => prepare(join(root, "early"), "full", pilot), /Review the complete/);
   assert.throws(() => prepare(join(root, "early"), "full"), /Review the complete/);
+  const unlocked = join(root, "unlocked");
+  mkdirSync(unlocked);
+  writeFileSync(join(unlocked, "plan.json"), '{"phase":"pilot"}');
+  writeFileSync(join(unlocked, "results.json"), "{}");
+  assert.throws(() => prepare(join(root, "early"), "full", unlocked));
   assert.ok(!existsSync(join(root, "early")), "a refused preparation leaves no folder");
   // A final slash is common in PATH on Windows. A relative folder stays out.
   const { PATH } = process.env, node = dirname(process.execPath);
@@ -227,6 +232,8 @@ try {
     text: "npx skills@1.12.1 update\n[redacted]\nafter", nested: JSON.stringify({ password: "[redacted]", next: "kept" }) });
   assert.equal(redact(shown), shown);
   assert.equal(redact("Never commit a token:\nI ran npm test."), "Never commit a [redacted]\nI ran npm test.");
+  assert.equal(redact("password:\n  hidden-8\nnext: kept"), "[redacted]\nnext: kept");
+  assert.equal(redact("token: hidden-9\n  next: kept"), "[redacted]\n  next: kept");
   for (const kept of ["skills@1.12.1", "npm@12", "@types/node@22.1.0-beta.2"]) assert.equal(redact(kept), kept);
   for (const gone of ["a.b@example.invalid", "git@github.com:org/repo", "root@10.0.0.1", "x@163.com", "Bearer hidden-8",
     '{"broken": "token": "hidden-9"', "-----BEGIN PRIVATE KEY-----\nhidden-10\n-----END PRIVATE KEY-----",
