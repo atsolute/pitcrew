@@ -36,7 +36,8 @@ and use [Semantic Versioning](https://semver.org/).
   model lists it, while Antigravity Chat uses a personal Google account. From 1.4.326 `opencode2` takes `--model` in
   Chat mode. The page also says where Orca explains how to stop an abandoned worker.
 - The January review in the plan also covers what a compacted session keeps of the skill, how the size limits in
-  proposal #3 are counted, how superpowers cut a repeated review and issue #15, with a first test of its wording.
+  proposal #3 are counted, how superpowers cut a repeated review, issue #15, with a first test of its wording, and two
+  of Warp's public skills.
 - The plan records the newer skills.sh audit results.
 
 ### Fixed

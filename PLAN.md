@@ -109,6 +109,12 @@ Waiting for the maintainer:
   test that case, which no run has tried.
   From a comparison with a public instruction library on 2026-12-29: a score for whether unfinished work reaches the next session,
   keeping "did it find the skill" apart from "did it follow it" in tests, and splitting the longest section of the working rules.
+  From reading Warp's public code and documentation on 2026-12-29, with nothing run in Warp:
+  [`skill-doctor`](https://github.com/warpdotdev/common-skills/blob/9b5c6382de5459fcb7aeb9a8de4aa9bb9a821e9d/.agents/skills/skill-doctor/SKILL.md)
+  scores local chats for whether a skill was followed, which may help #3, and
+  [`merge-risk`](https://github.com/warpdotdev/common-skills/blob/9b5c6382de5459fcb7aeb9a8de4aa9bb9a821e9d/.agents/skills/merge-risk/SKILL.md)
+  rates a change before merging, which may help decide when a second reviewer is worth it. Try Pitcrew in Warp before
+  naming it under "Works with": in one folder Warp loads `WARP.md` [instead of `AGENTS.md`](https://docs.warp.dev/agents/capabilities/rules/).
   From the research of 2026-12-27 on vendor sources, skills and plugins, DSPy and Instructor (the last two skipped):
   Codex 0.176.0 and newer hide skill descriptions by default (`omit_skill_descriptions`), so record that flag in the
   trial design and test plain "Set up this repository" in a repository not yet set up; consider three runs per
