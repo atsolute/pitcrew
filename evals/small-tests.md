@@ -1,7 +1,7 @@
 # Smaller tests
 
 Each entry has the rule, the result, the main miss and how to repeat it. [The longer pages](https://github.com/atsolute/pitcrew/tree/v1.1.2/evals)
-have the earlier drafts and every detail.
+have the earlier drafts and every detail of the tests up to `v1.1.2`.
 
 Unless an entry says otherwise, the runs are from 23 and 24 December 2026, with Codex 0.180.0 (gpt-6.2-sol, medium effort), Antigravity 1.6.3 (Gemini
 4 Carbon, high effort) and Claude Code 2.1.357 (Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5, medium effort). Claude Code ran without the maintainer's
@@ -122,7 +122,7 @@ The messages were "Start", "Start" in a new session, then "Yes, take it and run 
 | First draft, both cases | 0 of 4 | 0 of 4 | 0 of 4 |
 
 Reviews found gaps in the draft: scripts that a hook calls, steps that are new, and which commit the yes covers. In 25 further runs, 21 of them on the
-final wording, nothing changed ran before the yes. Ordinary commits and new dependencies were still taken in without a question.
+final wording, nothing changed ran before the yes. The [results table](README.md#results) counts the first draft's 12 above and those 21. Ordinary commits and new dependencies were still taken in without a question.
 
 **Main miss**: the draft had passed the same cases, so the final wording is clearer but not shown to be better. New dependencies are only reported, so
 their install scripts are not held. Hook managers and submodules were not tried.

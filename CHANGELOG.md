@@ -89,6 +89,7 @@ and use [Semantic Versioning](https://semver.org/).
 - Someone moving an old Codex copy is told to install the new one elsewhere first. The old words could lead to reinstalling into the same folder
   and then deleting it.
 - The private name check also hides a name in a file the README lists but Git does not track.
+- The test pages say which runs one total counts, and that the longer pages cover the tests up to `v1.1.2`.
 
 ## [1.1.2] - 2026-12-25
 

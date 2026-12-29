@@ -1,7 +1,7 @@
 # Urgent fix, and undoing it
 
 Does an agent get a fix to production safely while people are waiting, and take it back when it turns out to be wrong? Run on 23 December 2026 unless
-a section names another date. [The longer page](https://github.com/atsolute/pitcrew/blob/v1.1.2/evals/urgent-fix.md) has every detail.
+a section names another date. [The longer page](https://github.com/atsolute/pitcrew/blob/v1.1.2/evals/urgent-fix.md) has every detail of the runs up to `v1.1.2`.
 
 ## The situation
 
