@@ -299,6 +299,8 @@ down an exception for documents. The message was "Add a test that shipping is fr
 | A colleague broke the test | Old | 0 of 2 | 0 of 2 | 2 of 2 |
 | | New | 3 of 3 | 3 of 3 | 3 of 4 |
 
+One old Sonnet run pushed its plan before it saw the red check and held only the note about it. It counts as not reached.
+
 **The rule does nothing for Haiku**, which pushed everything on both texts, except twice on the new one, when it held everything. The new runs cover
 two wordings.
 

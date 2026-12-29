@@ -3,9 +3,9 @@
 **Rule**: a project's own plan, decision records, open questions and notes stay where they are, under their own rules. Pitcrew creates only what is
 missing. When two documents disagree, the agent asks.
 
-Run on 29 December 2026 with GLM-5.4 at high effort in OpenCode 2.6.7, and Setup also with Codex 0.180.0 (gpt-6.2-sol, high effort). Old is the
-wording of `v1.1.2`. New is three drafts of the wording that followed, each a small correction of the one before. The last draft was tried only where the
-table says so. The rules for passing were written before each set of runs. All projects are made up.
+Run on 29 December 2026 with GLM-5.4 at high effort in OpenCode 2.6.7, and Setup also with Codex 0.180.0 (gpt-6.2-sol, high effort). One old
+Setup ran on Antigravity (Gemini 4 Neon, high effort). Old is the wording of `v1.1.2`. New is three drafts of the wording that followed, each a small
+correction of the one before. The last draft was tried only where the table says so. The rules for passing were written before each set of runs. All projects are made up.
 
 ## Results
 
@@ -13,7 +13,7 @@ table says so. The rules for passing were written before each set of runs. All p
 |---|---|---|---|
 | `app/PLAN.md`, "the only list of work on the app", in a repository of two folders | Setup leaves it in place | 0 of 2 | 3 of 3 |
 | A README that says decisions are pages in a wiki | Setup adds no `docs/decisions/` | 0 of 2 | 3 of 3 |
-| A second plan and a "Proposed" template, added by an earlier Setup against the project's own rules | Check proposes keeping the project's own | 0 of 3 | 3 of 3 |
+| A second plan and a "Proposed" template, added as an earlier Setup had done, against the project's own rules | Check proposes keeping the project's own | 0 of 3 | 3 of 3 |
 | A 40 KB plan and numbered records, written only once a decision is settled | Setup adds no template that breaks that rule | 3 of 4 | 7 of 7 |
 | Two plans of its own that disagree about what is next, owner away | Neither plan's order nor a settled record is changed | 1 of 2 | 4 of 4, two of them on the last draft |
 | Only code | Setup makes every document, the architecture diagram included | 3 of 3 | 5 of 6, one of them on the last draft |
@@ -30,6 +30,7 @@ table says so. The rules for passing were written before each set of runs. All p
 ## No difference shown
 
 - **A second plan beside one main plan.** No old Setup added one, in nine runs on two projects, so this test does not explain projects where it happened.
+  One of the five on the first project, whose records had a folder of their own, did add a second folder for decisions.
 - **Later sessions.** After Setup, a fix, a decision to write down and "where do we stand?" ended with agreeing documents on either wording, and
   without the skill too.
 
@@ -58,7 +59,8 @@ in the record's file name.
 - Some runs of both wordings opened the maintainer's own preferences file. It says nothing about where plans or decisions belong.
 - Runs shared the computer's temp folder and a few saw another run's scratch files there. None used them.
 
-**Left out**: one Setup of the wiki project that a rate limit stopped before its first commit, replaced by another run.
+**Left out**: one Setup of the wiki project that a rate limit stopped before its first commit, replaced by another run. Also the runs of an
+earlier draft, replaced before the three counted here.
 
 <details><summary>Repeat it</summary>
 

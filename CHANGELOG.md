@@ -46,6 +46,8 @@ and use [Semantic Versioning](https://semver.org/).
   repository that took over its name, and copies they installed need installing once more.
 - After a release, bringing the merge back now reports a failed fetch. Git would otherwise answer "Already up to date".
 - The evals pages say which drafts of the urgent fix steps were tried, and that the last two additions were not.
+- The evals pages correct what a recount against the logs found: which runs three misses belong to, an Antigravity Setup, an earlier draft that
+  is not counted, and one old Setup that did add a second folder for decisions.
 - The README and toolbox say when plugin auto-updates load, and the toolbox says that Claude Code's read limits do not
   stop every read.
 - Setup, onboarding and the toolbox say that with a ChatGPT sign-in, Codex follows the account's attribution setting,
