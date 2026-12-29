@@ -21,6 +21,12 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   The orange, white and black prompt helmet uses a terminal prompt (`>`) as its visor.
   It should read as a helmet even at 16 pixels. Make no timing promise.
 
+### The README's video
+
+- The README links to a video uploaded in issue 16, because GitHub plays a README video only from an upload link.
+  Keep that issue, closed but not deleted: an upload opens for signed-out readers only once it is posted somewhere public.
+  Its source and how to replace it are in [the build folder](docs/assets/demo/build/README.md).
+
 ### What is worth adding
 
 - Add to the skill or its documents only if strong models fail without it, the harm cannot be undone

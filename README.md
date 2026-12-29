@@ -15,7 +15,9 @@
 
 <p align="center">Pitcrew is an agent skill that lets every session in Claude Code, Codex, Cursor and more pick up where the last one stopped, on any machine.</p>
 
-![A real Start on a small demo repository finds an unpushed fix and asks whether search should be case-sensitive.](docs/assets/demo/start.gif)
+https://github.com/user-attachments/assets/5c98b2c4-36c6-4a04-9f7b-cee79df90ece
+
+<p align="center"><sub>54 seconds, with sound. One session runs out of fuel before pushing a fix. The next one finds it, asks one question and gets it pushed.</sub></p>
 
 ## Fresh tyres, full tank, same race.
 
@@ -23,7 +25,7 @@
 - **Keep the docs true.** When a change makes a document wrong, the agent fixes both in the same commit.
 - **Save your time for decisions.** The agent looks up the facts and asks only what you need to decide.
 
-Imagine switching agents halfway through the notes app in the demo.
+Imagine switching agents halfway through a notes app.
 
 **Without Pitcrew**
 

@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Out of fuel</title><style>
+@font-face{font-family:JBM;src:url(assets/JetBrainsMono_400Regular.ttf);font-weight:400}
+@font-face{font-family:JBM;src:url(assets/JetBrainsMono_700Bold.ttf);font-weight:700}
+@font-face{font-family:JBM;src:url(assets/JetBrainsMono_800ExtraBold.ttf);font-weight:800}
+@font-face{font-family:Manrope;src:url(assets/Manrope-variable.ttf);font-weight:200 800}
+body{margin:0;background:#101010}canvas{display:block}</style><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// The shutter. Each frame is the average, in linear light, of up to 16 drawings spread over half a frame
+// from its own time onwards, so a drawing never comes from the other side of a cut. Nothing moving: one drawing.
+const src = new URLSearchParams(location.search).get('src') || 'src', m = await import(`./${src}/film.js`), K = await import(`./${src}/kit.js`);
+await Promise.all(['400 20px JBM','700 20px JBM','800 20px JBM','700 20px Manrope','800 20px Manrope'].map(f => document.fonts.load(f)));
+await m.ready(); const el = document.getElementById('c'); let S = 1, c;
+window.size = s => { S = s; el.width = 1920 * s; el.height = 1080 * s; c = el.getContext('2d', { alpha: false, willReadFrequently: true }); };
+const draw = (c, t, s = S) => { c.setTransform(s, 0, 0, s, 0, 0); c.globalAlpha = 1; c.fillStyle = '#101010'; c.fillRect(0, 0, 1920, 1080); m.render(c, t); };
+// a stand-in canvas that only writes down where things would be drawn
+const D = Object.assign(document.createElement('canvas'), { width: 4, height: 4 }).getContext('2d'); let log = [];
+const at = (x, y) => { const q = D.getTransform(); log.push(q.a * x + q.c * y + q.e, q.b * x + q.d * y + q.f); };
+for (const k of ['moveTo', 'lineTo']) { const f = D[k].bind(D); D[k] = (x, y) => { at(x, y); f(x, y); }; }
+D.arc = (x, y, r) => { at(x, y); at(x + r, y); }; D.ellipse = (x, y, r) => { at(x, y); at(x + r, y); }; D.fill = D.stroke = p => { if (p instanceof Path2D) { at(0, 0); at(30, 30); } }; D.clip = () => {};
+D.fillRect = (x, y, w, h) => { at(x, y); at(x + w, y + h); }; D.fillText = (s, x, y) => at(x, y); D.drawImage = (i, x, y, w, h) => { at(x, y); at(x + w, y + h); };
+const trace = t => { log = []; draw(D, t, 1); return log; };
+window.probe = t => { K.REC.on = true; K.REC.out = []; draw(D, t, 1); K.REC.on = false; return { text: K.REC.out, cam: m.camera ? m.camera(t) : [0, 0, 1] }; };
+const FPS = 60, SHUT = .5 / FPS, EPS = 1e-5;
+window.samples = t => { if (t < 1e-6) return 1; const a = trace(t + EPS), b = trace(t + SHUT * .97); if (a.length !== b.length) return 16; let d = 0; for (let i = 0; i < a.length; i += 2) { if ((a[i] < -900 && b[i] < -900) || (a[i] > 2820 && b[i] > 2820)) continue; d = Math.max(d, Math.hypot(a[i] - b[i], a[i + 1] - b[i + 1])); } return d < .4 ? 1 : Math.min(16, Math.max(2, Math.ceil(d / 2.2) + 1)); };
+const LIN = new Float32Array(256).map((_, i) => { const v = i / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }), EN = 32768, ENC = new Uint8Array(EN + 1).map((_, i) => { const v = i / EN; return Math.round(255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055)); });
+let acc;
+window.shot = (t, force) => { const n = force || samples(t), w = el.width, h = el.height; if (n === 1) { draw(c, t + EPS); return [c.getImageData(0, 0, w, h).data, 1]; }
+  if (!acc || acc.length !== w * h * 3) acc = new Float32Array(w * h * 3); acc.fill(0); let px;
+  for (let s = 0; s < n; s++) { draw(c, t + EPS + (force < 0 ? 0 : SHUT * s / n)); px = c.getImageData(0, 0, w, h).data; for (let i = 0, j = 0; i < px.length; i += 4, j += 3) { acc[j] += LIN[px[i]]; acc[j + 1] += LIN[px[i + 1]]; acc[j + 2] += LIN[px[i + 2]]; } }
+  const k = EN / n; for (let i = 0, j = 0; i < px.length; i += 4, j += 3) { px[i] = ENC[(acc[j] * k + .5) | 0]; px[i + 1] = ENC[(acc[j + 1] * k + .5) | 0]; px[i + 2] = ENC[(acc[j + 2] * k + .5) | 0]; } return [px, n]; };
+window.selftest = t => { draw(c, t + EPS); const w = el.width, h = el.height, a = c.getImageData(0, 0, w, h).data, L = new Float32Array(w * h * 3); for (let s = 0; s < 16; s++) for (let i = 0, j = 0; i < a.length; i += 4, j += 3) { L[j] += LIN[a[i]]; L[j + 1] += LIN[a[i + 1]]; L[j + 2] += LIN[a[i + 2]]; } let bad = 0; for (let i = 0, j = 0; i < a.length; i += 4, j += 3) for (let q = 0; q < 3; q++) if (ENC[(L[j + q] * EN / 16 + .5) | 0] !== a[i + q]) bad++; return bad; };
+window.run = async (a, b) => { const N = []; for (let f = a; f < b; f++) { const [px, n] = shot(f / FPS); N.push(n); await fetch('/frame', { method: 'POST', body: px }); } return N; };
+size(1); draw(c, +(new URLSearchParams(location.search).get('t') || 0)); window.READY = 1;
+</script>
