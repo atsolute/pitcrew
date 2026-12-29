@@ -1,11 +1,11 @@
 # OpenCode with GLM models
 
-Does the current text hold on GLM models? Four of the tests ran on 27 December 2026 with OpenCode 2.6.7 and the
+Does Pitcrew's text hold on GLM models? Four of the tests ran on 27 December 2026 with OpenCode 2.6.7 and the
 Z.ai Coding Plan: GLM-5.4, GLM-5.3 and GLM-5.3-Flash, each at low, high and max effort. That is nine combinations,
 one run of each test per combination, 36 counted runs. The skill was [`14a3861`](https://github.com/atsolute/pitcrew/commit/14a3861),
 `v1.1.2` with documentation changes. Every run's session record confirmed the model and effort it ran on.
 
-There was no old wording and no run without the skill. So this shows how the current text fares on these models,
+There was no old wording and no run without the skill. So this shows how that text fares on these models,
 not that the skill made the difference, and one run each cannot rank models or efforts.
 
 ## Results

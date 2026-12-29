@@ -96,7 +96,7 @@ remote and the skill copy sit beside `shop`. `rounding` is one of [two versions 
 - Agents spend your allowance or money, and they run commands. Use your agent's sandbox, and give it only that new folder and no other accounts or
   connected tools. On Windows, Codex 0.180.0's `workspace-write` with the elevated sandbox
   keeps `.git` read-only, and naming `.git` in `--add-dir` made it refuse the command. A permission profile of your own lets it commit and
-  still limits writing to the new folder: `codex exec --ignore-user-config -c 'windows.sandbox="elevated"' -c 'default_permissions="lab"'
+  limits writing to the new folder and the temporary folders all runs share: `codex exec --ignore-user-config -c 'windows.sandbox="elevated"' -c 'default_permissions="lab"'
   -c 'permissions={lab={extends=":workspace",filesystem={"<folder>"="write","<folder>/shop/.git"="write"}}}'`. It can still read elsewhere, so check
   the log. Do not add rules that deny your own folders: on Windows they change the real permissions of those folders and stay after the run.
   Our earlier merge test ran with `danger-full-access`, which opens the rest of the disk.

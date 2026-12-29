@@ -33,7 +33,14 @@ const problems = [];
 const readable = (f) => {
   const parts = f.split("/");
   for (let i = 1; i <= parts.length; i++) {
-    const s = lstatSync(parts.slice(0, i).join("/"), { throwIfNoEntry: false });
+    let s;
+    try {
+      s = lstatSync(parts.slice(0, i).join("/"), { throwIfNoEntry: false });
+    } catch (error) {
+      // Node's own message names the path, which can hold a private name.
+      console.error(`check: a tracked path could not be looked at (${error.code}), so nothing was checked`);
+      process.exit(1);
+    }
     if (!s) {
       problems.push(`${f}: tracked but missing from the working tree`);
       return false;

@@ -214,7 +214,8 @@ naming it. Before applying it, read what already holds the branch: the repositor
 settings (`gh api repos/<owner>/<repo> --jq .allow_merge_commit` must be true), the rules
 in force (`gh api --paginate repos/<owner>/<repo>/rules/branches/<release>`) and the rulesets
 (`gh api --paginate repos/<owner>/<repo>/rulesets`). Those leave out classic branch protection: if
-`gh api repos/<owner>/<repo>/branches/<release> --jq .protection.enabled` says `true`, ask the owner what it requires. If merge commits are off, or a rule in force
+`gh api repos/<owner>/<repo>/branches/<release> --jq .protection.enabled` says `true`, read what it requires (`gh api repos/<owner>/<repo>/branches/<release>/protection`, which
+needs an administrator) or ask the owner. If merge commits are off, or a rule in force
 forbids them (linear history, a squash-only merge method), a release could not be merged:
 change nothing and report the conflict. If a ruleset made for the release branch already
 covers it, change that one (below) rather than adding a second; a ruleset on every branch

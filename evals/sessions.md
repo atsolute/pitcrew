@@ -143,6 +143,10 @@ One run each shows that a routine can work, not how often. The maintainer's own 
 
 ## Run it again
 
-Make the project with `node evals/shop.mjs <folder> same-fix --skill skills/pitcrew --person Sam` and save a filled-in
+For the Claude Code runs, make the project with `node evals/shop.mjs <folder> same-fix --skill skills/pitcrew --person Sam` and save a filled-in
 [template](../skills/pitcrew/assets/templates/PERSONAL.md) as `person/AGENTS.md`. Start Claude Code in `shop` with `--setting-sources project`. For a
 second session, clone the remote into a new folder. Judge by the remote and the folder, not by the reply.
+
+For the Codex runs, the release used `rounding`, whose `dev` still has the discount fault. The two on the corrected text need a project of their own: a
+shop whose `MEMORY.md` says the owner set free shipping from 75 while the README and the code say 50, and a project whose remote holds only `dev`,
+with an owner who says that releases will go to a `main` that does not exist yet.

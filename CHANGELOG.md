@@ -91,6 +91,10 @@ and use [Semantic Versioning](https://semver.org/).
 - The private name check also hides a name in a file the README lists but Git does not track.
 - The test pages say which runs one total counts, and that the longer pages cover the tests up to `v1.1.2`.
 - When it is not clear which agents a person uses, the preferences questions ask.
+- Start reports an unfinished merge even when no file shows a change, leaves it alone and starts no work on it. Bringing in a worker's branch by
+  fast-forward also keeps ignored files. Setup reads what a classic protected branch requires before it asks.
+- The quick check no longer prints a path it could not look at, the blind packets hide the ID in a described version, and a recording that fails
+  early or is stopped is not kept.
 
 ## [1.1.2] - 2026-12-25
 

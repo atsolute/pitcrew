@@ -10,14 +10,17 @@ const root = mkdtempSync(join(tmpdir(), "agents-setup-test-"));
 try {
   const bin = join(root, "bin");
   mkdirSync(bin);
-  // Writes the skill the lock names. BROKEN leaves a link to nothing in it, so that copying it fails halfway.
+  // Writes the skill the lock names. BROKEN leaves a link to nothing in it, so that copying it
+  // fails halfway, and then makes the file it names, which shows that the link could be made.
   writeFileSync(join(bin, "npx.mjs"), `import fs from "node:fs";
 for (const name of Object.keys(JSON.parse(fs.readFileSync("skills-lock.json", "utf8")).skills)) {
   const dir = ".agents/skills/" + name;
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(dir + "/SKILL.md", "# " + name);
-  if (process.env.BROKEN) fs.symlinkSync("gone", dir + "/z-guide", "file");
-  else fs.writeFileSync(dir + "/z-guide", "guide");
+  if (process.env.BROKEN) {
+    fs.symlinkSync("gone", dir + "/z-guide", "file");
+    fs.writeFileSync(process.env.BROKEN, "");
+  } else fs.writeFileSync(dir + "/z-guide", "guide");
 }`);
   writeFileSync(join(bin, "npx.cmd"), `@"${process.execPath}" "%~dp0npx.mjs"\r\n`);
   writeFileSync(join(bin, "npx"), `#!/bin/sh\nexec "${process.execPath}" "${join(bin, "npx.mjs")}"\n`);
@@ -43,7 +46,9 @@ for (const name of Object.keys(JSON.parse(fs.readFileSync("skills-lock.json", "u
 
   // A copy that fails halfway leaves no skill behind, so the next run restores it whole.
   const halfway = project("halfway");
-  assert.notEqual(run(halfway, { BROKEN: "1" }).status, 0);
+  const linked = join(root, "linked");
+  assert.notEqual(run(halfway, { BROKEN: linked }).status, 0);
+  assert.ok(existsSync(linked), "this computer may not make file links, so the failed copy was not tested (Windows: turn on Developer Mode)");
   assert.ok(!has(halfway, ".agents/skills/alpha"), "a failed copy leaves no half skill");
   assert.equal(run(halfway).status, 0);
   assert.ok(has(halfway, ".claude/skills/alpha/z-guide"), "the next run restores the whole skill");

@@ -42,7 +42,8 @@ function packet(row, id, variant, configured) {
       .replace(/(?:\b[a-z]:[\\/]|\/(?:Users|home|tmp|var|private|mnt|opt|root)\/)[^\s"'\x60]*[\\/]/gi, "[path]/")
       .replace(/(?:codex|grok|antigravity|gemini|claude|openai|anthropic|google|baseline)/gi, "[hidden]")
       .replace(/(?<![a-z])(?:agy|xai|slim(?:med)?)(?![a-z])/gi, "[hidden]")
-      .replace(/(?<![a-z0-9])[a-f0-9]{7,64}(?![a-z0-9])/gi, alias);
+      // Git writes "g" before the ID in a described version such as v1.1.2-2-g0123abc.
+      .replace(/(?:(?<![a-z0-9])|(?<=-\d+-g))[a-f0-9]{7,64}(?![a-z0-9])/gi, alias);
   }
   // Names are matched in decoded text, where \n is a line break and not the letter n.
   function line(text) {
