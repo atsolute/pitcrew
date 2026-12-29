@@ -17,7 +17,7 @@
 
 https://github.com/user-attachments/assets/5c98b2c4-36c6-4a04-9f7b-cee79df90ece
 
-<p align="center"><sub>54 seconds, with sound. One session runs out of fuel before pushing a fix. The next one finds it, asks one question and gets it pushed.</sub></p>
+<p align="center"><sub>54 seconds. It starts muted, so turn the sound on. One session runs out of fuel before pushing a fix. The next one finds it, asks one question and gets it pushed.</sub></p>
 
 ## Fresh tyres, full tank, same race.
 
