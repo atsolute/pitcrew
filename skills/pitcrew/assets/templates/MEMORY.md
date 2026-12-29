@@ -28,7 +28,7 @@ something is learned that a later session needs:
 ## Decisions
 
 With product code keep only process decisions here. Architectural decisions go in
-`docs/decisions/`, one Proposed ADR per decision, named by title. Only the owner accepts them.
+<`docs/decisions/`, one ADR per decision, named by title, or the project's own place and form>. Only the owner accepts them.
 Without product code keep all decisions here.
 
 - <decision, and why> (<date>).

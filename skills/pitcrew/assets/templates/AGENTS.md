@@ -13,9 +13,10 @@ a document disagree, one of them is wrong: fix it in the same commit as the chan
 What the pitcrew skill reads from this repository.
 
 - **Owner**: <who decides; who may ask for a release>.
-- **Documents**: the plan is `<PLAN.md, docs/PLAN.md or TODO.md>`, its next-session list is headed
-  "<Next session>"; the memory file is `MEMORY.md`.
-  <With product code: architecture decision records (ADRs) are in `docs/decisions/`.>
+- **Documents**: the plan is `<the project's own, or PLAN.md>`, its next-session list is headed
+  "<Next session>"; the memory file is `<the project's own, or MEMORY.md>`; open questions are in <where>.
+  <With product code: architecture decision records (ADRs) are in <the project's own place, or `docs/decisions/`>.>
+  <For each that the project already had: the rule to follow there.>
 - **Branches**: <host and repository>. Work on `<dev>`; releases on `<main>`, by <a pull request from dev, reviewed
   by …, merged with a merge commit>, only when the owner asks. GitHub ruleset: "<name>".
 - **Start the project**: <per folder: runtime, install, run, quick check>.
@@ -53,7 +54,7 @@ These are not matters of judgment. If a task seems to need one broken, stop and 
 - **Attribution lines in commits and pull requests**: <the repository's choice.
   If it has none, follow the person's preference. If neither says, omit them.>
 - <With product code: only Accepted ADRs bind. Stop and ask the owner if a task
-  conflicts with one. Agents propose decisions. Only the owner accepts them.>
+  conflicts with one. Agents propose decisions as "Documents" says. Only the owner accepts them.>
 - <rules particular to this project>
 
 ## How the code is laid out
@@ -74,6 +75,6 @@ Found by testing against the real services or tools. Check before "fixing" them.
 | What is done, what is left | the plan |
 | A rule, or a quirk found the hard way | this file |
 | An instruction, a lesson or a process decision and its reason | `MEMORY.md` |
-| Architecture | <With product code: a Proposed ADR in `docs/decisions/` named by title. Otherwise: `MEMORY.md`.> |
+| Architecture | <With product code: the decision records, by default a Proposed ADR in `docs/decisions/` named by title. Otherwise: `MEMORY.md`.> |
 | Agent skills, plugins, hooks or settings | `skills-lock.json`, `.claude/settings.json`, `CLAUDE.md`, `README.md` |
 | Something a sibling repository describes | an issue on that repository |

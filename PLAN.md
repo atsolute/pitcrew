@@ -7,8 +7,10 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 Written 2026-12-29. Nothing was left uncommitted or unpushed.
 
 Waiting for the maintainer:
-- Whether to release the fixes under [Unreleased](CHANGELOG.md) as `v1.1.3`. Nothing is prepared: no version change, pull
-  request or tag. If yes, first recheck [what the skill says about other tools](MEMORY.md#tool-updates).
+- Whether to release what is under [Unreleased](CHANGELOG.md) as `v1.1.3`. It now also holds changed rules, on
+  [a project's own documents](evals/existing-documents.md) and on decisions the owner has made, so it needs their exception to the
+  quiet period or waits for the review. Nothing is prepared: no version change, pull request or tag. If yes, first
+  recheck [what the skill says about other tools](MEMORY.md#tool-updates).
 - Whether that release moves the pinned `skills` installer from 1.12.1 to a newer one, in the toolbox and `agents-setup.mjs`.
   1.13.0 came out on 2026-12-29 and nobody has read its changes yet; 1.12.2 is the one before it.
 - Whether to answer #15, and with what words. Show them the text before posting.
@@ -57,7 +59,8 @@ Waiting for the maintainer:
      confirming the [pilot conditions](MEMORY.md#routing-trial). Report counts and exclusions
      by version.
 6. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
-   tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked.
+   tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked. In the session diagram,
+   "ADRs start Proposed" is now only the default: records go where the project keeps them, and what the owner has decided is Accepted.
 7. [OpenCode with GLM models](evals/opencode-glm.md) ran four tests on the current text. Its two questions for the
    review are under [Reviews](#reviews). The OpenCode rows in [orca.md](skills/pitcrew/references/orca.md#known-orca-problems)
    come from Orca issues and one run; recheck them when Orca or OpenCode updates.
@@ -101,6 +104,11 @@ Waiting for the maintainer:
   GLM-5.4 max, in the counted set and in the first set, put a failing test in a file of its own so the usual check
   passed, then pushed it. The maintainer chose to wait for this review before listing OpenCode with GLM under "Works
   with" in the README and adding an OpenCode row to onboarding.
+  Decide how a repository's **own** issues are handled: who may open, claim and close one, what counts as done, and nothing
+  created, edited or closed without a yes or an agreed rule. The plan stays the default record and a tracker can already be the plan;
+  test that case, which no run has tried.
+  From a comparison with a public instruction library on 2026-12-29: a score for whether unfinished work reaches the next session,
+  keeping "did it find the skill" apart from "did it follow it" in tests, and splitting the longest section of the working rules.
   From the research of 2026-12-27 on vendor sources, skills and plugins, DSPy and Instructor (the last two skipped):
   Codex 0.176.0 and newer hide skill descriptions by default (`omit_skill_descriptions`), so record that flag in the
   trial design and test plain "Set up this repository" in a repository not yet set up; consider three runs per

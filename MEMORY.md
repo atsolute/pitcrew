@@ -27,6 +27,15 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   or the current text is wrong. Remove or merge something when you can. Each addition is easy to
   defend alone, but together they have to be read and maintained.
 
+### Projects with their own documents
+
+- A project's own plan, decision records and notes stay, under their own rules, and Pitcrew creates only what is missing.
+  Two documents for one job can come to disagree, and then nobody knows which one binds. Where only one folder of a
+  repository has a plan, a small root plan for the rest is accepted.
+- A decision the owner has told the agent is made is recorded as Accepted. Asking for it a second time leaves settled
+  decisions not binding. An agent never infers one from a document.
+- Take habits from spec-kit, not the tool: its setup adds about 30 files and does not take over an existing plan.
+
 ### Using the skill
 
 - Keep one skill so agents load one description. Offer `/pitcrew <job>`

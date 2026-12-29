@@ -73,10 +73,16 @@ Before working in a project folder, read its instructions and its parents' from 
 down, wherever the session started. Defer GitHub-only steps for other hosts. What it holds:
 
 - **Owner**: who decides, and who may ask for a release.
-- **Documents**: the plan file (`PLAN.md`, `docs/PLAN.md` or `TODO.md`) and the heading of its list for the
-  next session, the memory file (`MEMORY.md`) and, for product code, architecture
-  decision records (ADRs) in `docs/decisions/`. Before work read the relevant ADRs.
-  Only Accepted ones bind. Stop and ask the owner if the task conflicts with one.
+- **Documents**: where the project keeps its plan, its list for the next session, open questions, memory and, for
+  product code, architecture decision records (ADRs), with the rules it sets for each. Any name or place
+  counts, a wiki or issue tracker included. Where it has none: `PLAN.md`, `MEMORY.md`, `docs/decisions/`.
+  - **The project's own rules for a document replace this skill's, in every job.** Never add a second document
+    for the same job.
+  - Before work read the relevant ADRs. Only Accepted ones bind, or what the project calls settled. Stop and ask
+    the owner if the task conflicts with one.
+  - **When two documents disagree or one looks out of date**, quote both sides, ask the owner which one holds and
+    record the question in the next-session list. Until they answer, change nothing else in either and hold the work that
+    depends on it.
 - **Branches**: the host and repository, the working branch (usually `dev`), the release branch (usually `main`), and
   how a release is made (a pull request, who or what reviews it).
 - **Start the project**: runtime, install, run and quick check, per folder.

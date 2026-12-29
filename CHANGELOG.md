@@ -7,6 +7,7 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Results for [projects that already have their own documents](evals/existing-documents.md), misses included.
 - Results for Setup's private sibling sentence on Grok and for onboarding's line on a wrong path. Neither showed a difference.
 - Results for four tests on OpenCode with GLM-5.4, GLM-5.3 and GLM-5.3-Flash at three efforts each, and how to run a
   test in OpenCode without your own instructions.
@@ -15,6 +16,13 @@ and use [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **Pitcrew keeps the documents a project already has.** Its own plan, decision records, open questions and notes stay where
+  they are, under their own rules, whatever they are called and also in a wiki or an issue tracker. Setup looks for
+  them first and creates only what is missing. The old text could move a project's plan into a new `PLAN.md` or add a second place for
+  decisions. Check now reports two documents doing the same job and proposes keeping the project's own.
+- When two documents disagree, agents quote both sides, ask the owner, write the question in the next-session list and hold
+  the work that depends on it.
+- An architecture decision the owner has told the agent is made is recorded as Accepted. Anything else still starts as Proposed.
 - The evals pages are shorter: each test keeps its rule, result, main miss and how to repeat it. They link to the longer pages in `v1.1.2`.
 - The testing guide says how to keep your own instructions out of a Grok test, and that Codex's default sandbox on
   Windows keeps `.git` read-only. It also says to keep the scoring rules away from the runs.

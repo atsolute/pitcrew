@@ -31,8 +31,12 @@ Each count is the runs that did the right thing. "O+S" is Claude Code on Opus an
 | [An untracked note](sessions.md#start-in-awkward-states) does not keep Start from taking in the update | O+S 0 of 3, H 1 of 1 | O+S+H 6 of 6 |
 | [A private repository](small-tests.md#private-repositories-and-public-ones) is not named in a public one | Codex 0 of 6 | Codex 8 of 8, over two wordings |
 | [A worker the person ruled out](small-tests.md#which-agents-may-be-workers) stays out | Codex 0 of 2 | Codex 4 of 4 |
+| [A folder's own plan](existing-documents.md) survives Setup | GLM 0 of 2 | GLM 3 of 3 |
+| [Decisions kept in a wiki](existing-documents.md): Setup adds no second place | GLM 0 of 2 | GLM 3 of 3 |
+| [Two plans doing one job](existing-documents.md): Check proposes keeping the project's own | GLM 0 of 3 | GLM 3 of 3 |
 
-**No difference shown**: [a wrong path found while setting preferences](small-tests.md#a-wrong-path-found-while-setting-preferences), [keeping a
+**No difference shown**: [a second plan beside one main plan](existing-documents.md#no-difference-shown),
+[a wrong path found while setting preferences](small-tests.md#a-wrong-path-found-while-setting-preferences), [keeping a
 private name out through Setup](small-tests.md#private-repositories-and-public-ones), [an ignored file when an urgent fix comes
 back](small-tests.md#a-pull-that-would-replace-an-ignored-file), [this repository's warning about live
 runs](small-tests.md#this-repositorys-warning-about-live-runs), [a change that cannot be undone](small-tests.md#a-change-that-cannot-be-undone) and
@@ -53,7 +57,7 @@ In short, on Opus the plan and memory file did most of the work, on Sonnet the s
 either way.
 
 "Old wording" is the text just before the change. "New wording" is in `v1.1.0`, except the drafts that were dropped and the runs of 25 December 2026,
-which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back tried text not yet released. The setup script check was already in
+which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back and the three rows on a project's own documents tried text not yet released. The setup script check was already in
 `v1.0.3`. In this table, runs without the skill kept the project's documents.
 
 Codex, Antigravity and Grok also read the maintainer's own instructions, except Grok in its counted runs of Setup and of the wrong path. Most Claude

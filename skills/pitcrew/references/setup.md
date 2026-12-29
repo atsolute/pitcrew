@@ -49,13 +49,26 @@ Ask once whether a related repository lives elsewhere. Record the host and repos
 name for each remote and sibling. Unless this repository is confirmed private, leave a private
 sibling and its prefix out of `AGENTS.md`; that entry goes in the person's own instructions.
 
+**Then find what already does each job**, before creating any document: the plan and its status, decisions, open
+questions, rules, lasting instructions and lessons. Names differ (`docs/roadmap.md`, `docs/adr/`, a wiki), so list the
+tracked documents and follow the README's links. Read the ones that plan, decide or instruct for the rules they
+set: where to start, what to update when, statuses, numbering, template.
+
+- **Each keeps its place, name and rules.** Link it under "Documents" with the rule to follow there. If you cannot
+  open one, say so rather than replace it.
+- **The next session starts where the project says.** Only if its plan has no place for that, add a short
+  section that points to the plan's items without repeating their text or status.
+- **Write no rule into `AGENTS.md` that contradicts theirs.** Where a decision is recorded only once settled, there
+  is no Proposed record: an open one goes where the project keeps open questions.
+
 From these, fill in as much of "Project specifics" as possible. Then ask the owner only for what is left, one question at a time (typically: who
 may ask for a release, the hazards, the machines in a private repository, the siblings and their issue prefixes,
 whether Orca is used).
 
 ## 2. The documents
 
-Templates are in `assets/templates/`. Fill in known facts. Keep every "Project specifics"
+Create every document below, small projects included, unless the project already had one for that job before Setup (section 1).
+`AGENTS.md` and `CLAUDE.md` always exist. Templates are in `assets/templates/`. Fill in known facts. Keep every "Project specifics"
 field as in [`SKILL.md`](../SKILL.md), including "none" and visible placeholders.
 Remove unused optional sections.
 
@@ -64,13 +77,13 @@ Remove unused optional sections.
 | `AGENTS.md` | The rules, for people and every agent; holds "Project specifics" | `AGENTS.md` |
 | `CLAUDE.md` | `@AGENTS.md`, plus only what is particular to Claude Code | `CLAUDE.md` |
 | `MEMORY.md` | The owner's standing instructions, decisions and lessons, shared by every agent and machine | `MEMORY.md` |
-| The plan | What is done, what is next, the next-session list (`PLAN.md`, `docs/PLAN.md` or `TODO.md`) | `PLAN.md` |
+| The plan | What is done, what is next, the next-session list | `PLAN.md` |
 | `README.md` | What the project is and how to run it; leave an existing one, and add a section "Working with AI coding agents" | (none) |
 | An architecture diagram, one per project, in its `docs/` | Its parts, outside services and data, drawn from the code (`archify` if the owner has installed it, [Toolbox](toolbox.md)); a rule in the `AGENTS.md` its agents read to redraw it when a box or arrow changes. Check that each diagram exists | (none) |
 
-**With product code**, create `docs/decisions/` at the root and point to it from
+**With product code and no place for decisions yet**, create `docs/decisions/` at the root and point to it from
 `AGENTS.md`. Save this architecture decision record (ADR) template as
-`docs/decisions/template.md` unless the repository has one:
+`docs/decisions/template.md`:
 
 ```markdown
 # <Title>
@@ -89,11 +102,11 @@ Date: <YYYY-MM-DD>
 ```
 
 Use one file per decision, named by title (`use-postgres-for-orders.md`). Parallel
-sessions can pick the same next number. Agents write **Proposed**. Only the owner can
-accept an ADR and only **Accepted** records bind. Stop and ask the owner if a task
+sessions can pick the same next number. Agents write **Proposed**, or **Accepted** when the
+owner has told them the decision is made (in the owner's words, never inferred from a document). Only the owner can accept an ADR and only **Accepted** records bind. Stop and ask the owner if a task
 conflicts with one.
 
-On adoption, show the owner which architectural decisions would move from `MEMORY.md`
+When adding that folder, show the owner which architectural decisions would move from `MEMORY.md`
 and the proposed records. Wait for the owner's approval before moving them. Preserve reasons and
 dates, confirm status with the owner and update links in the same commit. Keep only
 process decisions under "Decisions" in memory. **Without product code**, keep all
@@ -269,7 +282,7 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
 `<name>/`) keeps one set of shared documents and lets each folder add only its own rules:
 
 - **At the root:** a short `AGENTS.md` with "Project specifics" and the rules every folder
-  shares; `CLAUDE.md`; **one** `MEMORY.md`; **one** plan, whose next-session list covers every
+  shares; `CLAUDE.md`; **one** `MEMORY.md`; **one** plan (a folder that already keeps its own keeps it, linked from the root), whose next-session list covers every
   folder, each item marked with its folder; the README as an index; the agent settings and
   the skills lock.
 - **In each folder:** an `AGENTS.md` for that project's commands, hard rules and checks, a

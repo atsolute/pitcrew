@@ -91,9 +91,9 @@ cover. Report those and any history you could not read. Reruns are the owner's c
 ## 3. Recall
 
 Read the memory file, then the plan's next-session list and its summary of where things
-stand. With product code read the relevant records in `docs/decisions/`. Only Accepted
+stand. With product code read the relevant decision records. Only Accepted
 ADRs bind. If a task conflicts with one, stop and ask the owner. Record new architectural
-decisions there as Proposed and process decisions in memory. Without product code record
+decisions as "Documents" says (by default as Proposed) and process decisions in memory. Without product code record
 all decisions in memory. The next-session list says what to pick up first and what waits
 on the owner. An agent's own memory holds only what this machine alone needs.
 

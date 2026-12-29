@@ -126,6 +126,8 @@ To look around first, run `/pitcrew check`. It reports before fixing anything.
 Run `/pitcrew setup` once per repository, new or existing. On a working branch beside `main`,
 created if needed, the agent adds `AGENTS.md`, `PLAN.md`, `MEMORY.md` and a few others, combines
 them with your existing instructions and asks before changing settings outside your project folder.
+If your project already has a plan, decision records or notes, in any file, a wiki or an issue tracker,
+Pitcrew keeps them where they are and follows their rules instead of adding its own.
 
 Then run **`/pitcrew start`**, **`$pitcrew start`** in Codex, or just say **“Start”**.
 The agent comes in, the crew reads where things stand, and you choose the next task
@@ -166,9 +168,9 @@ The handoff travels with the code. In this repository, open [AGENTS.md](AGENTS.m
 | File | What belongs there |
 | --- | --- |
 | `AGENTS.md` | How to run checks, which branch to use and which commands can destroy data or spend money. |
-| `PLAN.md` | What's done, what's open and the next session's starting point. |
-| `MEMORY.md` | Decisions, reasons and lessons worth keeping. |
-| `docs/decisions/` | Architecture decision records (ADRs), for product code. Only those you accept bind future work. |
+| `PLAN.md`, or your own plan | What's done, what's open and the next session's starting point. |
+| `MEMORY.md`, or your own notes | Decisions, reasons and lessons worth keeping. |
+| `docs/decisions/`, or your own place | Architecture decision records (ADRs), for product code. Only those you accept bind future work. |
 
 [See the other diagrams](docs/diagrams/README.md).
 

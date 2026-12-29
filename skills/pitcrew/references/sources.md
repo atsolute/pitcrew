@@ -32,6 +32,17 @@ quality; one recorded way to start a project; concrete, checkable instructions.
 - Agent-written memory as the record: the memory file is curated, shared, and holds no
   personal notes or secrets.
 
+## BMAD, Compound Engineering and spec-kit
+
+BMAD Method v7 (commit `2047f07bc848`), the Compound Engineering plugin and GitHub's spec-kit v1.5.1.
+
+**Rule changes** (`SKILL.md`, `setup.md`, `check.md`): a project's existing documents are the baseline and keep their
+place and rules (BMAD's separate way in for existing projects); what a document does is judged by its content, not its
+name, and other tools' text is left alone (Compound Engineering); map what exists before adding anything (spec-kit's guide
+for existing projects).
+
+**Left out**: spec-kit as a dependency. Its setup adds about 30 files and does not take over an existing plan or records.
+
 ## pstack
 
 pstack, a public plugin of skills and playbooks for agent work (MIT licence), read at

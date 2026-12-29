@@ -22,8 +22,8 @@ plugin and `gh skill`.
 Start never updates Pitcrew. When a newer release is out, it tells the owner to use the
 original installer.
 Project `npx skills` copies in the lock file follow project restore. In product repositories, agents write
-Proposed ADRs in `docs/decisions/`. Only the owner can accept them, and only
-Accepted records bind.
+decisions where the project keeps them, by default as Proposed ADRs in `docs/decisions/`. One the owner told
+them is decided is Accepted. Only the owner can accept a record, and only Accepted records bind.
 
 ## Where a lesson goes
 

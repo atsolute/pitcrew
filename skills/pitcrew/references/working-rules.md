@@ -292,7 +292,7 @@ deploy preview) only when the change calls for them and the owner agrees to any 
 
 ## Plans for multi-step work
 
-For changes spanning sessions or agents, write a plan in the repository and link it from
+For changes spanning sessions or agents, write the steps where the project keeps its plans and link them from
 the next-session list. Map the scope before dividing work. A whole repository includes the
 root and every project. Name each small step's files and check. Compare coverage with the
 request before reporting.
@@ -306,8 +306,8 @@ request before reporting.
 **The documents are the source of truth for how the project should work.** When a change
 and a document disagree, one of them is wrong: fix it in the same commit.
 
-- With product code, record architectural decisions as Proposed ADRs by title in
-  `docs/decisions/` ([Set up](setup.md), section 2). Only the owner accepts them.
+- With product code, record architectural decisions as "Documents" says, by default as Proposed ADRs by title in
+  `docs/decisions/` ([Set up](setup.md), section 2). Only the owner accepts them. One they told you is decided is Accepted.
   Only Accepted ADRs bind. If a task conflicts with one, stop and ask the owner.
   Keep process decisions in memory. Without product code all decisions go in memory.
 - After any major change (what the project does, how it is built, run or deployed, what it
