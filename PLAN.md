@@ -15,8 +15,13 @@ Waiting for the maintainer:
   passed in a tag checkout. No version change, pull request or tag exists.
 - Whether they agree to the steps that review's fixes added or tightened, listed in item 2.
 - Whether that release moves the pinned `skills` installer from 1.12.1 to a newer one, in the toolbox and `agents-setup.mjs`.
-  1.13.1 was current on 2026-12-29. Its changes were read and nothing here becomes false or unsafe, but the restore helper was not run on it.
+  1.13.1 was current on 2026-12-29. Its changes were read: the restore flow and the flags used here stay the same, but the restore helper was not run on it. A move also
+  touches the reviewed snippet in `.github/skill-scan-reviewed.json`, `check.yml` and the versions named in the toolbox and Check.
   The README's `npx skills` commands name no version, though the toolbox asks for the same one everywhere; settle that with the pin.
+- Four questions from the full review. Should Start name local branches that are on no remote? Should Setup treat an empty remote like
+  no remote? May the push that brings an urgent fix back to the working branch go out while a check there is red? Where should conduct
+  reports go: [the conduct page](CODE_OF_CONDUCT.md) sends them to GitHub's Report content, and this repository does not accept content
+  reports for its moderators, which only the maintainer can turn on?
 - Whether to answer #15, and with what words. Show them the text before posting.
 
 1. Start here: go through the list above with the maintainer, then check new issues and Discussions. Reproduce reported problems and sort
@@ -52,7 +57,8 @@ Waiting for the maintainer:
    Its test runs wait for the same conditions as the routing trial.
 5. The [routing trial](evals/trial/README.md) is prepared as far as it can be **offline**, pinned
    to `v1.1.2`. Run `node evals/trial/verify.mjs` before using it. Changing `evals/routing.md`
-   breaks an open trial's plan, so keep that file unchanged until the trial is finished.
+   breaks an open trial's plan, so keep that file unchanged until the trial is finished. Then correct its line that GitHub installs
+   take `main`: `gh skill` takes the latest release.
    The live trial waits for the [review](#reviews) on or after 15 January 2027: start none of
    what follows before it. Still needed before a live run:
    - A disposable account for each of the three agents, and a sign-in that works inside the
@@ -84,7 +90,7 @@ Waiting for the maintainer:
   now kept out of public repositories, so see what is left), #10
   (projects without a separate working branch, decided with #5) and what
   remains of #6 (handoffs in public repositories): recording visibility at Setup, a private
-  place for handoffs and a Check step.
+  place for handoffs, a Check step, and a plan kept outside the repository, such as in a wiki, that more people can read than the code.
   Also decide how a security fix reaches a public repository, and whose yes counts when several people own one.
   Decide #15 (keep the last readable copy of a credential at End session), a rule change resting on one report. In ten
   End sessions on a made-up shop whose next task needed a token, GLM-5.4 on the wording of `v1.1.2` deleted the only
