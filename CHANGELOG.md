@@ -56,6 +56,8 @@ and use [Semantic Versioning](https://semver.org/).
 - The toolbox says no Grok sandbox profile isolates files on Windows.
 - The README and toolbox tell Antigravity users of `gh skill` to choose `antigravity2.0`, since `antigravity` installs
   to the older IDE folder.
+- The toolbox names the one old `pitcrew` folder to remove from `~/.codex/skills` after installing anew with `gh skill`. It could be read as
+  the whole skills folder.
 - The setup helper that restores a project's skills reports a file or empty folder that blocks a skill's link into
   `.claude/skills`, and a `SKILL.md` that is not a file. It used to say nothing and report success.
 
