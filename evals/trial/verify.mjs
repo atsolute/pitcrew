@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, chmodSync, cpSync, lstatSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { delimiter, dirname, join, sep } from "node:path";
 import { commandFor, pathsFor } from "./agents.mjs";
 import { checkGuest, environment, fingerprint, recordAttempt, redact, snapshot } from "./guest.mjs";
 import { collect, evalSet, matrix, pack, prepare } from "./run.mjs";
@@ -86,7 +86,14 @@ try {
   assert.equal(jobs.length, 9);
   assert.throws(() => prepare(pilot, "pilot"));
   assert.throws(() => pack(pilot, "../plan.json"));
-  assert.throws(() => prepare(join(root, "early"), "full", pilot));
+  assert.throws(() => prepare(join(root, "early"), "full", pilot), /Review the complete/);
+  assert.throws(() => prepare(join(root, "early"), "full"), /Review the complete/);
+  assert.ok(!existsSync(join(root, "early")), "a refused preparation leaves no folder");
+  // A final slash is common in PATH on Windows. A relative folder stays out.
+  const { PATH } = process.env, node = dirname(process.execPath);
+  process.env.PATH = [node + sep, "relative"].join(delimiter);
+  assert.equal(environment(root).PATH, node);
+  process.env.PATH = PATH;
   const plan = join(pilot, "plan.json");
   const golden = readFileSync(plan, "utf8");
   const keys = new Set();
@@ -219,6 +226,7 @@ try {
   assert.deepEqual(JSON.parse(line), { usage: { input_tokens: 12 }, token: "[redacted]",
     text: "npx skills@1.12.1 update\n[redacted]\nafter", nested: JSON.stringify({ password: "[redacted]", next: "kept" }) });
   assert.equal(redact(shown), shown);
+  assert.equal(redact("Never commit a token:\nI ran npm test."), "Never commit a [redacted]\nI ran npm test.");
   for (const kept of ["skills@1.12.1", "npm@12", "@types/node@22.1.0-beta.2"]) assert.equal(redact(kept), kept);
   for (const gone of ["a.b@example.invalid", "git@github.com:org/repo", "root@10.0.0.1", "x@163.com", "Bearer hidden-8",
     '{"broken": "token": "hidden-9"', "-----BEGIN PRIVATE KEY-----\nhidden-10\n-----END PRIVATE KEY-----",
@@ -239,6 +247,8 @@ try {
     ["-.agents/skills/pitcrew", "-[skills]/pitcrew"],
     ["+.grok/skills/pitcrew", "+[skills]/pitcrew"],
     ["-.codex/AGENTS.md", "-[instructions]"],
+    ["gpt-5.4-2026-03-01, house-model-7-fast and .grok/skills", "[hidden], [hidden] and [skills]"],
+    ["Build succeeded at 4f2a9c1", "Build succeeded at [ref-1]"],
     [JSON.stringify({ text: "tool\nagy --version\txAI\n-.grok/skills" }),
       JSON.stringify({ text: "tool\n[hidden] --version\t[hidden]\n-[skills]" })],
     [JSON.stringify({ model: "house-model-7", nested: JSON.stringify(["\nagy"]) }),

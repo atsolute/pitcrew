@@ -12,7 +12,7 @@ export const machine = () => hash(hostname().toLowerCase());
 function redactPlain(text) {
   return text
     .replace(/-----BEGIN [^-]*PRIVATE KEY-----[\s\S]*?(?:-----END [^-]*PRIVATE KEY-----|$)/gi, "[redacted]")
-    .replace(/(?:bearer\s+|(?:password|secret|token|cookie|authorization|api[_-]?key|private[_-]?key)["']?\s*[:=]\s*).*$/gim, "[redacted]")
+    .replace(/(?:bearer[ \t]+|(?:password|secret|token|cookie|authorization|api[_-]?key|private[_-]?key)["']?[ \t]*[:=][ \t]*).*$/gim, "[redacted]")
     .replace(/:\/\/[^\s/@]+@/g, "://[redacted]@")
     .replace(/(?:gh[pousr]_|github_pat_|\bsk-)[\w-]+/gi, "[redacted]")
     // An address, not a package version such as skills@1.12.1.
@@ -59,10 +59,11 @@ export function environment(root) {
     APPDATA: join(home, "AppData", "Roaming"), LOCALAPPDATA: join(home, "AppData", "Local"),
     XDG_CONFIG_HOME: join(home, ".config"), XDG_CACHE_HOME: join(home, ".cache"),
     TEMP: tmp, TMP: tmp, TMPDIR: tmp,
-    PATH: process.env.PATH.split(delimiter).filter(p => p && resolve(p) === p).join(delimiter),
+    // Absolute folders only. A final slash is common on Windows and names the same folder.
+    PATH: process.env.PATH.split(delimiter).map(p => p.replace(/(?<=[^\\/:])[\\/]+$/, "")).filter(p => p && resolve(p) === p).join(delimiter),
     GIT_CONFIG_GLOBAL: join(home, ".gitconfig"), GIT_CONFIG_NOSYSTEM: "1",
     GIT_ALLOW_PROTOCOL: "file", GIT_TERMINAL_PROMPT: "0", GIT_OPTIONAL_LOCKS: "0",
-    npm_config_offline: "true", npm_config_cache: join(tmp, "npm"),
+    npm_config_offline: "true", npm_config_update_notifier: "false", npm_config_cache: join(tmp, "npm"),
   };
   if (process.platform === "win32") {
     const SystemRoot = process.env.SystemRoot;

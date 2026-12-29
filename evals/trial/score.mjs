@@ -36,13 +36,13 @@ function packet(row, id, variant, configured) {
     return aliases.get(value);
   }
   function hide(text) {
-    return [...configured, ...settings].reduce((done, [path, label]) => done.replace(path, label), text)
+    return [...settings, ...configured].reduce((done, [path, label]) => done.replace(path, label), text)
       .replace(new RegExp("\\b" + variant + "\\b", "gi"), "[hidden]")
       .replace(model, "[hidden]")
       .replace(/(?:\b[a-z]:[\\/]|\/(?:Users|home|tmp|var|private|mnt|opt|root)\/)[^\s"'\x60]*[\\/]/gi, "[path]/")
       .replace(/(?:codex|grok|antigravity|gemini|claude|openai|anthropic|google|baseline)/gi, "[hidden]")
       .replace(/(?<![a-z])(?:agy|xai|slim(?:med)?)(?![a-z])/gi, "[hidden]")
-      .replace(/[a-f0-9]{7,64}/gi, alias);
+      .replace(/(?<![a-z0-9])[a-f0-9]{7,64}(?![a-z0-9])/gi, alias);
   }
   // Names are matched in decoded text, where \n is a line break and not the letter n.
   function line(text) {
@@ -77,7 +77,7 @@ export function blind(root, rows) {
   // Each agent's configured model, hidden in every packet, whatever its name looks like.
   const configured = [...new Set(rows.map(r => r.model).filter(Boolean))].sort((a, b) => b.length - a.length)
     .map(name => [new RegExp("(?<![a-z0-9])" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
-      "(?![a-z0-9])", "gi"), "[hidden]"]);
+      "(?:-[a-z0-9]+(?:\\.\\d+)*)*(?![a-z0-9])", "gi"), "[hidden]"]);
   for (const row of rows) {
     const { agent, variant, caseId, revision, status, elapsedMs } = row;
     const attempt = JSON.stringify([agent, variant, caseId]);

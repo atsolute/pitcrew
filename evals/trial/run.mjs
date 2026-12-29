@@ -107,6 +107,9 @@ function revisions(root, name) {
 export function prepare(root, phase, approvedPilot) {
   const variant = process.env.TRIAL_VARIANT ?? "slim";
   checkVariant(variant);
+  // Before the folder is made, so that the same command can be repeated.
+  if (phase === "full" && !(approvedPilot && existsSync(join(approvedPilot, "results.json"))))
+    throw Error("Review the complete isolation pilot before proceeding");
   mkdirSync(root, { mode: 0o700 });
   const sources = join(root, "sources");
   const current = join(sources, "current");
@@ -121,8 +124,7 @@ export function prepare(root, phase, approvedPilot) {
   if (phase === "full") {
     const pilot = read(join(approvedPilot, "plan.json"));
     const results = lockedResults(approvedPilot);
-    if (pilot.phase !== "pilot" || !existsSync(join(approvedPilot, "results.json")) ||
-      results.rows.length !== 9 || !matrix("pilot", ids).every(wanted =>
+    if (pilot.phase !== "pilot" || results.rows.length !== 9 || !matrix("pilot", ids).every(wanted =>
       results.rows.some(r => r.agent === wanted.agent && r.variant === wanted.variant &&
         r.revision === wanted.revision && r.caseId === wanted.caseId && r.status === "completed" &&
         (r.task === "pass" || (r.task === "fail" && r.variant === "baseline")) &&

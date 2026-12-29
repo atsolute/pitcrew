@@ -114,7 +114,7 @@ If a task seems to require breaking a rule, stop and ask the maintainer.
 
 - `evals/` holds the test results, the made-up project's builder, the routing set, trial runner
   and fixtures. `scripts/` holds the
-  repository checker. Neither folder ships in the skill.
+  repository checker and the setup helper's test. Neither folder ships in the skill.
 - `skills/pitcrew/` holds the installed skill. `SKILL.md` routes jobs to `references/`.
   `assets/` holds templates, settings and setup tools.
 - `docs/diagrams/` explains the method. `docs/assets/` holds the artwork and its build tools.

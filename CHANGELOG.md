@@ -78,6 +78,8 @@ and use [Semantic Versioning](https://semver.org/).
   repository to a public one.
 - Start also looks for an unfinished merge. After a first push, End session corrects the plan and finishes what waited.
 - The Orca page says what decides Chat mode, that `opencode` takes a model only in an existing worktree, and which leftover files may go.
+- The routing trial finds `node` when a folder in `PATH` ends in a slash, keeps the line after a hidden secret, hides dated model names and
+  leaves no half-made folder when a full run is refused. The made-up shop copies a linked skill folder instead of linking to it.
 
 ## [1.1.2] - 2026-12-25
 
