@@ -38,7 +38,8 @@ node src/shoot.mjs --probe work/all.json --from 0 --to 54.4
 python src/check.py work/all.json
 ```
 
-A new film needs a new upload. Post it in an issue or a comment, check that the link opens when you are signed out,
+A new film needs a new upload. GitHub shows the file name above the player, so rename the film first, as in
+`pitcrew-out-of-fuel.mp4`. Post it in an issue or a comment, check that the link opens when you are signed out,
 then change the link in the main README.
 
 ## Fonts

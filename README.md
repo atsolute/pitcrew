@@ -15,7 +15,7 @@
 
 <p align="center">Pitcrew is an agent skill that lets every session in Claude Code, Codex, Cursor and more pick up where the last one stopped, on any machine.</p>
 
-https://github.com/user-attachments/assets/5c98b2c4-36c6-4a04-9f7b-cee79df90ece
+https://github.com/user-attachments/assets/94bf6dc1-a9f4-43f0-a92e-cc8a14cbb759
 
 <p align="center"><sub>54 seconds. It starts muted, so turn the sound on. One session runs out of fuel before pushing a fix. The next one finds it, asks one question and gets it pushed.</sub></p>
 
