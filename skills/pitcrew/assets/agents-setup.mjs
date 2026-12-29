@@ -32,7 +32,7 @@ for (const name of names) {
 }
 checkDestinations();
 
-const missing = names.filter((name) => !fs.existsSync(path.join(shared, name, "SKILL.md")));
+const missing = names.filter((name) => !hasSkill(path.join(shared, name)));
 if ((lock.version ?? 1) < 2) {
   // A lock written by skills 1.7 or older, which 1.12.1 refuses under --frozen-lockfile. Nothing is installed here:
   // a restore with either CLI can rewrite the lock. Moving it to version 2 is a change of its own, made and reviewed
@@ -68,7 +68,7 @@ const lost = [];
 for (const name of names) {
   const from = path.join(shared, name);
   const to = path.join(claude, name);
-  if (!fs.existsSync(path.join(from, "SKILL.md"))) {
+  if (!hasSkill(from)) {
     lost.push(name);
     continue;
   }
@@ -79,7 +79,15 @@ for (const name of names) {
     process.exitCode = 1;
     continue;
   }
-  if (stat || FROM_CLAUDE_PLUGIN.has(name)) continue;
+  if (FROM_CLAUDE_PLUGIN.has(name)) continue;
+  if (stat) {
+    // A copy of its own is the project's choice. Anything else in the way leaves Claude Code without the skill.
+    if (!hasSkill(to)) {
+      console.error(`.claude/skills/${name} is there without a SKILL.md, so it was not linked. Look at it, then move it away.`);
+      process.exitCode = 1;
+    }
+    continue;
+  }
   fs.symlinkSync(from, to, "junction");
   linked++;
 }
@@ -94,6 +102,12 @@ if (lost.length) {
     : "See the lines above; for one from a git source, is the network up and its repository still there?";
   console.error(`Not restored: ${lost.join(", ")}. ${why}`);
   process.exitCode = 1;
+}
+
+// A folder named SKILL.md does not count: no agent can read it.
+function hasSkill(dir) {
+  const file = path.join(dir, "SKILL.md");
+  return fs.existsSync(file) && fs.statSync(file).isFile();
 }
 
 function restore(group) {
@@ -113,7 +127,7 @@ function restore(group) {
     fs.mkdirSync(shared, { recursive: true });
     for (const name of group) {
       const from = path.join(scratch, ".agents/skills", name);
-      if (fs.existsSync(path.join(from, "SKILL.md"))) {
+      if (hasSkill(from)) {
         fs.cpSync(from, path.join(shared, name), { recursive: true, dereference: true, force: false, errorOnExist: true });
       }
     }
