@@ -61,7 +61,7 @@ Waiting for the maintainer:
 6. When the overview diagram is next [redrawn](docs/diagrams/README.md#redrawing-one), add the exception to its
    tag "where AGENTS.md is silent": what a person wants to be asked about first is still asked. In the session diagram,
    "ADRs start Proposed" is now only the default: records go where the project keeps them, and what the owner has decided is Accepted.
-7. [OpenCode with GLM models](evals/opencode-glm.md) ran four tests on the current text. Its two questions for the
+7. [OpenCode with GLM models](evals/opencode-glm.md) ran four tests on [`14a3861`](https://github.com/atsolute/pitcrew/commit/14a3861). Its two questions for the
    review are under [Reviews](#reviews). The OpenCode rows in [orca.md](skills/pitcrew/references/orca.md#known-orca-problems)
    come from Orca issues and one run; recheck them when Orca or OpenCode updates.
 

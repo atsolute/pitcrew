@@ -28,7 +28,7 @@ The result is `work/film.mp4`. `PYTHON` names another Python. Delete `work/` aft
 | `src/film.js`, `src/props.js`, `src/kit.js` | The scenes, the drawings and the helpers |
 | `src/sound.py` | The music and every effect |
 | `index.html`, `src/shoot.mjs` | The page that draws a frame with motion blur, and the tool that records it |
-| `src/check.py` | Checks that nothing jumps and that every text can be read in time |
+| `src/check.py` | Reports jumps in the traced texts and the camera, and how long each planned text can be read |
 
 Run the checks after a change to the timing or the movement:
 

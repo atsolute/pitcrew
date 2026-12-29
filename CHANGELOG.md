@@ -20,8 +20,8 @@ and use [Semantic Versioning](https://semver.org/).
   they are, under their own rules, whatever they are called and also in a wiki or an issue tracker. Setup looks for
   them first and creates only what is missing. The old text could move a project's plan into a new `PLAN.md` or add a second place for
   decisions. Check now reports two documents doing the same job and proposes keeping the project's own.
-- When two documents disagree, agents quote both sides, ask the owner, write the question in the next-session list and hold
-  the work that depends on it.
+- When two documents disagree or one looks out of date, agents quote both sides, ask the owner, write the question in the next-session
+  list, change nothing else in either and hold the work that depends on it.
 - An architecture decision the owner has told the agent is made is recorded as Accepted. Anything else still starts as Proposed.
 - The README opens with a 54-second video with sound in place of the silent GIF. The code that draws it is in
   `docs/assets/demo/build/`.
@@ -86,6 +86,8 @@ and use [Semantic Versioning](https://semver.org/).
   folder, and the cue list is read the same way on every computer.
 - Test results: Codex did Start, End session, Check, Setup, a release and an urgent fix once or twice each, with one miss. The test guide
   names a Codex sandbox that can commit without opening the whole disk.
+- Someone moving an old Codex copy is told to install the new one elsewhere first. The old words could lead to reinstalling into the same folder
+  and then deleting it.
 
 ## [1.1.2] - 2026-12-25
 
