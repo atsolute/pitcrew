@@ -17,8 +17,6 @@ Waiting for the maintainer:
   1.13.1 was current on 2026-12-29. Its changes were read: the restore flow and the flags used here stay the same, and on 2026-12-30 an install and the restore helper gave the same files and lock on both. A move also
   touches the reviewed snippet in `.github/skill-scan-reviewed.json`, `check.yml` and the versions named in the toolbox and Check.
   The README's `npx skills` commands name no version, though the toolbox asks for the same one everywhere; settle that with the pin.
-- One question from the full review. Where should conduct reports go: [the conduct page](CODE_OF_CONDUCT.md) sends them to GitHub's Report
-  content, and this repository does not accept content reports for its moderators, which only the maintainer can turn on?
 - Whether to answer #15, and with what words. Show them the text before posting.
 
 1. Start here: go through the list above with the maintainer, then check new issues and Discussions. Reproduce reported problems and sort

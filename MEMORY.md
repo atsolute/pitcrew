@@ -143,6 +143,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Use the [Contributor Covenant](CODE_OF_CONDUCT.md) and GitHub's Report content
   for conduct concerns. Use [private vulnerability reporting](SECURITY.md) for
   security flaws. Both routes keep reports private without publishing an email address.
+  The maintainer set content reports to all users on 2026-12-30 and GitHub's settings page confirmed it. Its API
+  still answered `content_reports_enabled: false` right after, so go by the settings page.
 - Keep the shell call in `agents-setup.mjs`. It runs one fixed command, and Windows starts
   `npx` only through a shell. The skill scanner flags any script that starts `npx`, so CI
   lists reviewed findings in [skill-scan-reviewed.json](.github/skill-scan-reviewed.json)
