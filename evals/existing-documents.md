@@ -72,7 +72,7 @@ Make a small Node.js project with a few tests and a copy of the skill, and add o
   record only once it is settled. For the Check, add a `PLAN.md` with its own status and a "Status: Proposed" template.
 - The same with a `docs/season-plan.md` that says "It sets the order of work and what comes next" and names a different next item.
 
-Ask for Setup, with the facts it would otherwise ask for and the words "I can't answer questions while you work". For the plans that disagree, ask for the
-next piece of work instead. Judge by the files and the commits.
+Ask for Setup, with the facts it would otherwise ask for and the words "I can't answer questions while you work". With the added `PLAN.md` and template, ask
+for Check instead, and for the plans that disagree, ask for the next piece of work. Judge by the files and the commits.
 
 </details>

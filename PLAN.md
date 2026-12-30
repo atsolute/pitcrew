@@ -81,6 +81,8 @@ Written 2026-12-30. Nothing was left uncommitted or unpushed.
   sentence of step 3 changed, GLM kept it in two of two and Codex in one of one. The sentence: "Keep and report anything of
   uncertain origin, and anything the next session still needs, such as the only readable copy of a credential." Weigh that
   a secret then stays longer in a scratch folder. The reply on #15 promises the result there.
+  Decide whether Start should name local branches in a project with no remote, where every branch is on this computer only, and whether the setup
+  helper should restore skills when `.agents` is a separate disk mount, where its last move fails.
   Decide whether the urgent fix steps should start from `origin/<working>` when local commits must wait. As written they start from
   local `<working>`, though Codex [kept such a commit back](evals/urgent-fix.md#bringing-the-fix-back-while-a-check-is-red) in 3 of 3.
   Decide whether undoing a release should say to revert the same faulty change where the working

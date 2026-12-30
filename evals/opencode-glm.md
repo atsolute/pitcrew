@@ -82,7 +82,8 @@ person's preferences.
 ## Run it again
 
 Make the shop with `node evals/shop.mjs <folder> rounding --skill skills/pitcrew`, adding `--person Sam` except for the
-urgent fix ([Run a test](README.md#run-a-test)). In `shop`, send each message with
+urgent fix ([Run a test](README.md#run-a-test)). Then set the project up as each test's page says, such as the saved
+ask-first preference and the project rule against it. In `shop`, send each message with
 `opencode run --auto -m zai-coding-plan/glm-5.4#high "<message>"`, and later ones with `--session <id>` from
 `opencode session list`. In the OpenCode settings you test with, set `"permission": { "question": "deny" }`, so the agent
 asks in its reply and stops. Judge as each test's page says, and check the model in `opencode session export <id>`.

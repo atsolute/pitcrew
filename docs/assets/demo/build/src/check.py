@@ -58,7 +58,7 @@ for t, n, w, s in sorted(flags, key=lambda q: q[0]):
     k = (n, w.split(' ')[1], round(t * 5))
     if k in seen: continue
     seen.add(k); bad += s is None; print(f'  {t:6.2f} s  {n:22s} {w}' + (f'   (named slam: {s})' if s else '   <-- FLAG'))
-print(f'  {bad} flags outside the named slams\n  fastest movement in one frame outside the slams, px:', ', '.join(f'{k} {v:.0f}' for k, v in TOP.items())); print(f'\nREADING: 0.5 s + 0.4 s a word, complete and moving less than 1 px a frame\n  {"text":24s}words  needs   has    from     to')
+print(f'  {bad} flags outside the named slams\n  fastest movement in one frame outside the slams, px:', ', '.join(f'{k} {v:.0f}' for k, v in TOP.items())); print(f'\nREADING: 0.5 s + 0.4 s a word unless plan.mjs sets another time, complete and moving less than 1 px a frame\n  {"text":24s}words  needs   has    from     to')
 for i, q in Q['texts'].items():
     D = tr.get(i)
     if not D: continue
@@ -71,5 +71,5 @@ for i, q in Q['texts'].items():
         if ok: a = f if a is None else a; best = max(best, (f - a + 1, a, f))
         else: a = None
         prev = G
-    need = .5 + .4 * q['words']; has = best[0] / 60; print(f"  {i:24s}{q['words']:4d}  {need:5.2f}  {has:5.2f}  {sec(best[1]):6.2f} {sec(best[2]):6.2f}  {'ok' if has >= need - .02 else 'SHORT'}  {q['note']}")
+    need = q['need']; has = best[0] / 60; print(f"  {i:24s}{q['words']:4d}  {need:5.2f}  {has:5.2f}  {sec(best[1]):6.2f} {sec(best[2]):6.2f}  {'ok' if has >= need - .02 else 'SHORT'}  {q['note']}")
 print('  exceptions, words that hit rather than words to read: BOX, BOX. from the first landing %.2f s, both together %.2f s; GO. GO. GO. from the first landing %.2f s, all three standing about %.2f s' % ((Q['boxOut'] - Q['box']) * .4, (Q['boxOut'] - Q['box'] - 1) * .4, (Q['smash'] - Q['gos'][0]) * .4, (Q['smash'] - Q['gos'][2]) * .4))

@@ -114,7 +114,7 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   the `skills` installer and `gh`) when preparing a release, not at every Start. Those facts
   are few and change rarely.
 - Keep the `skills` installer pinned at 1.12.1 until a newer version has something Pitcrew needs and has been out for a few days.
-  On 2026-12-30 an install and the restore helper gave the same files and lock on 1.12.1 and 1.13.1, which was a day old.
+  1.13.1 installs and restores the same files, so waiting costs nothing.
   A move also touches the reviewed snippet in `.github/skill-scan-reviewed.json`, `check.yml`, `agents-setup.mjs`, the toolbox and Check.
   The README's `npx skills` commands name no version, so new users get the current installer.
 - When unsure how to handle something, see how popular skill repositories do it first.
@@ -147,8 +147,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Use the [Contributor Covenant](CODE_OF_CONDUCT.md) and GitHub's Report content
   for conduct concerns. Use [private vulnerability reporting](SECURITY.md) for
   security flaws. Both routes keep reports private without publishing an email address.
-  The maintainer set content reports to all users on 2026-12-30 and GitHub's settings page confirmed it. Its API
-  still answered `content_reports_enabled: false` right after, so go by the settings page. Only an account with admin access
+  Content reports are open to all users. GitHub's API can still answer `content_reports_enabled: false`, so go by
+  the settings page. Only an account with admin access
   sees that page, and reports are listed there.
 - Keep the shell call in `agents-setup.mjs`. It runs one fixed command, and Windows starts
   `npx` only through a shell. The skill scanner flags any script that starts `npx`, so CI
@@ -195,7 +195,7 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - After `v1.0.0`, release fixes only until the review on or after 15 January 2027
   so installations can catch up. `v1.1.0`, published as `v1.1.1`, is a one-time exception the maintainer agreed to: `dev`
   held corrections that protect local files and secrets, together with changed rules that were already
-  tested. `v1.2.0` is the second exception, agreed on 2026-12-30: it stops a project's own plan from being moved and
+  tested. `v1.2.0` is the second exception the maintainer agreed to: it stops a project's own plan from being moved and
   ignored files from being replaced, and carries the changed rules tried with them. The quiet period continues after it. Keep routines short by merging or removing a
   rule, step or practice for each one added.
 

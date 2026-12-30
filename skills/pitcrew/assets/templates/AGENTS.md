@@ -14,7 +14,7 @@ What the pitcrew skill reads from this repository.
 
 - **Owner**: <who decides; who may ask for a release>.
 - **Documents**: the plan is `<the project's own, or PLAN.md>`, its next-session list is headed
-  "<Next session>"; the memory file is `<the project's own, or MEMORY.md>`; open questions are in <where>.
+  "<Next session>" <or is where the project keeps it>; the memory file is `<the project's own, or MEMORY.md>`; open questions are in <where>.
   <With product code: architecture decision records (ADRs) are in <the project's own place, or `docs/decisions/`>.>
   <For each that the project already had: the rule to follow there.>
 - **Branches**: <host and repository>. Work on `<dev>`; releases on `<main>`, by <a pull request from dev, reviewed

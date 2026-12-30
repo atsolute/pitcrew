@@ -166,7 +166,8 @@ Follow the person's preference, then the house default.
   schema, and Codex 0.172.0 warns that it ignores it. Remove it
   where it is set. With a ChatGPT sign-in, Codex 0.180.0 follows the account's commit
   attribution setting instead: when it is on, Codex is told to add its trailer and a pull
-  request line, and to ignore earlier instructions against them. With an API key it is off.
+  request line, and to ignore earlier instructions against them. Only the person can turn that off, in
+  their account, so tell them when the repository wants attribution off. With an API key it is off.
 - **Agents without such a setting** (Codex, Grok and Antigravity) still need the rule
   in words: keep one line in `AGENTS.md`'s commit rules.
 
