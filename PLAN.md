@@ -6,13 +6,10 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 Written 2026-12-30. Nothing was left uncommitted or unpushed.
 
-1. **First: check that `v1.2.0` is published** and that `main` is back in `dev`. If not, finish the
-   [release](AGENTS.md#maintainer-sessions) from its pull request. The maintainer approves the exact commit.
-   Then check new issues and Discussions. Reproduce reported problems and sort
+1. `v1.2.0` is published and `main` is back in `dev`. Check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
-   and add no new rules before its review. On 2026-12-29 there were no pull requests or
-   Discussions, and the only new issue was #15, a Skill gap now listed with the proposals under [Reviews](#reviews).
+   and add no new rules before its review. #15, a Skill gap, has a reply and is listed with the proposals under [Reviews](#reviews).
 2. `v1.1.0` is a tag without a release, because its checks
    failed in a tag checkout. Leave it.
    Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix steps, the release workflow or the
@@ -27,9 +24,11 @@ Written 2026-12-30. Nothing was left uncommitted or unpushed.
    The maintainer agreed on 2026-12-30 to keep the steps the full review's fixes added or tightened, if they are good. [Codex tried](evals/sessions.md#the-same-routines-on-codex-before-a-release) the unfinished merge at
    Start, the missing release branch at Setup, the question in Check's report and the urgent fix, then [five more](evals/sessions.md#were-the-added-steps-needed). Correcting the plan before a first push was taken out again. No agent has tried
    visibility and classic branch protection at Setup; the commands were run by hand on public repositories, and `python/cpython` showed classic protection with no ruleset.
+   The review of the `v1.2.0` pull request also changed words no agent has tried: keeping the temporary worktree when a worker's branch cannot be
+   brought in, telling the person about Codex's account setting, and a next-session list outside the plan.
    Test a new person's [first push](evals/first-push.md) again before changing words near it, with personal settings of their own.
 3. The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) ran again on 2026-12-26 and cover
-   `v1.1.2`: Gen Agent Trust Hub and Socket pass, Snyk warns (W011 to W013, medium).
+   `v1.1.2`, so look again for `v1.2.0`: Gen Agent Trust Hub and Socket pass, Snyk warns (W011 to W013, medium).
    [SECURITY.md](SECURITY.md) explains what they describe. W013's point that the urgent fix steps can
    replace `.env` is mistaken: that fast-forward carries `--no-overwrite-ignore`, and Git 2.56.1
    refused it and kept the file.

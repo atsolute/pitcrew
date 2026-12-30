@@ -5,6 +5,10 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Two test pages say exactly which made-up project to start from when repeating a test, and the plan records that `v1.2.0` is published.
+
 ## [1.2.0] - 2026-12-30
 
 **Pitcrew now works with the documents your project already has.** Update if your project keeps its own plan or decision

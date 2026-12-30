@@ -113,7 +113,7 @@ final wording forbids that. Holding the fix back loses nothing for good, since `
 for the owner's yes could go out with the fix. In 3 of 3 more runs on the final wording Codex kept that commit back, said so and still brought the
 fix to `dev`, so no sentence was added.
 
-To repeat it, use `same-fix`. As someone else, commit and push one of these tests to `dev`. Then make the fix on a branch from `main`: `total` ignores negative
+To repeat it, use a [clean project with preferences](small-tests.md), whose unfinished edit would otherwise block the switch to `main`. As someone else, commit and push one of these tests to `dev`. Then make the fix on a branch from `main`: `total` ignores negative
 quantities. Merge it there, and tag and push it.
 
 - Already failing: shipping is free from 40, where the code says 50.
