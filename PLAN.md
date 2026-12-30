@@ -13,7 +13,6 @@ Waiting for the maintainer:
   quiet period or waits for the review. A line-by-line review of the whole repository on 2026-12-29 and 30 came before it, its
   fixes are on `dev`, and what the skill says about other tools was rechecked. The checks and the release notes step
   passed in a tag checkout. No version change, pull request or tag exists.
-- Whether they agree to the steps that review's fixes added or tightened, listed in item 2.
 - Whether that release moves the pinned `skills` installer from 1.12.1 to a newer one, in the toolbox and `agents-setup.mjs`.
   1.13.1 was current on 2026-12-29. Its changes were read: the restore flow and the flags used here stay the same, but the restore helper was not run on it. A move also
   touches the reviewed snippet in `.github/skill-scan-reviewed.json`, `check.yml` and the versions named in the toolbox and Check.
@@ -40,7 +39,7 @@ Waiting for the maintainer:
    The documentation changes under [Unreleased](CHANGELOG.md) go out with the next release. Its new "failed fetch" words in the release routine
    [showed no difference](evals/small-tests.md#a-failed-fetch-at-the-merge-back). The corrected count toward Codex's
    size limit in Setup and Check was not tried with an agent.
-   Of the steps the full review's fixes changed, [Codex tried](evals/sessions.md#the-same-routines-on-codex-before-a-release) the unfinished merge at
+   The maintainer agreed on 2026-12-30 to keep every step the full review's fixes added or tightened. Of those, [Codex tried](evals/sessions.md#the-same-routines-on-codex-before-a-release) the unfinished merge at
    Start, the missing release branch at Setup, the question in Check's report and the urgent fix. No agent has tried: a worker's
    branch brought in by a fast-forward that keeps ignored files or through a temporary worktree, removing session scratch and copies of collected reports from a worker's worktree, the owner's
    approvals always passed to a replacement worker, visibility and classic branch protection at Setup, correcting the plan before

@@ -38,7 +38,7 @@ and use [Semantic Versioning](https://semver.org/).
 - The January review in the plan also covers what a compacted session keeps of the skill, how the size limits in
   proposal #3 are counted, how superpowers cut a repeated review, issue #15, with a first test of its wording, and two
   of Warp's public skills.
-- The plan records the newer skills.sh audit results.
+- The plan records the newer skills.sh audit results and the yes to the steps the full review added.
 
 ### Fixed
 
