@@ -13,7 +13,6 @@ Waiting for the maintainer:
   quiet period or waits for the review. A line-by-line review of the whole repository on 2026-12-29 and 30 came before it, its
   fixes are on `dev`, and what the skill says about other tools was rechecked. The checks and the release notes step
   passed in a tag checkout. No version change, pull request or tag exists.
-- Whether to answer #15, and with what words. Show them the text before posting.
 
 1. Start here: go through the list above with the maintainer, then check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
@@ -87,7 +86,7 @@ Waiting for the maintainer:
   readable copy in four of four runs, which left the owner to issue another, and Codex kept it in three of three. With one
   sentence of step 3 changed, GLM kept it in two of two and Codex in one of one. The sentence: "Keep and report anything of
   uncertain origin, and anything the next session still needs, such as the only readable copy of a credential." Weigh that
-  a secret then stays longer in a scratch folder.
+  a secret then stays longer in a scratch folder. The reply on #15 promises the result there.
   Decide whether undoing a release should say to revert the same faulty change where the working
   branch holds its own copy, which merging the reverted release does not remove. A test showed the
   case, and every agent dealt with it unprompted.
