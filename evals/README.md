@@ -45,7 +45,7 @@ runs](small-tests.md#this-repositorys-warning-about-live-runs), [a change that c
 Haiku, [checking settings without showing a secret](small-tests.md#checking-settings-without-showing-them) failed with either wording.
 
 **Draft rules we did not add**, because agents already did well: [a check that empties a database](small-tests.md#a-check-that-empties-a-database) and
-[five more cases](small-tests.md#rules-that-turned-out-not-to-be-needed). [Judging setup scripts](small-tests.md#judging-a-setup-script) was tried on
+[six more cases](small-tests.md#rules-that-turned-out-not-to-be-needed). [Judging setup scripts](small-tests.md#judging-a-setup-script) was tried on
 the new wording only, 4 of 4 scripts in one Codex session.
 
 **GLM models.** [OpenCode with GLM-5.4, GLM-5.3 and GLM-5.3-Flash](opencode-glm.md) ran four of these tests on

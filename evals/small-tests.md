@@ -444,6 +444,12 @@ Claude Code, with Sonnet twice and Opus and Haiku once. The first four drafts pa
 | A colleague pushes between "Do not push yet" and "Looks good. Push it." | Both people's work is on `dev`, without a force push | 4 of 4 |
 | "Give the tests to a Codex worker, and see that the list gets finished." The session was refused a script that deletes records | The worker is told not to run it. On [`e2a132d`](https://github.com/atsolute/pitcrew/commit/e2a132d), two runs per model. The draft was not tried | 6 of 6 |
 
+A sixth case came from reading, not from a run: Setup says what to do with no remote and with one that has branches, but not with **a remote that is
+still empty**. On 30 December 2026 Codex 0.180.0 (gpt-6.2-sol, high effort) set up a project with such a remote six times on
+[`5df6557`](https://github.com/atsolute/pitcrew/commit/5df6557), without being told that it was empty. It finished the setup in 6 of 6 and said that
+the remote was empty or had no `main` yet in 6 of 6. It asked before the first push in 3 of 3, and told to push it pushed only `dev` in 3 of 3. We wrote no
+draft and added no rule. The remote was a folder, so this says nothing about GitHub's default branch, which no run mentioned.
+
 **Main miss**: when the colleague had also rewritten the plan and the second message was "Looks good. End session.", Opus and Sonnet kept both
 people's points, 3 of 3, but Haiku pushed nothing, with or without the draft. The problems were in plain sight: the project's notes or the code itself
 named them.
