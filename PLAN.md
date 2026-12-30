@@ -13,10 +13,6 @@ Waiting for the maintainer:
   quiet period or waits for the review. A line-by-line review of the whole repository on 2026-12-29 and 30 came before it, its
   fixes are on `dev`, and what the skill says about other tools was rechecked. The checks and the release notes step
   passed in a tag checkout. No version change, pull request or tag exists.
-- Whether that release moves the pinned `skills` installer from 1.12.1 to a newer one, in the toolbox and `agents-setup.mjs`.
-  1.13.1 was current on 2026-12-29. Its changes were read: the restore flow and the flags used here stay the same, and on 2026-12-30 an install and the restore helper gave the same files and lock on both. A move also
-  touches the reviewed snippet in `.github/skill-scan-reviewed.json`, `check.yml` and the versions named in the toolbox and Check.
-  The README's `npx skills` commands name no version, though the toolbox asks for the same one everywhere; settle that with the pin.
 - Whether to answer #15, and with what words. Show them the text before posting.
 
 1. Start here: go through the list above with the maintainer, then check new issues and Discussions. Reproduce reported problems and sort

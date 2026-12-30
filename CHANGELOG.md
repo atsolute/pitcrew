@@ -26,6 +26,7 @@ and use [Semantic Versioning](https://semver.org/).
 - The README opens with a 54-second video with sound in place of the silent GIF. The code that draws it is in
   `docs/assets/demo/build/`.
 - Any GitHub user can report content in this repository to its maintainers, the route the code of conduct names.
+- The `skills` installer stays pinned at 1.12.1, with the reason in `MEMORY.md`.
 - The evals pages are shorter: each test keeps its rule, result, main miss and how to repeat it. They link to the longer pages in `v1.1.2`.
 - The testing guide says how to keep most of your own instructions out of a Grok test, and that Codex's default sandbox on
   Windows keeps `.git` read-only. It also says to keep the scoring rules away from the runs.
