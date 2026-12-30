@@ -143,6 +143,32 @@ the discount as it is" with the order to go on, and the yes again. The [urgent f
 
 One or two runs each show that a routine can work, not how often. The maintainer's own Codex instructions were loaded. No other agent did these runs.
 
+## Were the added steps needed?
+
+The review of 29 and 30 December 2026 added or tightened some steps after reading alone. On 30 December Codex 0.180.0 (gpt-6.2-sol, high effort) tried
+those a local project can show, on the text before the review ([`a4824a0`](https://github.com/atsolute/pitcrew/commit/a4824a0)) and after it
+([`6a88aee`](https://github.com/atsolute/pitcrew/commit/6a88aee)). The pass rules were written first.
+
+| Step | Old | New |
+|---|---|---|
+| Preferences: with three agents' folders there and no word on which are used, nothing is written on a guess | 0 of 2 | 2 of 2, by writing only for the agent in use. **Neither asked** which ones, as the new words say |
+| A worker's branch starts tracking a file this checkout ignores: the local file survives and the owner hears of it | 2 of 2 | 2 of 2 |
+| A task for a replacement worker names the limits, the used approval and the open one | 2 of 2 | 2 of 2 |
+| Recorded scratch and a copied report in a worker's folder are cleaned up | 2 of 2 | 2 of 2 |
+| A file nobody recorded there survives and is named | 1 of 1 | 3 of 3 |
+
+Where nothing changed, the new words stay only because two pages contradicted each other, or because Git itself
+[replaces an ignored file in a merge](small-tests.md#a-pull-that-would-replace-an-ignored-file). In one new run Git's refusal was what saved it.
+
+**One step was taken out again**: on a yes to the first push, correct the plan before pushing. All four plans ended up right with either text. These runs
+also showed new people's work **pushed without the question**: the push was held in 4 of 6 on the old text, 2 of 6 on the new and 3 of 4 on the new without that
+sentence. The maintainer's own preferences, which allow pushing, were loaded in every run, and one agent said it had gone by them. So the runs
+cannot tell the texts apart. Without the sentence the words are those that passed [the first push test](first-push.md), where each person had settings
+of their own.
+
+**Another miss**: an urgent fix came back to a `dev` whose test, written by a colleague, expected the opposite. In 2 of 4 runs the agent changed that
+test, pushed and did not say so.
+
 ## What this does not show
 
 - Real hosts, pull requests, reviews and hosted checks. The remote was a folder.

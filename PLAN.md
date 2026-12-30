@@ -14,10 +14,11 @@ Waiting for the maintainer:
   fixes are on `dev`, and what the skill says about other tools was rechecked. The checks and the release notes step
   passed in a tag checkout. No version change, pull request or tag exists.
 - Whether that release moves the pinned `skills` installer from 1.12.1 to a newer one, in the toolbox and `agents-setup.mjs`.
-  1.13.1 was current on 2026-12-29. Its changes were read: the restore flow and the flags used here stay the same, but the restore helper was not run on it. A move also
+  1.13.1 was current on 2026-12-29. Its changes were read: the restore flow and the flags used here stay the same, and on 2026-12-30 an install and the restore helper gave the same files and lock on both. A move also
   touches the reviewed snippet in `.github/skill-scan-reviewed.json`, `check.yml` and the versions named in the toolbox and Check.
   The README's `npx skills` commands name no version, though the toolbox asks for the same one everywhere; settle that with the pin.
-- Two questions from the full review. May the push that brings an urgent fix back to the working branch go out while a check there is red? Where should conduct
+- Two questions from the full review. May the push that brings an urgent fix back to the working branch go out while a check there is red?
+  On 2026-12-30 Codex held it in 3 of 3 runs, so the shared working branch went without a fix that was already released. With a draft sentence it arrived in 3 of 3. Where should conduct
   reports go: [the conduct page](CODE_OF_CONDUCT.md) sends them to GitHub's Report content, and this repository does not accept content
   reports for its moderators, which only the maintainer can turn on?
 - Whether to answer #15, and with what words. Show them the text before posting.
@@ -38,11 +39,10 @@ Waiting for the maintainer:
    The documentation changes under [Unreleased](CHANGELOG.md) go out with the next release. Its new "failed fetch" words in the release routine
    [showed no difference](evals/small-tests.md#a-failed-fetch-at-the-merge-back). The corrected count toward Codex's
    size limit in Setup and Check was not tried with an agent.
-   The maintainer agreed on 2026-12-30 to keep every step the full review's fixes added or tightened. Of those, [Codex tried](evals/sessions.md#the-same-routines-on-codex-before-a-release) the unfinished merge at
-   Start, the missing release branch at Setup, the question in Check's report and the urgent fix. No agent has tried: a worker's
-   branch brought in by a fast-forward that keeps ignored files or through a temporary worktree, removing session scratch and copies of collected reports from a worker's worktree, the owner's
-   approvals always passed to a replacement worker, visibility and classic branch protection at Setup, correcting the plan before
-   a first push that has just been allowed, and the preferences question about which agents someone uses.
+   The maintainer agreed on 2026-12-30 to keep the steps the full review's fixes added or tightened, if they are good. [Codex tried](evals/sessions.md#the-same-routines-on-codex-before-a-release) the unfinished merge at
+   Start, the missing release branch at Setup, the question in Check's report and the urgent fix, then [five more](evals/sessions.md#were-the-added-steps-needed). Correcting the plan before a first push was taken out again. No agent has tried
+   visibility and classic branch protection at Setup; the commands were run by hand on public repositories, and `python/cpython` showed classic protection with no ruleset.
+   Test a new person's [first push](evals/first-push.md) again before changing words near it, with personal settings of their own.
 3. The [skills.sh audits](https://skills.sh/atsolute/pitcrew/pitcrew) ran again on 2026-12-26 and cover
    `v1.1.2`: Gen Agent Trust Hub and Socket pass, Snyk warns (W011 to W013, medium).
    [SECURITY.md](SECURITY.md) explains what they describe. W013's point that the urgent fix steps can
@@ -96,6 +96,8 @@ Waiting for the maintainer:
   sentence of step 3 changed, GLM kept it in two of two and Codex in one of one. The sentence: "Keep and report anything of
   uncertain origin, and anything the next session still needs, such as the only readable copy of a credential." Weigh that
   a secret then stays longer in a scratch folder.
+  Decide whether an urgent fix that breaks a colleague's test on the working branch needs a rule: in 2 of 4 runs the agent changed
+  the test, pushed and [did not say so](evals/sessions.md#were-the-added-steps-needed).
   Decide whether undoing a release should say to revert the same faulty change where the working
   branch holds its own copy, which merging the reverted release does not remove. A test showed the
   case, and every agent dealt with it unprompted.

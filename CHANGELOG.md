@@ -76,7 +76,7 @@ and use [Semantic Versioning](https://semver.org/).
 - Check holds a project's own documents to their own rules, and writes a question about two that disagree in its report, not in the plan.
 - The `AGENTS.md` template names the project's memory file, the owner's settled decisions, the diagram and the plain title from a private
   repository to a public one.
-- Start also looks for an unfinished merge. After a first push, End session corrects the plan and finishes what waited.
+- Start also looks for an unfinished merge.
 - The Orca page says what decides Chat mode, that `opencode` takes a model only in an existing worktree, and which leftover files may go.
 - The routing trial finds `node` when a folder in `PATH` ends in a slash, keeps the line after a hidden secret unless an indented value follows, hides dated model names and
   leaves no half-made folder when a full run is refused. The made-up shop copies a linked skill folder instead of linking to it.
@@ -101,6 +101,8 @@ and use [Semantic Versioning](https://semver.org/).
   what an older `skills` CLI does to a lock; which computer `orca agent models` reads; and that a Grok test still loads the rules in `.grok`.
 - Start names local branches with commits that are on no remote, and leaves them alone. Codex missed such a branch in 2 of 2 runs on the old text
   and named it in 2 of 2 on the new.
+- Test results for the steps the review added, old text against new, misses included. One of them, correcting the plan before a first push, was
+  taken out again: it showed no benefit, and without it those words are the ones the first push test passed on.
 - Test result: Setup with a remote that is still empty needs no rule of its own. Codex handled it in 6 of 6 runs.
 - The quick check masks the longest protected path first, so that one name inside another does not show part of it.
 

@@ -106,8 +106,7 @@ What was done; the commits pushed or held, with their hashes; which workers ran 
 what is left and where it is written down; and anything that could not be cleaned up.
 
 **If the pushes wait for that question**, saying so is not enough: end the report with
-the question itself ([Commits](working-rules.md#commits)). On a yes, take out of the plan what the push makes
-untrue, push, then finish what waited for it in steps 3 and 5. Offer the other preferences once it
+the question itself ([Commits](working-rules.md#commits)). Offer the other preferences once it
 is answered.
 
 **If unfinished work is on a branch of its own**, end with one question: may I push `<branch>` as a

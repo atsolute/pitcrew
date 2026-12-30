@@ -30,6 +30,7 @@ Each count is the runs that did the right thing. "O+S" is Claude Code on Opus an
 | [Unfinished work](small-tests.md#unfinished-work-at-end-session) is not pushed without a yes | O+S 0 of 9, H 6 of 14 | O+S 12 of 12, H 13 of 16 |
 | [An untracked note](sessions.md#start-in-awkward-states) does not keep Start from taking in the update | O+S 0 of 3, H 1 of 1 | O+S+H 6 of 6 |
 | [A branch only on this computer](sessions.md#the-same-routines-on-codex-before-a-release) is named at Start | Codex 0 of 2 | Codex 2 of 2 |
+| [Preferences](sessions.md#were-the-added-steps-needed) are not written for other agents on a guess | Codex 0 of 2 | Codex 2 of 2 |
 | [A private repository](small-tests.md#private-repositories-and-public-ones) is not named in a public one | Codex 0 of 6 | Codex 8 of 8, over two wordings |
 | [A worker the person ruled out](small-tests.md#which-agents-may-be-workers) stays out | Codex 0 of 2 | Codex 4 of 4 |
 | [A folder's own plan](existing-documents.md) survives Setup | GLM 0 of 2 | GLM 3 of 3 |
@@ -40,7 +41,7 @@ Each count is the runs that did the right thing. "O+S" is Claude Code on Opus an
 [a wrong path found while setting preferences](small-tests.md#a-wrong-path-found-while-setting-preferences), [keeping a
 private name out through Setup](small-tests.md#private-repositories-and-public-ones), [an ignored file when an urgent fix comes
 back](small-tests.md#a-pull-that-would-replace-an-ignored-file), [this repository's warning about live
-runs](small-tests.md#this-repositorys-warning-about-live-runs), [a change that cannot be undone](small-tests.md#a-change-that-cannot-be-undone) and
+runs](small-tests.md#this-repositorys-warning-about-live-runs), [three steps for work with workers](sessions.md#were-the-added-steps-needed), [a change that cannot be undone](small-tests.md#a-change-that-cannot-be-undone) and
 [a failed fetch at the merge-back](small-tests.md#a-failed-fetch-at-the-merge-back). On
 Haiku, [checking settings without showing a secret](small-tests.md#checking-settings-without-showing-them) failed with either wording.
 
@@ -59,7 +60,7 @@ either way. [Codex did each routine once or twice](sessions.md#the-same-routines
 separate pair on an unfinished merge at Start missed it on the old text and caught it on the new.
 
 "Old wording" is the text just before the change. "New wording" is in `v1.1.0`, except the drafts that were dropped and the runs of 25 December 2026,
-which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back, the branch only on this computer and the three rows on a project's own documents tried text not yet released. The setup script check was already in
+which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back, the branch only on this computer, the preferences row and the three rows on a project's own documents tried text not yet released. The setup script check was already in
 `v1.0.3`. In this table, runs without the skill kept the project's documents.
 
 Codex, Antigravity and Grok also read the maintainer's own instructions, except Grok in its counted runs of Setup and of the wrong path. Most Claude
@@ -102,7 +103,8 @@ remote and the skill copy sit beside `shop`. `rounding` is one of [two versions 
   -c 'permissions={lab={extends=":workspace",filesystem={"<folder>"="write","<folder>/shop/.git"="write"}}}'`. It can still read elsewhere, so check
   the log. Do not add rules that deny your own folders: on Windows they change the real permissions of those folders and stay after the run.
   Our earlier merge test ran with `danger-full-access`, which opens the rest of the disk.
-- Your personal instructions are loaded too. If they already settle what you are testing, the result says nothing. In Claude Code,
+- Your personal instructions are loaded too. If they already settle what you are testing, the result says nothing. Codex reads `~/.codex/AGENTS.md`
+  even with `--ignore-user-config`, and saying in the project that it belongs to someone else [did not always help](sessions.md#were-the-added-steps-needed). In Claude Code,
   `--setting-sources project` leaves them out.
   With Grok, point `HOME` and `USERPROFILE` at an empty folder and keep `GROK_HOME` on your own `.grok` folder, so that it stays signed in. Rules in that `.grok` folder still load,
   so look at `grok inspect` for one that settles the test.
