@@ -130,6 +130,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   with the problem, the evidence and a recommendation, after checking that none covers it.
   Small corrections go straight to `dev`. Maintainers of popular skill repositories mostly
   use issues on their own work this way, and it keeps the list actionable.
+- Before proposing a new rule or step, check how others handle it and whether it is needed, then recommend yes or no.
+  Add it only when a test shows the need, so that the routines stay short.
 - Prepare an outside [lesson](skills/pitcrew/references/learning.md) in the same
   session, even with write access. Show the full anonymised Skill gap title, body
   and public address to the maintainer of the source repository (its owner).
