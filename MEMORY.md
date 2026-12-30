@@ -93,6 +93,11 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   names it with `-C`, because a command that only says "there" can run in the checkout. The path
   must be new: when `git worktree add` fails on an existing checkout, the merge runs in that one.
 
+- A failure the working branch already had does not hold the fix's way back. The release steps said to bring it back at once and the working rules
+  said to hold it, and agents held it. A failure the fix brings still holds it, and the test is not changed to get past it, because
+  a first draft let one agent do that unsaid. [Chromium](https://github.com/chromium/chromium/blob/main/docs/gardener.md)
+  lets only fixes for the breakage in while its tree is closed. We allow this one more because the fix is already released.
+
 ### Tool updates
 
 - Orca changes almost daily and users update Pitcrew by hand, so no release can keep every

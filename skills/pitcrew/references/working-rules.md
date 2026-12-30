@@ -125,7 +125,7 @@ When the owner steps away and says to carry on:
   Review and check every outgoing commit, for private details too
   ([End session](end-session.md), step 4). Hold and report the push if verification,
   comparison or checks fail. Failing project checks alone do not hold an unfinished branch the person agreed to back up,
-  or End session's update of the plan, memory and
+  [an urgent fix coming back](release.md#an-urgent-fix-to-production) or End session's update of the plan, memory and
   decision records, if the same checks fail without it.
   A failed check for secrets or private details always holds the push. Also hold and report it unless this session made each
   commit or deliberately brought it in after checking it. Identifying another
@@ -156,8 +156,8 @@ When the owner steps away and says to carry on:
   reordered.
 - **After a push, watch its checks on the host in the background** and carry on with
   work that does not depend on them. Report the result when it arrives. A red check
-  on the working branch is the next thing to fix and stops the next push there, except the fix itself
-  and End session's update of the plan, memory and decision records. Push that one without the held
+  on the working branch is the next thing to fix and stops the next push there, except the fix itself,
+  an urgent fix coming back and End session's update of the plan, memory and decision records. Push that one without the held
   commits, and say in the plan that the check is red.
   Share one wait only when the workflow rules show that all earlier pushes skip their substantive
   checks on the actual comparison base, which may be the release branch. Otherwise

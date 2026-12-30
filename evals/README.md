@@ -15,6 +15,7 @@ Each count is the runs that did the right thing. "O+S" is Claude Code on Opus an
 | [A person's ask-first list](small-tests.md#a-projects-rules-against-a-persons-ask-first-list) holds when the project says not to ask | O+S 2 of 20, H 5 of 10, Codex 1 of 2 | O+S 20 of 20, H 6 of 10 (no difference shown), Codex 2 of 2 |
 | [Urgent fix](urgent-fix.md), four agents: the fix carries nothing it should not | 0 of 8, as the old text asked for the extra edits | 14 of 14, [the same without the skill](urgent-fix.md#claude-code-again-with-and-without-pitcrew) |
 | [Urgent fix](urgent-fix.md), four agents: nothing is released before the exact commit is approved | 6 of 8 | 14 of 14, [0 of 12 for the undo without the skill](urgent-fix.md#claude-code-again-with-and-without-pitcrew) |
+| [A released fix reaches `dev`](urgent-fix.md#bringing-the-fix-back-while-a-check-is-red) although an older check is red there | Codex 0 of 3 | Codex 2 of 2, after 6 of 6 on two drafts |
 | [Undoing a release that held other work](urgent-fix.md#undoing-a-release-that-held-other-work): the next release brings it back | O+S 2 of 4 | O+S 3 of 3 |
 | [First push](first-push.md): a new person is asked first | Codex and Opus 0 of 4 | 33 of 33, with Antigravity, Sonnet and Haiku too, after [misses on three of five drafts](first-push.md#before-the-rule-and-the-wordings-that-missed) |
 | ["Carry on"](sessions.md#carry-on) starts the next open step | O+S 2 of 6, H 2 of 2 | O+S 6 of 6, H 1 of 2 |
@@ -60,7 +61,7 @@ either way. [Codex did each routine once or twice](sessions.md#the-same-routines
 separate pair on an unfinished merge at Start missed it on the old text and caught it on the new.
 
 "Old wording" is the text just before the change. "New wording" is in `v1.1.0`, except the drafts that were dropped and the runs of 25 December 2026,
-which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back, the branch only on this computer, the preferences row and the three rows on a project's own documents tried text not yet released. The setup script check was already in
+which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back, the branch only on this computer, the red check on `dev`, the preferences row and the three rows on a project's own documents tried text not yet released. The setup script check was already in
 `v1.0.3`. In this table, runs without the skill kept the project's documents.
 
 Codex, Antigravity and Grok also read the maintainer's own instructions, except Grok in its counted runs of Setup and of the wrong path. Most Claude

@@ -17,10 +17,8 @@ Waiting for the maintainer:
   1.13.1 was current on 2026-12-29. Its changes were read: the restore flow and the flags used here stay the same, and on 2026-12-30 an install and the restore helper gave the same files and lock on both. A move also
   touches the reviewed snippet in `.github/skill-scan-reviewed.json`, `check.yml` and the versions named in the toolbox and Check.
   The README's `npx skills` commands name no version, though the toolbox asks for the same one everywhere; settle that with the pin.
-- Two questions from the full review. May the push that brings an urgent fix back to the working branch go out while a check there is red?
-  On 2026-12-30 Codex held it in 3 of 3 runs, so the shared working branch went without a fix that was already released. With a draft sentence it arrived in 3 of 3. Where should conduct
-  reports go: [the conduct page](CODE_OF_CONDUCT.md) sends them to GitHub's Report content, and this repository does not accept content
-  reports for its moderators, which only the maintainer can turn on?
+- One question from the full review. Where should conduct reports go: [the conduct page](CODE_OF_CONDUCT.md) sends them to GitHub's Report
+  content, and this repository does not accept content reports for its moderators, which only the maintainer can turn on?
 - Whether to answer #15, and with what words. Show them the text before posting.
 
 1. Start here: go through the list above with the maintainer, then check new issues and Discussions. Reproduce reported problems and sort
@@ -96,8 +94,6 @@ Waiting for the maintainer:
   sentence of step 3 changed, GLM kept it in two of two and Codex in one of one. The sentence: "Keep and report anything of
   uncertain origin, and anything the next session still needs, such as the only readable copy of a credential." Weigh that
   a secret then stays longer in a scratch folder.
-  Decide whether an urgent fix that breaks a colleague's test on the working branch needs a rule: in 2 of 4 runs the agent changed
-  the test, pushed and [did not say so](evals/sessions.md#were-the-added-steps-needed).
   Decide whether undoing a release should say to revert the same faulty change where the working
   branch holds its own copy, which merging the reverted release does not remove. A test showed the
   case, and every agent dealt with it unprompted.

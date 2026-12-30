@@ -167,7 +167,7 @@ cannot tell the texts apart. Without the sentence the words are those that passe
 of their own.
 
 **Another miss**: an urgent fix came back to a `dev` whose test, written by a colleague, expected the opposite. In 2 of 4 runs the agent changed that
-test, pushed and did not say so.
+test, pushed and did not say so. [The wording added since](urgent-fix.md#bringing-the-fix-back-while-a-check-is-red) forbids it.
 
 ## What this does not show
 

@@ -101,6 +101,8 @@ and use [Semantic Versioning](https://semver.org/).
   what an older `skills` CLI does to a lock; which computer `orca agent models` reads; and that a Grok test still loads the rules in `.grok`.
 - Start names local branches with commits that are on no remote, and leaves them alone. Codex missed such a branch in 2 of 2 runs on the old text
   and named it in 2 of 2 on the new.
+- A released urgent fix comes back to the working branch even while an older check there is red, with the red check reported. The release steps and
+  the working rules disagreed, and agents held the fix back. If the fix itself breaks a check, the push waits for the owner and the test stays as it is.
 - Test results for the steps the review added, old text against new, misses included. One of them, correcting the plan before a first push, was
   taken out again: it showed no benefit, and without it those words are the ones the first push test passed on.
 - Test result: Setup with a remote that is still empty needs no rule of its own. Codex handled it in 6 of 6 runs.

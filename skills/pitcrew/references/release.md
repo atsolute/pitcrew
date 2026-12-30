@@ -109,8 +109,9 @@ next release can undo the fix. A real merge replaces ignored files such as `.env
    the released fix, and commit with `git -C <path> commit -F <file>`.
 3. In your checkout, still on `<working>`, run `git merge --ff-only --no-overwrite-ignore <commit>`,
    where `<commit>` is what `git -C <path> rev-parse HEAD` prints.
-4. Confirm `git merge-base --is-ancestor <merge> <working>`. Then check and push,
-   remove the temporary worktree and delete the hotfix branch.
+4. Confirm `git merge-base --is-ancestor <merge> <working>`. Then check and push. A failure that `<working>` already
+   had without the fix does not hold this push: report it, and run the checks it hides. A failure the fix brings
+   holds it: ask the owner, and do not change the test to get past it. Then remove the temporary worktree and delete the hotfix branch.
 
 If the fetch fails, Git refuses to switch or fast-forward, or step 4's confirmation fails, stop and
 report. Keep any temporary worktree and name
