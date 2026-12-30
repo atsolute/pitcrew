@@ -10,7 +10,7 @@ used.
 matches the installed version. This file adds the method's own rules, what that guide leaves
 out and [known Orca problems](#known-orca-problems).
 
-**Checked through Orca 1.4.326** (guide, help, release notes, cited issues and the installed
+**Checked through Orca 1.4.327** (guide, help, release notes, cited issues and the installed
 build). If `orca --version` differs, details here may not fit. Where the two differ on how a
 command behaves, the installed guide and help win. Our rules on worker agents, owner decisions,
 checking claims and cleanup hold on every version.

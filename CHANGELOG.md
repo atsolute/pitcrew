@@ -31,7 +31,7 @@ and use [Semantic Versioning](https://semver.org/).
 - The routing trial gives the agents the same limits wherever a CLI has the switch. Its scoring packets hide more of
   which agent wrote a run, settings paths included.
 - The routing trial's guide pins the release under test and records what a Windows Sandbox guest did and did not show.
-- The Orca page is checked through 1.4.326. The start receipt now names a new worktree's base ref, so that known problem
+- The Orca page is checked through 1.4.327. The start receipt now names a new worktree's base ref, so that known problem
   is gone. From 1.4.324 an Antigravity worker or `orca agent launch` on this machine can use `xhigh` where the
   model lists it, while Antigravity Chat uses a personal Google account. From 1.4.326 `opencode2` takes `--model` in
   Chat mode. The page also says where Orca explains how to stop an abandoned worker.
