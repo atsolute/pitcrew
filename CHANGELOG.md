@@ -99,6 +99,8 @@ and use [Semantic Versioning](https://semver.org/).
 - Facts about other programs, checked at their source: repairing an old GitHub CLI install means moving the old copy away first, because `--force` keeps
   files only that copy had; `gh skill` installs the latest release, not `main`; when a pull request needs the `workflow` scope; what switches the audits off;
   what an older `skills` CLI does to a lock; which computer `orca agent models` reads; and that a Grok test still loads the rules in `.grok`.
+- Start names local branches with commits that are on no remote, and leaves them alone. Codex missed such a branch in 2 of 2 runs on the old text
+  and named it in 2 of 2 on the new.
 - The quick check masks the longest protected path first, so that one name inside another does not show part of it.
 
 ## [1.1.2] - 2026-12-25

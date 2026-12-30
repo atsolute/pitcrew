@@ -59,6 +59,10 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   [direnv](https://direnv.net/man/direnv.1.html), which loads no new file until someone allows it, and of
   [mise's paranoid mode](https://mise.jdx.dev/paranoid.html), which asks again after any edit.
   Ordinary lock file updates are only reported, so that Start stays quick.
+- Start names local branches whose commits are on no remote, because a session cut off early leaves its work there and only Check
+  looked for it. It does no more than name them: a branch that was squash-merged, or that another session is using, looks the same.
+  Git's manual [has the command](https://git-scm.com/docs/git-log#_examples), and
+  [multi-git-status](https://github.com/fboender/multi-git-status#readme) marks such branches too.
 - A session opened with "carry on" starts the first planned step that needs nothing from the owner. The words already
   say what they want, and a report alone made them ask twice. They approve nothing else, and the session
   stops where Start would find another session's commits. Others go on without a check-in too:

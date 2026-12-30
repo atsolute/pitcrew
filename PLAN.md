@@ -17,7 +17,7 @@ Waiting for the maintainer:
   1.13.1 was current on 2026-12-29. Its changes were read: the restore flow and the flags used here stay the same, but the restore helper was not run on it. A move also
   touches the reviewed snippet in `.github/skill-scan-reviewed.json`, `check.yml` and the versions named in the toolbox and Check.
   The README's `npx skills` commands name no version, though the toolbox asks for the same one everywhere; settle that with the pin.
-- Four questions from the full review. Should Start name local branches that are on no remote? Should Setup treat an empty remote like
+- Three questions from the full review. Should Setup treat an empty remote like
   no remote? May the push that brings an urgent fix back to the working branch go out while a check there is red? Where should conduct
   reports go: [the conduct page](CODE_OF_CONDUCT.md) sends them to GitHub's Report content, and this repository does not accept content
   reports for its moderators, which only the maintainer can turn on?

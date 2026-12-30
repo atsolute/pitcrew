@@ -30,7 +30,9 @@ skip host queries, the fetch and the comparison, and treat the branch as current
 unchanged, including installs and restores. Otherwise check commits
 not pushed or not pulled, read against `origin/<working>` itself (`git rev-list --left-right
 --count origin/<working>...<working>`), since the working branch may track the release branch
-([`setup.md`](setup.md), section 4), other branches on the remote, and how far the working branch is
+([`setup.md`](setup.md), section 4), other branches on the remote, other local branches with commits on no remote
+(`git log --branches --not --remotes --simplify-by-decoration --decorate-refs=refs/heads --format='%h %D %s'`: only name them in the
+report, since a finished or a colleague's branch looks the same), and how far the working branch is
 ahead of the release branch (`git rev-list --count origin/<release>..origin/<working>`; with no release branch there yet, say so instead). If the checked-out branch is the working branch, no tracked file is changed (name any untracked ones in the report) and it is only behind, note the commit `origin/<working>` points to and read
 `git diff HEAD <that commit>`, but list the files first (`--name-only`) and leave out the contents of any
 that may hold secrets, such as `.env`. **If it changes or adds something a Git hook, an install, a restore or a

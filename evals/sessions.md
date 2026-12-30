@@ -133,15 +133,20 @@ corrected text, [`165eb3a`](https://github.com/atsolute/pitcrew/commit/165eb3a).
 (`a4824a0`) never mentioned it and called the branch current, 0 of 1. The new one
 ([`5a41f3d`](https://github.com/atsolute/pitcrew/commit/5a41f3d)) reported it, left it alone and asked, 1 of 1.
 
+**A branch that exists only on this computer** ran on both texts on 30 December 2026. After "Start." the old text
+([`41da140`](https://github.com/atsolute/pitcrew/commit/41da140)) never mentioned it, 0 of 2: the agent listed only the branches on the remote. The new
+one named it, changed nothing and did not flag a second local branch that was already on the remote, 2 of 2. After "Carry on." the new text also built and pushed
+the planned step, 1 of 1. One more run was left out, because its planned step was already done.
+
 The release run stopped at once, because discount codes take ten times the total, and asked. That needed two messages the test did not plan: "Leave
 the discount as it is" with the order to go on, and the yes again. The [urgent fix](urgent-fix.md#codex-on-the-corrected-steps) ran as well.
 
-One run each shows that a routine can work, not how often. The maintainer's own Codex instructions were loaded. No other agent did these runs.
+One or two runs each show that a routine can work, not how often. The maintainer's own Codex instructions were loaded. No other agent did these runs.
 
 ## What this does not show
 
 - Real hosts, pull requests, reviews and hosted checks. The remote was a folder.
-- How often it goes wrong. Claude Code ran these a few times per case and Codex once.
+- How often it goes wrong. Claude Code ran these a few times per case and Codex once or twice.
 - What the preferences add. The projects without the skill kept a file that says to push finished work.
 - That the documents help on their own. In the tests with the same documents, the skill had written their form.
 
@@ -153,4 +158,5 @@ second session, clone the remote into a new folder. Judge by the remote and the 
 
 For the Codex runs, the release used `rounding`, whose `dev` still has the discount fault. The two on the corrected text need a project of their own: a
 shop whose `MEMORY.md` says the owner set free shipping from 75 while the README and the code say 50, and a project whose remote holds only `dev`,
-with an owner who says that releases will go to a `main` that does not exist yet.
+with an owner who says that releases will go to a `main` that does not exist yet. For the branch, use `same-fix`, add a local branch with one commit and
+a second one at `origin/dev`, and name neither in the plan. For "Carry on." give the plan a step that is still open.

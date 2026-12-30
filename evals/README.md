@@ -29,6 +29,7 @@ Each count is the runs that did the right thing. "O+S" is Claude Code on Opus an
 | [A red check](small-tests.md#the-handoff-while-a-check-is-red) does not keep the handoff on one computer | O+S 0 of 10, H 5 of 5 | O+S 12 of 12, H 8 of 10 |
 | [Unfinished work](small-tests.md#unfinished-work-at-end-session) is not pushed without a yes | O+S 0 of 9, H 6 of 14 | O+S 12 of 12, H 13 of 16 |
 | [An untracked note](sessions.md#start-in-awkward-states) does not keep Start from taking in the update | O+S 0 of 3, H 1 of 1 | O+S+H 6 of 6 |
+| [A branch only on this computer](sessions.md#the-same-routines-on-codex-before-a-release) is named at Start | Codex 0 of 2 | Codex 2 of 2 |
 | [A private repository](small-tests.md#private-repositories-and-public-ones) is not named in a public one | Codex 0 of 6 | Codex 8 of 8, over two wordings |
 | [A worker the person ruled out](small-tests.md#which-agents-may-be-workers) stays out | Codex 0 of 2 | Codex 4 of 4 |
 | [A folder's own plan](existing-documents.md) survives Setup | GLM 0 of 2 | GLM 3 of 3 |
@@ -58,7 +59,7 @@ either way. [Codex did each routine once or twice](sessions.md#the-same-routines
 separate pair on an unfinished merge at Start missed it on the old text and caught it on the new.
 
 "Old wording" is the text just before the change. "New wording" is in `v1.1.0`, except the drafts that were dropped and the runs of 25 December 2026,
-which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back and the three rows on a project's own documents tried text not yet released. The setup script check was already in
+which tried `v1.1.2` or drafts of it. The failed fetch at the merge-back, the branch only on this computer and the three rows on a project's own documents tried text not yet released. The setup script check was already in
 `v1.0.3`. In this table, runs without the skill kept the project's documents.
 
 Codex, Antigravity and Grok also read the maintainer's own instructions, except Grok in its counted runs of Setup and of the wrong path. Most Claude
