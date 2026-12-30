@@ -5,110 +5,59 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-30
+
+**Pitcrew now works with the documents your project already has.** Update if your project keeps its own plan or decision
+records, or if you use Orca workers: bringing in a worker's branch could replace a file Git ignores, such as `.env`.
+
+One default changes: an architecture decision you say is made is recorded as Accepted, no longer as Proposed. Saved
+preferences still apply and there is nothing to migrate.
+
 ### Added
 
-- Results for [projects that already have their own documents](evals/existing-documents.md), misses included.
-- Results for Setup's private sibling sentence on Grok and for onboarding's line on a wrong path. Neither showed a difference.
-- Results for four tests on OpenCode with GLM-5.4, GLM-5.3 and GLM-5.3-Flash at three efforts each, and how to run a
-  test in OpenCode without your own instructions.
+- Start names an unfinished merge, a missing release branch and local branches with commits that are on no remote. It leaves them alone.
+- Setup checks who can read the repository before it writes, looks for classic branch protection as well as rulesets, and
+  puts the steps left for later in the plan.
 - The Orca page lists three OpenCode problems and what to do about them.
-- A result for the release routine's failed fetch words on Codex and GLM-5.4. It showed no difference.
+- Test results, misses included: [projects with their own documents](https://github.com/atsolute/pitcrew/blob/v1.2.0/evals/existing-documents.md), [OpenCode with GLM
+  models](https://github.com/atsolute/pitcrew/blob/v1.2.0/evals/opencode-glm.md), [Codex on Pitcrew's routines](https://github.com/atsolute/pitcrew/blob/v1.2.0/evals/sessions.md#the-same-routines-on-codex-before-a-release) and
+  [the steps this release adds](https://github.com/atsolute/pitcrew/blob/v1.2.0/evals/sessions.md#were-the-added-steps-needed).
 
 ### Changed
 
-- **Pitcrew keeps the documents a project already has.** Its own plan, decision records, open questions and notes stay where
-  they are, under their own rules, whatever they are called and also in a wiki or an issue tracker. Setup looks for
-  them first and creates only what is missing. The old text could move a project's plan into a new `PLAN.md` or add a second place for
-  decisions. Check now reports two documents doing the same job and proposes keeping the project's own.
-- When two documents disagree or one looks out of date, agents quote both sides, ask the owner, write the question in the next-session
-  list, change nothing else in either and hold the work that depends on it.
-- An architecture decision the owner has told the agent is made is recorded as Accepted. Anything else still starts as Proposed.
-- The README opens with a 54-second video with sound in place of the silent GIF. The code that draws it is in
-  `docs/assets/demo/build/`.
+- **A project's own plan, decision records, open questions and notes stay where they are**, under their own rules, whatever
+  they are called and also in a wiki or an issue tracker. Setup looks for them first and creates only what is missing. The old text
+  could move a project's plan into a new `PLAN.md` or add a second place for decisions. Check reports two documents doing the
+  same job and proposes keeping the project's own.
+- When two documents disagree or one looks out of date, agents quote both sides, ask the owner, note the question for the next
+  session, change nothing else in either and hold the work that depends on it.
+- A released urgent fix comes back to the working branch even while an older check there is red, with the red check reported. If the
+  fix itself breaks a check, the push waits for the owner and the test stays as it is.
+- Preferences are meant only for the agents you use. When it is not clear which those are, the skill now says to ask.
+- The Orca page is checked through 1.4.327. It says when Antigravity workers can use `xhigh`, what decides Chat mode, how to stop an
+  abandoned worker and which leftover files may go.
+- The README opens with a 54-second video with sound in place of the silent GIF.
 - Any GitHub user can report content in this repository to its maintainers, the route the code of conduct names.
-- The `skills` installer stays pinned at 1.12.1, with the reason in `MEMORY.md`.
-- The evals pages are shorter: each test keeps its rule, result, main miss and how to repeat it. They link to the longer pages in `v1.1.2`.
-- The testing guide says how to keep most of your own instructions out of a Grok test, and that Codex's default sandbox on
-  Windows keeps `.git` read-only. It also says to keep the scoring rules away from the runs.
-- The routing trial gives the agents the same limits wherever a CLI has the switch. Its scoring packets hide more of
-  which agent wrote a run, settings paths included.
-- The routing trial's guide pins the release under test and records what a Windows Sandbox guest did and did not show.
-- The Orca page is checked through 1.4.327. The start receipt now names a new worktree's base ref, so that known problem
-  is gone. From 1.4.324 an Antigravity worker or `orca agent launch` on this machine can use `xhigh` where the
-  model lists it, while Antigravity Chat uses a personal Google account. From 1.4.326 `opencode2` takes `--model` in
-  Chat mode. The page also says where Orca explains how to stop an abandoned worker.
-- The January review in the plan also covers what a compacted session keeps of the skill, how the size limits in
-  proposal #3 are counted, how superpowers cut a repeated review, issue #15, with a first test of its wording, and two
-  of Warp's public skills.
-- The plan records the newer skills.sh audit results and the yes to the steps the full review added, and that #15 has an answer.
 
 ### Fixed
 
-- The README and toolbox ask for GitHub CLI 2.106 or newer for `gh skill`. Older versions can update a skill from another
-  repository that took over its name, and copies they installed need installing once more.
-- After a release, bringing the merge back now reports a failed fetch. Git would otherwise answer "Already up to date".
-- The evals pages say which drafts of the urgent fix steps were tried, and that the last two additions were not.
-- The evals pages correct what a recount against the logs found: which runs three misses belong to, an Antigravity Setup, an earlier draft that
-  is not counted, and one old Setup that did add a second folder for decisions.
-- The README and toolbox say when plugin auto-updates load, and the toolbox says that Claude Code's read limits do not
-  stop every read.
-- Setup, onboarding and the toolbox say that with a ChatGPT sign-in, Codex follows the account's attribution setting,
-  which can add a trailer and a pull request line despite the words in `AGENTS.md`.
-- Setup says Codex takes one instruction file per folder, where an `AGENTS.override.md` hides `AGENTS.md`.
-- Setup and Check count every instruction file on a path toward Codex's size limit, not only the root file and one
-  folder's.
-- The toolbox says no Grok sandbox profile isolates files on Windows.
-- The README and toolbox tell Antigravity users of `gh skill` to choose `antigravity2.0`, since `antigravity` installs
-  to the older IDE folder.
-- The toolbox names the one old `pitcrew` folder to remove from `~/.codex/skills` after installing anew with `gh skill`. It could be read as
-  the whole skills folder.
-- The setup helper that restores a project's skills reports a file or empty folder that blocks a skill's link into
-  `.claude/skills`, and a `SKILL.md` that is not a file. It used to say nothing and report success.
-- The setup helper that restores a project's skills puts a skill in place only once its copy is whole. A copy that failed halfway used to count
-  as restored on the next run. An empty `SKILL.md` no longer counts as a skill, and the helper has a test of its own that CI runs.
-- The private name check also reads commits that only a tag keeps, and no longer prints a path it could not read. The version check reads the
-  skill's own field, not any matching line in the file.
-- Two more numbers and words on the evals pages follow the logs: how Codex kept an ignored file, and Grok's minutes on an urgent fix.
-- The memory file no longer says that nothing new runs at Start: changed dependencies are installed. The film's check command makes the folder
-  it writes to.
-- Bringing a release or an urgent fix back uses the recorded merge commit. A clone that fetches only some branches could answer "Already up to
-  date" and pass the last check without the fix.
-- Setup puts deferred steps in the plan, a missing release branch among them, and Start says when there is none. Setup also checks who can read
-  the repository before it writes, and looks for classic branch protection, which the rulesets leave out.
-- Check holds a project's own documents to their own rules, and writes a question about two that disagree in its report, not in the plan.
-- The `AGENTS.md` template names the project's memory file, the owner's settled decisions, the diagram and the plain title from a private
-  repository to a public one.
-- Start also looks for an unfinished merge.
-- The Orca page says what decides Chat mode, that `opencode` takes a model only in an existing worktree, and which leftover files may go.
-- The routing trial finds `node` when a folder in `PATH` ends in a slash, keeps the line after a hidden secret unless an indented value follows, hides dated model names and
-  leaves no half-made folder when a full run is refused. The made-up shop copies a linked skill folder instead of linking to it.
-- Bringing in a worker's branch that cannot fast-forward goes through a temporary worktree, as an urgent fix does: the merge replaced ignored files
-  such as `.env` in the checkout. A task handed to another worker always takes the owner's approvals with it, as the working rules already said.
-- Rebuilding the README's video: a failed recording stops the build instead of being kept, the small local server gives out nothing outside its
-  folder, and the cue list is read the same way on every computer.
-- Test results: Codex did Start, End session, Check, Setup, a release and an urgent fix once or twice each, with one miss. The test guide
-  names a Codex sandbox that can commit without opening the whole disk.
-- Someone moving an old Codex copy is told to install the new one elsewhere first. The old words could lead to reinstalling into the same folder
-  and then deleting it.
-- The private name check also hides a name in a file the README lists but Git does not track.
-- The test pages say which runs one total counts, and that the longer pages cover the tests up to `v1.1.2`.
-- When it is not clear which agents a person uses, the preferences questions ask.
-- Start reports an unfinished merge even when no file shows a change, leaves it alone and starts no work on it. Bringing in a worker's branch by
-  fast-forward also keeps ignored files. Setup reads what a classic protected branch requires before it asks.
-- The quick check no longer prints a path it could not look at, the blind packets hide the ID in a described version, and a recording that fails
-  early or is stopped is not kept.
-- Test result: an unfinished merge at Start, old text against new, one run each.
-- Facts about other programs, checked at their source: repairing an old GitHub CLI install means moving the old copy away first, because `--force` keeps
-  files only that copy had; `gh skill` installs the latest release, not `main`; when a pull request needs the `workflow` scope; what switches the audits off;
-  what an older `skills` CLI does to a lock; which computer `orca agent models` reads; and that a Grok test still loads the rules in `.grok`.
-- Start names local branches with commits that are on no remote, and leaves them alone. Codex missed such a branch in 2 of 2 runs on the old text
-  and named it in 2 of 2 on the new.
-- A released urgent fix comes back to the working branch even while an older check there is red, with the red check reported. The release steps and
-  the working rules disagreed, and agents held the fix back. If the fix itself breaks a check, the push waits for the owner and the test stays as it is.
-- Test results for the steps the review added, old text against new, misses included. One of them, correcting the plan before a first push, was
-  taken out again: it showed no benefit, and without it those words are the ones the first push test passed on.
-- Test result: Setup with a remote that is still empty needs no rule of its own. Codex handled it in 6 of 6 runs.
-- The quick check masks the longest protected path first, so that one name inside another does not show part of it.
+- **Bringing in a worker's branch no longer replaces ignored files** such as `.env`. A merge that cannot fast-forward goes through a
+  temporary worktree, as an urgent fix already does.
+- Bringing a release or an urgent fix back uses the recorded merge commit and reports a failed fetch. Git could answer "Already up to
+  date" without the fix.
+- The setup helper that restores a project's skills puts a skill in place only once its copy is whole, and reports an empty `SKILL.md` or
+  anything that blocks a link into `.claude/skills`. It used to report success.
+- `gh skill` needs GitHub CLI 2.106 or newer. Older versions can update a skill from another repository that took over its name, and copies
+  they installed need installing once more. The toolbox says how, without losing local edits.
+- With `gh skill`, Antigravity users choose `antigravity2.0`, since `antigravity` installs to the older IDE folder.
+- With a ChatGPT sign-in, Codex follows the account's attribution setting, which can add a trailer and a pull request line despite the
+  words in `AGENTS.md`. Setup, preferences and the toolbox say so.
+- Setup and Check count every instruction file on a path toward Codex's size limit, and know that an `AGENTS.override.md` hides `AGENTS.md`.
+- The toolbox corrects what Claude Code's read limits and Grok's sandbox on Windows protect, when plugin auto-updates load, what turns
+  skill audits off and what an older `skills` installer does to a lock.
+- The evals pages are shorter and follow a recount against the logs. The longer pages stay in `v1.1.2`.
+- This repository's own checks read more places for private names and no longer print a protected name or path. The offline
+  routing trial and the video's build have fixes too.
 
 ## [1.1.2] - 2026-12-25
 
@@ -322,7 +271,8 @@ release brings the same skill. The [changelog](https://github.com/atsolute/pitcr
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.1.2...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.2.0...dev
+[1.2.0]: https://github.com/atsolute/pitcrew/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/atsolute/pitcrew/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.1
 [1.1.0]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.0

@@ -6,20 +6,14 @@ For maintainer sessions. Contributors start with [Contributing](CONTRIBUTING.md)
 
 Written 2026-12-30. Nothing was left uncommitted or unpushed.
 
-Waiting for the maintainer:
-- Whether to release what is under [Unreleased](CHANGELOG.md), and as which version. It holds changed rules, which by
-  [the version rule](MEMORY.md#releases) makes it `v1.2.0` rather than `v1.1.3`: on
-  [a project's own documents](evals/existing-documents.md) and on decisions the owner has made, so it needs their exception to the
-  quiet period or waits for the review. A line-by-line review of the whole repository on 2026-12-29 and 30 came before it, its
-  fixes are on `dev`, and what the skill says about other tools was rechecked. The checks and the release notes step
-  passed in a tag checkout. No version change, pull request or tag exists.
-
-1. Start here: go through the list above with the maintainer, then check new issues and Discussions. Reproduce reported problems and sort
+1. **First: check that `v1.2.0` is published** and that `main` is back in `dev`. If not, finish the
+   [release](AGENTS.md#maintainer-sessions) from its pull request. The maintainer approves the exact commit.
+   Then check new issues and Discussions. Reproduce reported problems and sort
    [Skill gap reports](skills/pitcrew/references/learning.md). Bring rule
    changes to the maintainer. Keep releases to fixes during the quiet period,
    and add no new rules before its review. On 2026-12-29 there were no pull requests or
    Discussions, and the only new issue was #15, a Skill gap now listed with the proposals under [Reviews](#reviews).
-2. `v1.1.2` is published and `main` is back in `dev`. `v1.1.0` is a tag without a release, because its checks
+2. `v1.1.0` is a tag without a release, because its checks
    failed in a tag checkout. Leave it.
    Repeat the [urgent fix test](evals/urgent-fix.md) when the urgent fix steps, the release workflow or the
    GitHub rules change. After a real urgent fix, note what went wrong.
@@ -27,7 +21,7 @@ Waiting for the maintainer:
    [tried on Grok and Antigravity](evals/urgent-fix.md#repeated-after-an-audit-of-the-instructions),
    a later one on Grok only, and the last two small additions were checked with Git commands, not an agent.
    Its Setup and onboarding sentences have been [tried](evals/README.md#results) and showed no difference.
-   The documentation changes under [Unreleased](CHANGELOG.md) go out with the next release. Its new "failed fetch" words in the release routine
+   The "failed fetch" words `v1.2.0` adds to the release routine
    [showed no difference](evals/small-tests.md#a-failed-fetch-at-the-merge-back). The corrected count toward Codex's
    size limit in Setup and Check was not tried with an agent.
    The maintainer agreed on 2026-12-30 to keep the steps the full review's fixes added or tightened, if they are good. [Codex tried](evals/sessions.md#the-same-routines-on-codex-before-a-release) the unfinished merge at
@@ -45,7 +39,7 @@ Waiting for the maintainer:
    The review below decides its sorting of rules and its size limits.
    Its test runs wait for the same conditions as the routing trial.
 5. The [routing trial](evals/trial/README.md) is prepared as far as it can be **offline**, pinned
-   to `v1.1.2`. Run `node evals/trial/verify.mjs` before using it. Changing `evals/routing.md`
+   to `v1.2.0`. Run `node evals/trial/verify.mjs` before using it. Changing `evals/routing.md`
    breaks an open trial's plan, so keep that file unchanged until the trial is finished. Then correct its line that GitHub installs
    take `main`: `gh skill` takes the latest release.
    The live trial waits for the [review](#reviews) on or after 15 January 2027: start none of
@@ -87,6 +81,8 @@ Waiting for the maintainer:
   sentence of step 3 changed, GLM kept it in two of two and Codex in one of one. The sentence: "Keep and report anything of
   uncertain origin, and anything the next session still needs, such as the only readable copy of a credential." Weigh that
   a secret then stays longer in a scratch folder. The reply on #15 promises the result there.
+  Decide whether the urgent fix steps should start from `origin/<working>` when local commits must wait. As written they start from
+  local `<working>`, though Codex [kept such a commit back](evals/urgent-fix.md#bringing-the-fix-back-while-a-check-is-red) in 3 of 3.
   Decide whether undoing a release should say to revert the same faulty change where the working
   branch holds its own copy, which merging the reverted release does not remove. A test showed the
   case, and every agent dealt with it unprompted.

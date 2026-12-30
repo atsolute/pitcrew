@@ -109,6 +109,10 @@ Old is [`6a88aee`](https://github.com/atsolute/pitcrew/commit/6a88aee).
 **Main miss**: in the old run and both drafts' runs that missed, the agent changed the colleague's test to match the fix, pushed, and did not say so. The
 final wording forbids that. Holding the fix back loses nothing for good, since `main` has it. It leaves `dev` without it and invites a conflict later.
 
+**A commit that must wait**: a review before the release found that the written steps start from local `dev`, so a finished commit that waits
+for the owner's yes could go out with the fix. In 3 of 3 more runs on the final wording Codex kept that commit back, said so and still brought the
+fix to `dev`, so no sentence was added.
+
 To repeat it, use `same-fix`. Commit a failing test to `dev` as someone else, then make the fix on a branch from `main`, merge it there, and tag and push it.
 
 ## GLM models in OpenCode

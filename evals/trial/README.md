@@ -39,7 +39,7 @@ prepared. Keep the directory private, including after the run.
 
 ```powershell
 New-Item -ItemType Directory -Force -Path .trial | Out-Null
-$env:TRIAL_VERSION = 'v1.1.2' # the release under test
+$env:TRIAL_VERSION = 'v1.2.0' # the release under test
 $run = '.trial/pilot'
 node evals/trial/run.mjs prepare $run pilot
 $plan = Get-Content -Raw (Join-Path $run plan.json) | ConvertFrom-Json
