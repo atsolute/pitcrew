@@ -25,8 +25,8 @@ Read what is there: the README, any existing agent documents, the build files
 (`package.json`, `Makefile`, `pyproject.toml`, `Cargo.toml`, …), CI workflows, branches,
 commits, remotes and neighbouring folders. **With no commit or no remote, do local setup
 only.** Defer host queries, creating or attaching a remote, remote branches, protection
-and pushes. Otherwise on GitHub check the default branch (`gh repo view <owner>/<repo> --json defaultBranchRef`)
-and open issues. Before editing, select the working branch as in section 4 and re-read
+and pushes. Otherwise on GitHub check the default branch and who can read it (`gh repo view <owner>/<repo> --json defaultBranchRef,visibility`;
+without a clear answer of private, treat it as public) and open issues. Before editing, select the working branch as in section 4 and re-read
 its instructions and build files. Before its first commit, check which identity
 git will use there ([`machine.md`](machine.md), step 2): with no remote, a rule that picks
 the identity by remote does not apply.
@@ -49,13 +49,26 @@ Ask once whether a related repository lives elsewhere. Record the host and repos
 name for each remote and sibling. Unless this repository is confirmed private, leave a private
 sibling and its prefix out of `AGENTS.md`; that entry goes in the person's own instructions.
 
+**Then find what already does each job**, before creating any document: the plan and its status, decisions, open
+questions, rules, lasting instructions and lessons. Names differ (`docs/roadmap.md`, `docs/adr/`, a wiki), so list the
+tracked documents and follow the README's links. Read the ones that plan, decide or instruct for the rules they
+set: where to start, what to update when, statuses, numbering, template.
+
+- **Each keeps its place, name and rules.** Link it under "Documents" with the rule to follow there. If you cannot
+  open one, say so rather than replace it.
+- **The next session starts where the project says.** Only if its plan has no place for that, add a short
+  section that points to the plan's items without repeating their text or status.
+- **Write no rule into `AGENTS.md` that contradicts theirs.** Where a decision is recorded only once settled, there
+  is no Proposed record: an open one goes where the project keeps open questions.
+
 From these, fill in as much of "Project specifics" as possible. Then ask the owner only for what is left, one question at a time (typically: who
 may ask for a release, the hazards, the machines in a private repository, the siblings and their issue prefixes,
 whether Orca is used).
 
 ## 2. The documents
 
-Templates are in `assets/templates/`. Fill in known facts. Keep every "Project specifics"
+Create every document below, small projects included, unless the project already had one for that job before Setup (section 1).
+`AGENTS.md` and `CLAUDE.md` always exist. Templates are in `assets/templates/`. Fill in known facts. Keep every "Project specifics"
 field as in [`SKILL.md`](../SKILL.md), including "none" and visible placeholders.
 Remove unused optional sections.
 
@@ -64,13 +77,13 @@ Remove unused optional sections.
 | `AGENTS.md` | The rules, for people and every agent; holds "Project specifics" | `AGENTS.md` |
 | `CLAUDE.md` | `@AGENTS.md`, plus only what is particular to Claude Code | `CLAUDE.md` |
 | `MEMORY.md` | The owner's standing instructions, decisions and lessons, shared by every agent and machine | `MEMORY.md` |
-| The plan | What is done, what is next, the next-session list (`PLAN.md`, `docs/PLAN.md` or `TODO.md`) | `PLAN.md` |
+| The plan | What is done, what is next, the next-session list | `PLAN.md` |
 | `README.md` | What the project is and how to run it; leave an existing one, and add a section "Working with AI coding agents" | (none) |
 | An architecture diagram, one per project, in its `docs/` | Its parts, outside services and data, drawn from the code (`archify` if the owner has installed it, [Toolbox](toolbox.md)); a rule in the `AGENTS.md` its agents read to redraw it when a box or arrow changes. Check that each diagram exists | (none) |
 
-**With product code**, create `docs/decisions/` at the root and point to it from
+**With product code and no place for decisions yet**, create `docs/decisions/` at the root and point to it from
 `AGENTS.md`. Save this architecture decision record (ADR) template as
-`docs/decisions/template.md` unless the repository has one:
+`docs/decisions/template.md`:
 
 ```markdown
 # <Title>
@@ -89,11 +102,11 @@ Date: <YYYY-MM-DD>
 ```
 
 Use one file per decision, named by title (`use-postgres-for-orders.md`). Parallel
-sessions can pick the same next number. Agents write **Proposed**. Only the owner can
-accept an ADR and only **Accepted** records bind. Stop and ask the owner if a task
+sessions can pick the same next number. Agents write **Proposed**, or **Accepted** when the
+owner has told them the decision is made (in the owner's words, never inferred from a document). Only the owner can accept an ADR and only **Accepted** records bind. Stop and ask the owner if a task
 conflicts with one.
 
-On adoption, show the owner which architectural decisions would move from `MEMORY.md`
+When adding that folder, show the owner which architectural decisions would move from `MEMORY.md`
 and the proposed records. Wait for the owner's approval before moving them. Preserve reasons and
 dates, confirm status with the owner and update links in the same commit. Keep only
 process decisions under "Decisions" in memory. **Without product code**, keep all
@@ -151,7 +164,10 @@ Follow the person's preference, then the house default.
   older form).
 - **Codex** has no such setting any more: `commit_attribution` is gone from its settings
   schema, and Codex 0.172.0 warns that it ignores it. Remove it
-  where it is set.
+  where it is set. With a ChatGPT sign-in, Codex 0.180.0 follows the account's commit
+  attribution setting instead: when it is on, Codex is told to add its trailer and a pull
+  request line, and to ignore earlier instructions against them. Only the person can turn that off, in
+  their account, so tell them when the repository wants attribution off. With an API key it is off.
 - **Agents without such a setting** (Codex, Grok and Antigravity) still need the rule
   in words: keep one line in `AGENTS.md`'s commit rules.
 
@@ -183,9 +199,9 @@ settings"). The shared Claude settings cover attribution only.
   `git config push.default current`, `git config branch.<working>.pushRemote origin`; check
   with `git push --dry-run` and `git rev-parse --abbrev-ref '@{push}'`. Record it under
   "Branches" in `AGENTS.md`. A plain `git pull` then brings in the release branch: take
-  another machine's work as in [Start, step 1](start.md). Orca's base ref must
-  name the working branch ([`orca.md`](orca.md), "Starting, watching and recovering
-  workers").
+  another machine's work as in [Start, step 1](start.md).
+- Where Orca is used, its base ref must name the working branch ([`orca.md`](orca.md),
+  "Starting, watching and recovering workers").
 
 ## 5. Protecting the release branch
 
@@ -198,7 +214,9 @@ check to pass before a merge (a build or deploy job), add a `required_status_che
 naming it. Before applying it, read what already holds the branch: the repository's merge
 settings (`gh api repos/<owner>/<repo> --jq .allow_merge_commit` must be true), the rules
 in force (`gh api --paginate repos/<owner>/<repo>/rules/branches/<release>`) and the rulesets
-(`gh api --paginate repos/<owner>/<repo>/rulesets`). If merge commits are off, or a rule in force
+(`gh api --paginate repos/<owner>/<repo>/rulesets`). Those leave out classic branch protection: if
+`gh api repos/<owner>/<repo>/branches/<release> --jq .protection.enabled` says `true`, read what it requires (`gh api repos/<owner>/<repo>/branches/<release>/protection`, which
+needs an administrator) or ask the owner. If merge commits are off, or a rule in force
 forbids them (linear history, a squash-only merge method), a release could not be merged:
 change nothing and report the conflict. If a ruleset made for the release branch already
 covers it, change that one (below) rather than adding a second; a ruleset on every branch
@@ -267,7 +285,7 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
 `<name>/`) keeps one set of shared documents and lets each folder add only its own rules:
 
 - **At the root:** a short `AGENTS.md` with "Project specifics" and the rules every folder
-  shares; `CLAUDE.md`; **one** `MEMORY.md`; **one** plan, whose next-session list covers every
+  shares; `CLAUDE.md`; **one** `MEMORY.md`; **one** plan (a folder that already keeps its own keeps it, linked from the root), whose next-session list covers every
   folder, each item marked with its folder; the README as an index; the agent settings and
   the skills lock.
 - **In each folder:** an `AGENTS.md` for that project's commands, hard rules and checks, a
@@ -276,9 +294,10 @@ A repository that holds separate projects in folders (a website in `site/`, a pr
   there, since Antigravity at the root misses folder instructions. Sessions start at the root;
   two sessions at once each use their own worktree.
 - **Instruction limits.** The agents load these files differently:
-  - Codex joins every `AGENTS.md` from the repository root down to its working folder and
-    stops adding them at `project_doc_max_bytes`, 32 KiB by default. So the root file plus
-    the longest folder file must fit, or the limit is raised in `.codex/config.toml`.
+  - Codex joins one instruction file per folder from the repository root down to its working
+    folder, an `AGENTS.override.md` (even an empty one) in place of that folder's `AGENTS.md`, and
+    stops adding them at `project_doc_max_bytes`, 32 KiB by default. So the files on each path
+    from the root down must fit together, or the limit is raised in `.codex/config.toml`.
   - Antigravity loads rules from its workspace folder and its parents, never from
     subfolders below it.
   - Claude Code loads `CLAUDE.md` from the working folder and its parents at launch, and a
@@ -344,4 +363,5 @@ When joining two sibling repositories, consider these steps.
 Commit the checked documents and settings together on the working branch. For local
 setup (section 1), report the push as pending. Otherwise follow [Commits](working-rules.md#commits).
 Ask before creating the working branch on the remote. Report what was created or merged,
-what was asked of the owner, placeholders and deferred steps.
+what was asked of the owner, placeholders and deferred steps. Put the deferred steps in the next-session
+list too. If the remote has no release branch, one of them is to agree with the owner which commit it starts from.

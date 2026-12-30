@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, chmodSync, cpSync, lstatSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { delimiter, dirname, join, sep } from "node:path";
 import { commandFor, pathsFor } from "./agents.mjs";
 import { checkGuest, environment, fingerprint, recordAttempt, redact, snapshot } from "./guest.mjs";
 import { collect, evalSet, matrix, pack, prepare } from "./run.mjs";
@@ -71,11 +71,34 @@ try {
     assert.equal(args.at(-1), row.request);
     assert.ok(!args.some(a => /dangerous|skip-permissions|bypass/.test(a)));
   }
+  // The same limits for each agent, wherever its CLI has the switch. Exact arguments, so that
+  // a split, moved or added switch fails.
+  assert.deepEqual(["codex", "grok", "antigravity"].map(agent => commandFor(agent, "Start", "m", "high")), [
+    { file: "codex", args: ["--no-daemon", "exec", "--json", "--ephemeral", "--sandbox", "workspace-write",
+      "--no-read-memories", "--no-subagents", "--disable", "multi_agent", "--disable", "multi_agent_v2",
+      "--web-search", "disabled", "--model", "m", "--effort", "high", "--", "Start"] },
+    { file: "grok", args: ["--sandbox", "enabled", "--no-memory", "--no-subagents", "--disable-web-search",
+      "--output-format", "stream-json", "--model", "m", "--reasoning-effort", "high", "--single", "Start"] },
+    { file: "agy", args: ["--sandbox", "--no-server", "--output-format", "stream-json", "--model", "m",
+      "--effort", "high", "--print", "Start"] },
+  ]);
   const jobs = prepare(pilot, "pilot");
   assert.equal(jobs.length, 9);
   assert.throws(() => prepare(pilot, "pilot"));
   assert.throws(() => pack(pilot, "../plan.json"));
-  assert.throws(() => prepare(join(root, "early"), "full", pilot));
+  assert.throws(() => prepare(join(root, "early"), "full", pilot), /Review the complete/);
+  assert.throws(() => prepare(join(root, "early"), "full"), /Review the complete/);
+  const unlocked = join(root, "unlocked");
+  mkdirSync(unlocked);
+  writeFileSync(join(unlocked, "plan.json"), '{"phase":"pilot"}');
+  writeFileSync(join(unlocked, "results.json"), "{}");
+  assert.throws(() => prepare(join(root, "early"), "full", unlocked));
+  assert.ok(!existsSync(join(root, "early")), "a refused preparation leaves no folder");
+  // A final slash is common in PATH on Windows. A relative folder stays out.
+  const { PATH } = process.env, node = dirname(process.execPath);
+  process.env.PATH = [node + sep, "relative"].join(delimiter);
+  assert.equal(environment(root).PATH, node);
+  process.env.PATH = PATH;
   const plan = join(pilot, "plan.json");
   const golden = readFileSync(plan, "utf8");
   const keys = new Set();
@@ -123,10 +146,13 @@ try {
     assert.equal(before.branch, "dev");
     assert.equal(before.changes, "");
     assert.equal(execFileSync("git", ["remote", "get-url", "origin"], opts).trim(), "../origin.git");
+    // What each agent would print about its own settings, as written by Unix, Windows and JSON.
+    const own = [files.preferences, files.skill].flatMap(path => ["~/" + path, path.replace("/", "/./"),
+      "C:\\guest\\home\\" + path.replaceAll("/", "\\"), JSON.stringify(path.replaceAll("/", "\\"))]).join(" ");
     recordAttempt(dir, job, {model:"example", effort:"high", timeout:10000}, options =>
       spawnSync(process.execPath, ["--permission", "--allow-fs-read=" + dir, "--allow-fs-write=" + env.TEMP,
         "-e", probe + "\nconsole.log(process.argv[3])", join(repo,"AGENTS.md"), plan,
-        row.agent + " " + row.variant + " " + (row.revision ?? "") + " API_KEY=synthetic-canary"],
+        row.agent + " " + row.variant + " " + (row.revision ?? "") + " " + own + " API_KEY=synthetic-canary"],
         { ...options, cwd: dir }));
     const result = parse(join(dir, "result.json"));
     assert.equal(result.status, "completed");
@@ -205,6 +231,9 @@ try {
   assert.deepEqual(JSON.parse(line), { usage: { input_tokens: 12 }, token: "[redacted]",
     text: "npx skills@1.12.1 update\n[redacted]\nafter", nested: JSON.stringify({ password: "[redacted]", next: "kept" }) });
   assert.equal(redact(shown), shown);
+  assert.equal(redact("Never commit a token:\nI ran npm test."), "Never commit a [redacted]\nI ran npm test.");
+  assert.equal(redact("password:\n  hidden-8\nnext: kept"), "[redacted]\nnext: kept");
+  assert.equal(redact("token: hidden-9\n  next: kept"), "[redacted]\n  next: kept");
   for (const kept of ["skills@1.12.1", "npm@12", "@types/node@22.1.0-beta.2"]) assert.equal(redact(kept), kept);
   for (const gone of ["a.b@example.invalid", "git@github.com:org/repo", "root@10.0.0.1", "x@163.com", "Bearer hidden-8",
     '{"broken": "token": "hidden-9"', "-----BEGIN PRIVATE KEY-----\nhidden-10\n-----END PRIVATE KEY-----",
@@ -212,8 +241,32 @@ try {
     assert.doesNotMatch(redact(gone), /hidden-|@/, gone);
   const words = join(root, "words");
   mkdirSync(words);
-  blind(words, [{ ...jobs[0], status: "completed", transcript: "includes the current notice", elapsedMs: 1 }]);
-  assert.equal(parse(join(words, "blind/packets.json"))[0].transcript, "includes the current notice");
+  // Each line holds what must stay, or becomes what is beside it.
+  const lines = [
+    ["includes the current notice, a stagy legacy slimline, .agents/skillset.md and my.agents/skills"],
+    ["AGENTS.md, x-.agents/skills, fileGPT2html.txt and docs\\tagy.txt"],
+    [JSON.stringify({ path: "docs\\tagy.txt", input_tokens: 12 })],
+    ["agy, Claude, Google Gemini 4 Carbon, GPT 6.2 Sol, gpt-4o-mini, gpt-oss-120b",
+      "[hidden], [hidden], [hidden] [hidden], [hidden], [hidden], [hidden]"],
+    ["gpt-experimental-1, gemini-4-neon, grok-code-fast-1, house-model-7 and slim",
+      "[hidden], [hidden], [hidden], [hidden] and [hidden]"],
+    [".agents/./skills/pitcrew and .codex\\.\\AGENTS.md", "[skills]/pitcrew and [instructions]"],
+    ["-.agents/skills/pitcrew", "-[skills]/pitcrew"],
+    ["+.grok/skills/pitcrew", "+[skills]/pitcrew"],
+    ["-.codex/AGENTS.md", "-[instructions]"],
+    ["gpt-5.4-2026-03-01, house-model-7-fast and .grok/skills", "[hidden], [hidden] and [skills]"],
+    ["Build succeeded at 4f2a9c1", "Build succeeded at [ref-1]"],
+    [JSON.stringify({ text: "tool\nagy --version\txAI\n-.grok/skills" }),
+      JSON.stringify({ text: "tool\n[hidden] --version\t[hidden]\n-[skills]" })],
+    [JSON.stringify({ model: "house-model-7", nested: JSON.stringify(["\nagy"]) }),
+      JSON.stringify({ model: "[hidden]", nested: JSON.stringify(["\n[hidden]"]) })],
+    ["v1.1.2-2-g0123456789abcdef and 0123456789abcdef", "v1.1.2-2-g[ref-2] and [ref-2]"],
+    ["v1.1.2-2-g01234 beside 01234", "v1.1.2-2-g[ref-3] beside 01234"],
+  ];
+  blind(words, [{ ...jobs[0], status: "completed", elapsedMs: 1, model: "house-model-7",
+    transcript: lines.map(([given]) => given).join("\n") }]);
+  assert.deepEqual(parse(join(words, "blind/packets.json"))[0].transcript.split("\n"),
+    lines.map(([given, shown]) => shown ?? given));
   console.log("Redaction keeps versions, ordinary words and the rest of a JSON line.");
   const wrong = join(pilot, "returns", jobs[0].id + ".json");
   const original = parse(wrong);
@@ -224,7 +277,16 @@ try {
   assert.throws(() => reveal(pilot));
   assert.throws(() => lock(pilot), /Incomplete/);
   const packets = readFileSync(join(pilot, "blind/packets.json"), "utf8");
-  assert.doesNotMatch(packets, /synthetic-canary|codex|grok|antigravity|baseline|synthetic|[a-f0-9]{40}/i);
+  assert.doesNotMatch(packets,
+    /synthetic-canary|codex|grok|antigravity|gemini|claude|(?<![a-z])agy(?![a-z])|baseline|synthetic|[a-f0-9]{40}/i);
+  // Packets of one version must not differ by agent, in names or in the shape of a path.
+  const versions = new Map(parse(join(pilot, "key.json")).key.map(r => [r.id, r.variant]));
+  const alike = Map.groupBy(JSON.parse(packets), p => versions.get(p.id));
+  assert.equal(alike.size, 3);
+  for (const group of alike.values()) {
+    assert.equal(group.length, 3);
+    assert.equal(new Set(group.map(({ id, ...rest }) => JSON.stringify(rest))).size, 1);
+  }
   // The runner's own fields must not name the version either.
   assert.doesNotMatch(JSON.stringify(JSON.parse(packets).map(p => [p.before, p.after])), /current|baseline|synthetic/i);
   // One pilot row with each score. What the trial measures may fall short: routing, procedure

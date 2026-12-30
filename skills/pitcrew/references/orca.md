@@ -10,7 +10,7 @@ used.
 matches the installed version. This file adds the method's own rules, what that guide leaves
 out and [known Orca problems](#known-orca-problems).
 
-**Checked through Orca 1.4.322** (guide, help, release notes, cited issues and the installed
+**Checked through Orca 1.4.327** (guide, help, release notes, cited issues and the installed
 build). If `orca --version` differs, details here may not fit. Where the two differ on how a
 command behaves, the installed guide and help win. Our rules on worker agents, owner decisions,
 checking claims and cleanup hold on every version.
@@ -53,8 +53,9 @@ any servers or use an agent known to start them on that machine.
 
 **Read the current model names; do not trust a list in a document.** They change with every
 update. `orca agent models --environment local --agent <agent>` lists the ids
-to pass with `--model`, beside any display name. It reads this machine only: for a worker on
-another server, ask that one (`--environment <server>`).
+to pass with `--model`, beside any display name. In an Orca terminal it reads the computer
+where that workspace's agents run: for another workspace add `--worktree <selector>`, and for a worker on
+another server ask that one (`--environment <server>`).
 
 An Antigravity id ending `-<level>` already names its effort: pass no different `--effort` with it.
 Start Antigravity workers on this machine: Orca prepares their trust for a
@@ -164,9 +165,8 @@ orca orchestration worker-start --environment local --spec-file <file> --agent <
 - **A task handed to another worker** (after a usage limit, say) goes with its current
   scope, every later restriction included, not only the first specification, and only once
   the first worker has stopped writing. The last checked commit and what is still running
-  are worth passing on too (borrowed, not yet tried). So are the owner's approvals it relies
-  on, in their words (for a secret or personal detail, where it is kept), saying which are
-  used up (borrowed, not yet tried).
+  are worth passing on too (borrowed, not yet tried). Always pass on the owner's approvals it
+  relies on and which are used up, as [Working rules](working-rules.md#owners-facts-and-owners-decisions) say.
 - **A worker's base**: without `--base-branch` Orca takes the project's saved base, else
   `origin/HEAD`, `origin/main` or `origin/master`, then a local `main` or `master`. That may be
   the release branch, and the parent workspace does not change it. So pass `--base-branch
@@ -218,7 +218,12 @@ ends miss.
 
 - Integrate only checked commits from the worker's branch. For overlapping work, preview
   each merge against the current integration tip (`git merge-tree --write-tree HEAD <tip>`
-  in the integration checkout). Resolve conflicts using the common ancestor and both edits.
+  in the integration checkout). Fast-forward with `git merge --ff-only --no-overwrite-ignore <tip>`, and
+  report a refusal over a local file instead of moving the file. Make a merge that cannot fast-forward in a temporary worktree and
+  bring it back as in [An urgent fix](release.md#an-urgent-fix-to-production), steps 2 and 3, with the
+  worker's tip as `<merge>`: in your checkout the merge replaces ignored files such as `.env`. Remove that
+  worktree once the merge is in your checkout. If that fails, keep it and report its path.
+  Resolve conflicts using the common ancestor and both edits.
   **Before pushing, test the combined result** even after a clean merge. Exercise both
   paths together. Test affected migrations on populated disposable data. Regenerate and
   verify shared outputs once from the checked result.
@@ -243,14 +248,16 @@ ends miss.
   review. After rebase or cherry-pick, try `git cherry <working> <branch>`. Every
   patch should show `-` for an equivalent upstream patch. Keep the branch if a patch
   shows `+` (no match), a merge is unchecked or anything is uncertain.
-  Files there that were never committed, ignored ones included, and commits on no branch
+  Files there that were never committed, ignored ones included (except the session's own scratch and copies of
+  reports already collected, which follow [End session](end-session.md), step 3), and commits on no branch
   (the worktree's `HEAD` is not its branch tip) are kept unless the owner says otherwise; with no
   answer, keep them and name them in the report.
 - Remove its worktree (`git worktree remove`) and branch once its work is in. On Windows,
   remove leftover junctions in its `node_modules` as links, never through them.
 - Finish or release child workers, and bring in their work, before removing a parent
   workspace: deleting the parent in Orca's app can delete its children too.
-- An abandoned worker's chat may not close from the command line: name it for the owner.
+- An abandoned worker may still be running. Its receipt's `warning` says how to check it and stop it by hand
+  (Orca 1.4.323 or newer). Name a chat you cannot close for the owner.
 - **`retained`** (exit 0, like `released`) has several reasons. Calling
   `worker-release` again clears only the two kept-open ones:
   - `ownership_transferred`: a later dispatch to the same worker took over its terminal.
@@ -364,11 +371,14 @@ and the fix is checked, remove its row and any step above that repeats the worka
 | Antigravity stops for approval on a multi-line `worker_done` or one with `--body-file` | One-line `--body`, with `--report-path` for a longer report | stablyai/orca#76383, stablyai/orca#73516 |
 | Antigravity, or Codex in a terminal, is reported as stopped while its own script runs | Have it wait for the script before ending its turn | stablyai/orca#52826 |
 | A worker waiting on its own question can be reported as stopped, and `reply` may not wake it | Look for its open question first. Answer with `reply`, then `send` if it stays idle | stablyai/orca#77325 |
-| `--effort xhigh` is refused for Antigravity | Use `high` or lower, and no model id ending in a different level | stablyai/orca#45701 |
-| Codex 0.180.0 calls `-c` deprecated, but automations accept no other effort form for it | Keep `-c model_reasoning_effort=<level>` in `--extra-agent-args` | Orca 1.4.322 build |
+| `--effort xhigh` is refused for Antigravity over SSH or WSL, before 1.4.324, when its Chat uses any sign-in but a personal Google account, and when Orca cannot read the model list at launch | Use `high` or lower there, and no model id ending in a different level. Otherwise workers and `orca agent launch` on this machine take a listed `xhigh`; `orca agent models --environment local --agent antigravity --json` shows each model's efforts | stablyai/orca#73056, stablyai/orca#82230 |
+| Codex 0.180.0 calls `-c` deprecated, but automations accept no other effort form for it | Keep `-c model_reasoning_effort=<level>` in `--extra-agent-args` | Orca 1.4.323 build |
 | Codex's automatic review can refuse to start a server | The coordinator starts it | Seen on 1.4.316 |
 | A message to a busy worker can become a second dispatch and report | Put the work in the first task where you can; for a worker on this machine `--delivery immediate` refuses instead. Release both | stablyai/orca#54979, reported on 1.4.286 |
-| The start receipt does not name the base, and only a remote named `origin` is probed for one | Always pass `--base-branch` and confirm with `git log -1` | stablyai/orca#21316, stablyai/orca#65789 |
+| Only a remote named `origin` is probed for a default base | Always pass `--base-branch` and confirm with `git log -1` | stablyai/orca#65789 |
 | A usage limit can look like a stall, with no reset time | Read the escalation and the worker's output | Seen on 1.4.316 |
 | After a long gap only the latest missed automation run may be recorded | Report the times with no row | stablyai/orca#47794 |
 | Missed automations can all start together on waking, even if staggered | Keep jobs that load the machine few or light | stablyai/orca#27545 |
+| An OpenCode worker in a terminal can get its task before its model loads, and run on another model | Use Chat mode: `worker-start` has no flag for it and follows the owner's preference for new agent tabs (a bot's workers use Chat where they can), and its receipt names the mode. Then confirm the model in `opencode session export <id>` | stablyai/orca#54273, stablyai/orca#86339, not reproduced here |
+| The `opencode2` agent refuses `--model` in a terminal, and before 1.4.326 in Chat too | Use Chat mode as above, or the `opencode` agent, which takes `--model` only in an existing worktree. Both take `--effort` | stablyai/orca#53687, stablyai/orca#81464, stablyai/orca#87468 and the 1.4.326 help, not tried here |
+| OpenCode loads the `AGENTS.md` of a folder below its workspace only once the agent reads or lists something there | Name those instructions in the task | Seen on OpenCode 2.6.7 |

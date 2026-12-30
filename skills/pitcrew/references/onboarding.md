@@ -70,7 +70,7 @@ default. Skip any question whose answer the person has already given, in this co
 ## Where the answers go
 
 Write one section, the same, into the user-level instructions file of each agent the person
-uses on this machine (create the file if it is missing). From each vendor's documentation:
+uses on this machine (ask which if it is not clear, and create the file if it is missing). From each vendor's documentation:
 
 | Agent | User-level instructions | Notes |
 |---|---|---|
@@ -100,8 +100,10 @@ repository (ask first; these are their own settings files):
 
 - Claude Code: in the `settings.json` beside its instructions file,
   `"attribution": {"commit": "", "pr": "", "sessionUrl": false}`.
-- Codex: no setting (it ignores `commit_attribution`); put the rule in words in its
-  user-level instructions file (the table above).
+- Codex: no config key (it ignores `commit_attribution`), though with a ChatGPT sign-in
+  Codex 0.180.0 follows the account's attribution setting. Put the rule in words in its
+  user-level instructions file (the table above), and tell the person that the words do not override that
+  setting: only they can turn it off, in their account.
 
 Merge into the existing file: never overwrite other settings, and never print a value that
 might be a key or token.

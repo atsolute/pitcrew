@@ -5,6 +5,60 @@ and use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-30
+
+**Pitcrew now works with the documents your project already has.** Update if your project keeps its own plan or decision
+records, or if you use Orca workers: bringing in a worker's branch could replace a file Git ignores, such as `.env`.
+
+One default changes: an architecture decision you say is made is recorded as Accepted, no longer as Proposed. Saved
+preferences still apply and there is nothing to migrate.
+
+### Added
+
+- Start names an unfinished merge, a missing release branch and local branches with commits that are on no remote. It leaves them alone.
+- Setup checks who can read the repository before it writes, looks for classic branch protection as well as rulesets, and
+  puts the steps left for later in the plan.
+- The Orca page lists three OpenCode problems and what to do about them.
+- Test results, misses included: [projects with their own documents](https://github.com/atsolute/pitcrew/blob/v1.2.0/evals/existing-documents.md), [OpenCode with GLM
+  models](https://github.com/atsolute/pitcrew/blob/v1.2.0/evals/opencode-glm.md), [Codex on Pitcrew's routines](https://github.com/atsolute/pitcrew/blob/v1.2.0/evals/sessions.md#the-same-routines-on-codex-before-a-release) and
+  [the steps this release adds](https://github.com/atsolute/pitcrew/blob/v1.2.0/evals/sessions.md#were-the-added-steps-needed).
+
+### Changed
+
+- **A project's own plan, decision records, open questions and notes stay where they are**, under their own rules, whatever
+  they are called and also in a wiki or an issue tracker. Setup looks for them first and creates only what is missing. The old text
+  could move a project's plan into a new `PLAN.md` or add a second place for decisions. Check reports two documents doing the
+  same job and proposes keeping the project's own.
+- When two documents disagree or one looks out of date, agents quote both sides, ask the owner, note the question for the next
+  session, change nothing else in either and hold the work that depends on it.
+- A released urgent fix comes back to the working branch even while an older check there is red, with the red check reported. If the
+  fix itself breaks a check, the push waits for the owner and the test stays as it is.
+- Preferences are meant only for the agents you use. When it is not clear which those are, the skill now says to ask.
+- The Orca page is checked through 1.4.327. It says when Antigravity workers can use `xhigh`, what decides Chat mode, how to stop an
+  abandoned worker and which leftover files may go.
+- The README opens with a 54-second video with sound in place of the silent GIF.
+- Any GitHub user can report content in this repository to its maintainers, the route the code of conduct names.
+
+### Fixed
+
+- **Bringing in a worker's branch no longer replaces ignored files** such as `.env`. A merge that cannot fast-forward goes through a
+  temporary worktree, as an urgent fix already does.
+- Bringing a release or an urgent fix back uses the recorded merge commit and reports a failed fetch. Git could answer "Already up to
+  date" without the fix.
+- The setup helper that restores a project's skills puts a skill in place only once its copy is whole, and reports an empty `SKILL.md` or
+  anything that blocks a link into `.claude/skills`. It used to report success.
+- `gh skill` needs GitHub CLI 2.106 or newer. Older versions can update a skill from another repository that took over its name, and copies
+  they installed need installing once more. The toolbox says how, without losing local edits.
+- With `gh skill`, Antigravity users choose `antigravity2.0`, since `antigravity` installs to the older IDE folder.
+- With a ChatGPT sign-in, Codex follows the account's attribution setting, which can add a trailer and a pull request line despite the
+  words in `AGENTS.md`. Setup, preferences and the toolbox say so.
+- Setup and Check count every instruction file on a path toward Codex's size limit, and know that an `AGENTS.override.md` hides `AGENTS.md`.
+- The toolbox corrects what Claude Code's read limits and Grok's sandbox on Windows protect, when plugin auto-updates load, what turns
+  skill audits off and what an older `skills` installer does to a lock.
+- The evals pages are shorter and follow a recount against the logs. The longer pages stay in `v1.1.2`.
+- This repository's own checks read more places for private names and no longer print a protected name or path. The offline
+  routing trial and the video's build have fixes too.
+
 ## [1.1.2] - 2026-12-25
 
 Fixes only. Update if you use Pitcrew for urgent fixes: the old steps could replace a file Git ignores, such as
@@ -217,7 +271,8 @@ release brings the same skill. The [changelog](https://github.com/atsolute/pitcr
   variant and a baseline without the skill.
 - Public contribution forms, automated checks and release notes from this file.
 
-[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.1.2...dev
+[Unreleased]: https://github.com/atsolute/pitcrew/compare/v1.2.0...dev
+[1.2.0]: https://github.com/atsolute/pitcrew/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/atsolute/pitcrew/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.1
 [1.1.0]: https://github.com/atsolute/pitcrew/compare/v1.0.3...v1.1.0

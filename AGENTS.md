@@ -16,7 +16,7 @@ and the memory file, and send the change as a pull request into `dev`.
 - **Documents**: read [MEMORY.md](MEMORY.md) before [PLAN.md](PLAN.md) at Start.
   The plan's handoff is headed [Next session](PLAN.md#next-session).
 - **Branches**: work on `dev` in the Pitcrew repository on GitHub (`origin`).
-  Installs take `main`, the release branch and GitHub default. Sign every commit
+  Installs take `main`, the release branch and GitHub default, except `gh skill`, which takes the latest release. Sign every commit
   on every branch and sign every tag. Never force-push or delete `dev` or `main`.
   The maintainer reviews issues and pull requests. CodeRabbit reviews pull requests
   alongside CI. For a release, check the exact head of the pull request from `dev`
@@ -32,7 +32,7 @@ and the memory file, and send the change as a pull request into `dev`.
   2. Run `node scripts/check.mjs --private-names < <your list>` locally, replacing
      `<your list>` with your own pattern file, which is never committed. Contributors without one skip this.
      See [Private names](CONTRIBUTING.md#private-names) for the format and PowerShell.
-  3. Run `node evals/trial/verify.mjs` offline.
+  3. Run `node scripts/agents-setup.test.mjs` and `node evals/trial/verify.mjs`, both offline.
   4. Run `gh skill publish --dry-run` (GitHub CLI 2.96 or newer). The required `offline` job runs it too.
   5. Try a changed rule or routine with an agent on a made-up project, old wording against new,
      following [Run a test](evals/README.md#run-a-test), and add the result to
@@ -41,7 +41,7 @@ and the memory file, and send the change as a pull request into `dev`.
   6. For a description or job table change, use the [routing set](evals/routing.md).
 
   The required CI check for merging into `main` is [offline](.github/workflows/check.yml).
-- **Hazards**: merging into `main` reaches every install on update. Pushing a
+- **Hazards**: merging into `main` reaches installs on update (`gh skill` ones once the release is published). Pushing a
   release tag triggers publication. Released tags are immutable. Live agent runs
   can spend money or expose data. Keep the [routing trial](evals/trial/README.md) offline until its
   [conditions](MEMORY.md#routing-trial) hold.
@@ -114,7 +114,7 @@ If a task seems to require breaking a rule, stop and ask the maintainer.
 
 - `evals/` holds the test results, the made-up project's builder, the routing set, trial runner
   and fixtures. `scripts/` holds the
-  repository checker. Neither folder ships in the skill.
+  repository checker and the setup helper's test. Neither folder ships in the skill.
 - `skills/pitcrew/` holds the installed skill. `SKILL.md` routes jobs to `references/`.
   `assets/` holds templates, settings and setup tools.
 - `docs/diagrams/` explains the method. `docs/assets/` holds the artwork and its build tools.

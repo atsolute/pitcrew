@@ -78,8 +78,8 @@ for a release starts the review. The merge needs separate approval.
    - Flag unpublished changes in the merge summary or through a bot. If the project
      keeps an `[Unreleased]` section, reopen it on the working branch after step 8.
 8. **Bring the merge back**. Fetch first, then on the working branch run
-   `git merge --ff-only --no-overwrite-ignore origin/<release>` and push under [Commits](working-rules.md#commits).
-   Report a failed fast-forward instead of merging, except for the hotfix below.
+   `git merge --ff-only --no-overwrite-ignore <merge>`, the merge commit recorded in step 5, and push under [Commits](working-rules.md#commits).
+   Report a failed fetch or fast-forward instead of merging, except for the hotfix below.
    Where Orca is used, detach the merged pull request from the working branch's workspace:
    `orca reference list --worktree <selector>`, then `orca reference remove --worktree
    <selector> <pull request URL>` for each merged one. `orca worktree set --pr null` clears
@@ -105,15 +105,16 @@ next release can undo the fix. A real merge replaces ignored files such as `.env
    `git merge --ff-only --no-overwrite-ignore origin/<working>`.
 2. Run `git worktree add --detach <path> <working>`, where `<path>` does not exist yet and is outside
    every checkout. If it fails, stop: the merge would run in whatever is already there. Then run
-   `git -C <path> merge --ff --no-edit origin/<release>`. Resolve any conflict in `<path>`, keeping
+   `git -C <path> merge --ff --no-edit <merge>`, the merge commit recorded in step 5. Resolve any conflict in `<path>`, keeping
    the released fix, and commit with `git -C <path> commit -F <file>`.
 3. In your checkout, still on `<working>`, run `git merge --ff-only --no-overwrite-ignore <commit>`,
    where `<commit>` is what `git -C <path> rev-parse HEAD` prints.
-4. Confirm `git merge-base --is-ancestor origin/<release> <working>`. Then check and push,
-   remove the temporary worktree and delete the hotfix branch.
+4. Confirm `git merge-base --is-ancestor <merge> <working>`. Then check and push. A failure that `<working>` already
+   had without the fix does not hold this push: report it, and run the checks it hides. A failure the fix brings
+   holds it: ask the owner, and do not change the test to get past it. Then remove the temporary worktree and delete the hotfix branch.
 
 If the fetch fails, Git refuses to switch or fast-forward, or step 4's confirmation fails, stop and
-report. After a failed fetch, step 4 can pass without the fix. Keep any temporary worktree and name
+report. Keep any temporary worktree and name
 its path, so the merge is not lost.
 
 ## When a release breaks something

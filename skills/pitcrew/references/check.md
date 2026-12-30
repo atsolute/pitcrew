@@ -11,6 +11,8 @@ the command whose answer it rests on.
 
 ## Documents
 
+Where the project has its own rules for a document, check it against those, not the form below.
+
 - `AGENTS.md` exists and has "Project specifics" with every field ([`SKILL.md`](../SKILL.md),
   "What the skill reads from a repository"). The commands it names exist (in
   `package.json`, the `Makefile`, …). A check does not run them to find out: run only a
@@ -19,9 +21,12 @@ the command whose answer it rests on.
 - `CLAUDE.md` includes `@AGENTS.md` and repeats nothing from it.
 - The memory file exists, has its rules at the top, and its entries are dated; none
   contradict `AGENTS.md` or each other; nothing personal and no secrets.
-- With product code, `AGENTS.md` points to `docs/decisions/`. Check for a template
-  and one file per architectural decision named by title, with status, date, context,
-  decision and consequences. Flag acceptance without the owner's word, conflicts
+- **No two documents claim the same job in the same scope**: two plans or status lists, two decision folders. An index of
+  the records is not a second one. No rule in `AGENTS.md`, memory or a template contradicts a document's own rules. Quote
+  both sides and propose keeping the project's own, for the owner to decide.
+- With product code, `AGENTS.md` points to the decision records. Check them against the project's own form, or
+  without one for a template and one file per architectural decision named by title, with status, date,
+  context, decision and consequences. Flag acceptance without the owner's word, conflicts
   with Accepted ADRs and architecture left under "Decisions" in memory. Without
   product code all decisions belong in memory and no ADR folder is needed.
 - The plan has a next-session list, dated by the last End session (by setup until the first), and a
@@ -39,10 +44,11 @@ the command whose answer it rests on.
   `AGENTS.md` that do not exist, run in CI or now and then rather than at every End session.
 - In a repository of several projects in folders ([`setup.md`](setup.md), "Several projects
   in one repository"):
-  - the root `AGENTS.md` plus each folder's fits the agents' instruction limits (Codex: 32 KiB
-    by default);
+  - the instruction files on each path from the root down to a folder fit the agents' limits
+    together (Codex: 32 KiB by default, an `AGENTS.override.md` counting in place of its
+    `AGENTS.md`);
   - any Codex instruction probe needs permission as in that section;
-  - there is one plan and one memory file;
+  - there is one plan and one memory file, unless a folder already keeps its own and the root links to it;
   - files that tools look for at the project root are there.
 - The always-loaded files are a map, not a manual ([`setup.md`](setup.md), "The documents"):
   flag long procedures that could move to `docs/` or a skill.

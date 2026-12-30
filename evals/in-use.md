@@ -11,7 +11,7 @@ None published yet.
 
 ## Send a report
 
-Git can count checks and releases. The rest has to be noted when it happens. Fill this in
+The host can count checks and releases (a tag alone does not prove a release). The rest has to be noted when it happens. Fill this in
 and add it above in a pull request ([Contributing](../CONTRIBUTING.md)), or post it as a [Discussion](https://github.com/atsolute/pitcrew/discussions). Reports
 of problems are as useful as reports of success.
 

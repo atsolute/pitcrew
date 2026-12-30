@@ -21,11 +21,26 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   The orange, white and black prompt helmet uses a terminal prompt (`>`) as its visor.
   It should read as a helmet even at 16 pixels. Make no timing promise.
 
+### The README's video
+
+- The README links to a video uploaded in issue 16, because GitHub plays a README video only from an upload link.
+  Keep that issue, closed but not deleted: an upload opens for signed-out readers only once it is posted somewhere public.
+  Its source and how to replace it are in [the build folder](docs/assets/demo/build/README.md).
+
 ### What is worth adding
 
 - Add to the skill or its documents only if strong models fail without it, the harm cannot be undone
   or the current text is wrong. Remove or merge something when you can. Each addition is easy to
   defend alone, but together they have to be read and maintained.
+
+### Projects with their own documents
+
+- A project's own plan, decision records and notes stay, under their own rules, and Pitcrew creates only what is missing.
+  Two documents for one job can come to disagree, and then nobody knows which one binds. Where only one folder of a
+  repository has a plan, a small root plan for the rest is accepted.
+- A decision the owner has told the agent is made is recorded as Accepted. Asking for it a second time leaves settled
+  decisions not binding. An agent never infers one from a document.
+- Take habits from spec-kit, not the tool: its setup adds about 30 files and does not take over an existing plan.
 
 ### Using the skill
 
@@ -34,8 +49,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Choose one [install route](skills/pitcrew/references/toolbox.md) per agent to avoid
   duplicate copies. Use `npx skills add`, the Claude Code plugin, the Codex
   marketplace plugin or `gh skill install`. There is no separate npm package.
-- [Start](skills/pitcrew/references/start.md) never updates a skill, so nothing
-  new runs on a machine without the owner's yes. It restores only the skills a
+- [Start](skills/pitcrew/references/start.md) never updates a skill, so no new
+  skill text runs on a machine without the owner's yes. It restores only the skills a
   project pins in its lock file and reminds the user to update Pitcrew through the
   original installer. Switching routes could install a second copy. For the same reason it
   reads incoming commits before taking them in, and waits for a yes if they change a Git hook, the pinned skills or
@@ -44,6 +59,10 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   [direnv](https://direnv.net/man/direnv.1.html), which loads no new file until someone allows it, and of
   [mise's paranoid mode](https://mise.jdx.dev/paranoid.html), which asks again after any edit.
   Ordinary lock file updates are only reported, so that Start stays quick.
+- Start names local branches whose commits are on no remote, because a session cut off early leaves its work there and only Check
+  looked for it. It does no more than name them: a branch that was squash-merged, or that another session is using, looks the same.
+  Git's manual [has the command](https://git-scm.com/docs/git-log#_examples), and
+  [multi-git-status](https://github.com/fboender/multi-git-status#readme) marks such branches too.
 - A session opened with "carry on" starts the first planned step that needs nothing from the owner. The words already
   say what they want, and a report alone made them ask twice. They approve nothing else, and the session
   stops where Start would find another session's commits. Others go on without a check-in too:
@@ -74,6 +93,11 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   names it with `-C`, because a command that only says "there" can run in the checkout. The path
   must be new: when `git worktree add` fails on an existing checkout, the merge runs in that one.
 
+- A failure the working branch already had does not hold the fix's way back. The release steps said to bring it back at once and the working rules
+  said to hold it, and agents held it. A failure the fix brings still holds it, and the test is not changed to get past it, because
+  a first draft let one agent do that unsaid. [Chromium](https://github.com/chromium/chromium/blob/main/docs/gardener.md)
+  lets only fixes for the breakage in while its tree is closed. We allow this one more because the fix is already released.
+
 ### Tool updates
 
 - Orca changes almost daily and users update Pitcrew by hand, so no release can keep every
@@ -86,9 +110,13 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   the version in `orca.md` and report what changed.
 - Release promptly when old text could lose work, stall a worker, make a command fail or
   cause an unsafe action. Other updates wait for the next release.
-- Recheck what the skill says about other tools (Codex, Grok, Antigravity, Claude Code,
+- Recheck what the skill says about other tools (Codex, Grok, Antigravity, Claude Code, OpenCode,
   the `skills` installer and `gh`) when preparing a release, not at every Start. Those facts
   are few and change rarely.
+- Keep the `skills` installer pinned at 1.12.1 until a newer version has something Pitcrew needs and has been out for a few days.
+  1.13.1 installs and restores the same files, so waiting costs nothing.
+  A move also touches the reviewed snippet in `.github/skill-scan-reviewed.json`, `check.yml`, `agents-setup.mjs`, the toolbox and Check.
+  The README's `npx skills` commands name no version, so new users get the current installer.
 - When unsure how to handle something, see how popular skill repositories do it first.
 
 ### Contributions and review
@@ -119,6 +147,9 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - Use the [Contributor Covenant](CODE_OF_CONDUCT.md) and GitHub's Report content
   for conduct concerns. Use [private vulnerability reporting](SECURITY.md) for
   security flaws. Both routes keep reports private without publishing an email address.
+  Content reports are open to all users. GitHub's API can still answer `content_reports_enabled: false`, so go by
+  the settings page. Only an account with admin access
+  sees that page, and reports are listed there.
 - Keep the shell call in `agents-setup.mjs`. It runs one fixed command, and Windows starts
   `npx` only through a shell. The skill scanner flags any script that starts `npx`, so CI
   lists reviewed findings in [skill-scan-reviewed.json](.github/skill-scan-reviewed.json)
@@ -142,7 +173,7 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
   and the skill's `metadata.version`, which Start compares with the latest release.
   A signed `vX.Y.Z` tag on the approved merge starts [publication](.github/workflows/release.yml)
   from the version section. The maintainer approves the merge and the publication
-  in one yes, because the merge already reaches every install and the workflow
+  in one yes, because the merge already reaches most installs and the workflow
   checks the tag again. Anything that differs from that approval is asked again.
 - Keep merge commits for releases so `dev` fast-forwards to `main` afterwards and
   its lead over `main` counts exactly what is unreleased. Merge commits take the
@@ -164,7 +195,8 @@ Put work in [the plan](PLAN.md) and repository rules in [AGENTS.md](AGENTS.md).
 - After `v1.0.0`, release fixes only until the review on or after 15 January 2027
   so installations can catch up. `v1.1.0`, published as `v1.1.1`, is a one-time exception the maintainer agreed to: `dev`
   held corrections that protect local files and secrets, together with changed rules that were already
-  tested. The quiet period continues after it. Keep routines short by merging or removing a
+  tested. `v1.2.0` is the second exception the maintainer agreed to: it stops a project's own plan from being moved and
+  ignored files from being replaced, and carries the changed rules tried with them. The quiet period continues after it. Keep routines short by merging or removing a
   rule, step or practice for each one added.
 
 ### Test results

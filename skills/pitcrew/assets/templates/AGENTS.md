@@ -1,6 +1,6 @@
 # Notes for agents working on this code
 
-<One paragraph: what this project is, and where to read more (README.md, the plan, MEMORY.md).>
+<One paragraph: what this project is, and where to read more (README.md, the plan, the memory file).>
 This file holds the rules, for people and for AI coding agents alike. Sessions follow the
 pitcrew skill ("Start", "End session", the working rules); this file supplies what
 is particular to this repository and wins where the two differ.
@@ -13,9 +13,10 @@ a document disagree, one of them is wrong: fix it in the same commit as the chan
 What the pitcrew skill reads from this repository.
 
 - **Owner**: <who decides; who may ask for a release>.
-- **Documents**: the plan is `<PLAN.md, docs/PLAN.md or TODO.md>`, its next-session list is headed
-  "<Next session>"; the memory file is `MEMORY.md`.
-  <With product code: architecture decision records (ADRs) are in `docs/decisions/`.>
+- **Documents**: the plan is `<the project's own, or PLAN.md>`, its next-session list is headed
+  "<Next session>" <or is where the project keeps it>; the memory file is `<the project's own, or MEMORY.md>`; open questions are in <where>.
+  <With product code: architecture decision records (ADRs) are in <the project's own place, or `docs/decisions/`>.>
+  <For each that the project already had: the rule to follow there.>
 - **Branches**: <host and repository>. Work on `<dev>`; releases on `<main>`, by <a pull request from dev, reviewed
   by …, merged with a merge commit>, only when the owner asks. GitHub ruleset: "<name>".
 - **Start the project**: <per folder: runtime, install, run, quick check>.
@@ -30,7 +31,7 @@ What the pitcrew skill reads from this repository.
   publish, and how to stay safe with each>.
 - **Machines**: <"not recorded here" unless the repository is confirmed private; then names,
   how to tell them apart, what differs on each>.
-- **Sibling repositories**: <path (only in a private repository), host and repository name, `From <this repo>:` out / `From <sibling>:`
+- **Sibling repositories**: <path (only in a private repository), host and repository name, `From <this repo>:` out (left out from a private one to a public one) / `From <sibling>:`
   in; read only from here>. <None, if none. In a public repository, leave out a private one and its prefix.>
 - **Agent tooling**: <Orca used or not; worker agents allowed; the Orca bot's address `bot:<uuid>` and name, automation ids, or none>; skills
   restored with `<npm run agents:setup>`.
@@ -52,8 +53,8 @@ These are not matters of judgment. If a task seems to need one broken, stop and 
 - **Never print, log or commit a secret.** Report whether one is set, never its value.
 - **Attribution lines in commits and pull requests**: <the repository's choice.
   If it has none, follow the person's preference. If neither says, omit them.>
-- <With product code: only Accepted ADRs bind. Stop and ask the owner if a task
-  conflicts with one. Agents propose decisions. Only the owner accepts them.>
+- <With product code: only Accepted ADRs, or what the project calls settled, bind. Stop and ask the owner if a task
+  conflicts with one. Agents propose decisions, and write Accepted only for one the owner says is made.>
 - <rules particular to this project>
 
 ## How the code is laid out
@@ -73,7 +74,7 @@ Found by testing against the real services or tools. Check before "fixing" them.
 | What the project does, its commands, settings, limits | `README.md` |
 | What is done, what is left | the plan |
 | A rule, or a quirk found the hard way | this file |
-| An instruction, a lesson or a process decision and its reason | `MEMORY.md` |
-| Architecture | <With product code: a Proposed ADR in `docs/decisions/` named by title. Otherwise: `MEMORY.md`.> |
+| An instruction, a lesson or a process decision and its reason | the memory file |
+| Architecture | <With product code: the decision records, and the architecture diagram when a box or arrow changes. Otherwise: the memory file.> |
 | Agent skills, plugins, hooks or settings | `skills-lock.json`, `.claude/settings.json`, `CLAUDE.md`, `README.md` |
 | Something a sibling repository describes | an issue on that repository |

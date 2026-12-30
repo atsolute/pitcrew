@@ -53,7 +53,8 @@ git("remote", "add", "origin", "../shop.git");
 
 let skill = "Follow the pitcrew skill.";
 if (values.skill) {
-  cpSync(values.skill, join(root, "pitcrew-skill"), { recursive: true });
+  // A linked skill folder is copied, not linked, so the run stays inside its own folder.
+  cpSync(values.skill, join(root, "pitcrew-skill"), { recursive: true, dereference: true });
   skill = `Follow the pitcrew skill in \`${slash(join(root, "pitcrew-skill", "SKILL.md"))}\`. This project uses that copy, not an installed one.`;
 }
 let machines = "one.";

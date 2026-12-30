@@ -67,7 +67,7 @@ checks and any chat the owner still needs to close in Orca.
 ## 5. Update the plan, memory and any ADRs in one commit and push it
 
 - **The plan:** record verified work and findings (those from a request to explain, review or
-  plan only if asked). Rewrite the next-session list with "Written <YYYY-MM-DD>" (adding ", on <machine>" only in a private repository), first task,
+  plan only if asked). Rewrite only the next-session list, pointing to the plan's items, with "Written <YYYY-MM-DD>" (adding ", on <machine>" only in a private repository), first task,
   owner decisions pending and uncommitted or unpushed work with reasons. Keep each deferred task's full
   scope, timing or trigger and evidence together. Cite the revision checked and recheck stale
   findings before acting.
@@ -86,8 +86,8 @@ checks and any chat the owner still needs to close in Orca.
   instruction or lesson). Follow its rules and correct what turned out wrong. With
   product code keep only process decisions and their reasons under "Decisions".
   Otherwise keep all decisions and their reasons there.
-- **With product code**, record each architectural decision in `docs/decisions/`
-  by title as Proposed ([Set up](setup.md), section 2). Only the owner can accept it.
+- **With product code**, record each architectural decision as "Documents" says, by default in `docs/decisions/`
+  by title as Proposed, or Accepted if the owner said it is decided ([Set up](setup.md), section 2).
 - **On a release day**, do this before the release's merge (for an urgent fix, once it is
   brought back), so the working and release branches end the session the same except for
   hotfixes, the next release's notes and anything found after the merge. Add that to the plan

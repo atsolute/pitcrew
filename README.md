@@ -15,7 +15,9 @@
 
 <p align="center">Pitcrew is an agent skill that lets every session in Claude Code, Codex, Cursor and more pick up where the last one stopped, on any machine.</p>
 
-![A real Start on a small demo repository finds an unpushed fix and asks whether search should be case-sensitive.](docs/assets/demo/start.gif)
+https://github.com/user-attachments/assets/94bf6dc1-a9f4-43f0-a92e-cc8a14cbb759
+
+<p align="center"><sub>54 seconds. It starts muted, so turn the sound on. One session runs out of fuel before pushing a fix. The next one finds it, asks one question and gets it pushed.</sub></p>
 
 ## Fresh tyres, full tank, same race.
 
@@ -23,7 +25,7 @@
 - **Keep the docs true.** When a change makes a document wrong, the agent fixes both in the same commit.
 - **Save your time for decisions.** The agent looks up the facts and asks only what you need to decide.
 
-Imagine switching agents halfway through the notes app in the demo.
+Imagine switching agents halfway through a notes app.
 
 **Without Pitcrew**
 
@@ -88,8 +90,9 @@ Inside Claude Code, run these one at a time.
 
 The skill is `pitcrew:pitcrew`. Use `/pitcrew:pitcrew start` with this route.
 To update, run `claude plugin update pitcrew@pitcrew` in your terminal and restart Claude Code.
-To update at each start instead, run `/plugin`, open **Marketplaces**, choose `pitcrew`
-and turn on auto-update.
+To update automatically instead, run `/plugin`, open **Marketplaces**, choose `pitcrew`
+and turn on auto-update. Updates download in the background after your first message and load
+at the next start or after `/reload-plugins`.
 To uninstall, run `claude plugin uninstall pitcrew@pitcrew`.
 
 ### Codex plugin
@@ -104,13 +107,18 @@ To update, run `codex plugin marketplace upgrade pitcrew` and then
 `codex plugin add pitcrew@pitcrew` again.
 To uninstall, run `codex plugin remove pitcrew@pitcrew`.
 
-### GitHub CLI · 2.96+ (preview)
+### GitHub CLI · 2.106+ (preview)
 
 ```sh
 gh skill install atsolute/pitcrew
 ```
 
-Choose `pitcrew` and your agent at the prompts. Update with `gh skill update pitcrew`.
+Choose `pitcrew` and your agent at the prompts (for Antigravity, Antigravity 2.0). Update with `gh skill update pitcrew`.
+Older versions of GitHub CLI can [update a skill from the wrong repository](https://github.com/cli/cli/security/advisories/GHSA-q2rq-2r2v-2jm5).
+If one of them installed your copy, update GitHub CLI, look for edits of your own in the copy, move its `pitcrew` folder out of
+the skills folder and run the install again with `--dir` naming that skills folder. `--force` alone keeps files only the old copy had. The list command below shows installed copies, but
+misses an older Codex one in `~/.codex/skills`. For that one, install again without `--dir`, check that the new copy is in
+another folder, and then remove only the old `~/.codex/skills/pitcrew`.
 To uninstall, run `gh skill list --json skillName,sourceURL,scope,path` and remove
 only the `pitcrew` directory for that install. Several agents can share it.
 
@@ -121,6 +129,8 @@ To look around first, run `/pitcrew check`. It reports before fixing anything.
 Run `/pitcrew setup` once per repository, new or existing. On a working branch beside `main`,
 created if needed, the agent adds `AGENTS.md`, `PLAN.md`, `MEMORY.md` and a few others, combines
 them with your existing instructions and asks before changing settings outside your project folder.
+If your project already has a plan, decision records or notes, in any file, a wiki or an issue tracker,
+Pitcrew keeps them where they are and follows their rules instead of adding its own.
 
 Then run **`/pitcrew start`**, **`$pitcrew start`** in Codex, or just say **“Start”**.
 The agent comes in, the crew reads where things stand, and you choose the next task
@@ -161,9 +171,9 @@ The handoff travels with the code. In this repository, open [AGENTS.md](AGENTS.m
 | File | What belongs there |
 | --- | --- |
 | `AGENTS.md` | How to run checks, which branch to use and which commands can destroy data or spend money. |
-| `PLAN.md` | What's done, what's open and the next session's starting point. |
-| `MEMORY.md` | Decisions, reasons and lessons worth keeping. |
-| `docs/decisions/` | Architecture decision records (ADRs), for product code. Only those you accept bind future work. |
+| `PLAN.md`, or your own plan | What's done, what's open and the next session's starting point. |
+| `MEMORY.md`, or your own notes | Decisions, reasons and lessons worth keeping. |
+| `docs/decisions/`, or your own place | Architecture decision records (ADRs), for product code. Only those you accept bind future work. |
 
 [See the other diagrams](docs/diagrams/README.md).
 
